@@ -5,7 +5,9 @@ import android.content.pm.PackageManager
 import android.os.Build
 import android.os.Debug
 import com.google.android.play.protections.annotations.PlayAutomaticIntegrityProtection
+import java.io.BufferedReader
 import java.io.File
+import java.io.FileReader
 import java.security.MessageDigest
 
 /**
@@ -17,6 +19,7 @@ import java.security.MessageDigest
  * Enhanced 2026-11-26: Added Xposed detection and more Frida indicators.
  * 2026-11-27: Annotated critical method for Play Automatic Integrity Protection.
  * 2026-11-28: Signature hash now injected via BuildConfig (set -PEXPECTED_SIGNATURE_SHA256 at build time).
+ * 2026-11-29: Strengthened root/Magisk/Zygisk, TracerPid, and Frida detection.
  */
 object SecurityGuard {
     // Expected SHA-256 of the release signing certificate (hex, lowercase).
@@ -32,11 +35,44 @@ object SecurityGuard {
                 isRunningOnEmulator() ||
                 isFridaDetected() ||
                 isXposedDetected(context) ||
+                isTraced() ||
+                hasSuspiciousProperties() ||
                 !isSignatureValid(context)
     }
 
     private fun isDebuggerAttached(): Boolean =
         Debug.isDebuggerConnected() || Debug.waitingForDebugger()
+
+    private fun isTraced(): Boolean {
+        return try {
+            BufferedReader(FileReader("/proc/self/status")).use { reader ->
+                reader.lineSequence().any { line ->
+                    line.startsWith("TracerPid:") && !line.endsWith("0")
+                }
+            }
+        } catch (_: Exception) {
+            false
+        }
+    }
+
+    private fun hasSuspiciousProperties(): Boolean {
+        val suspiciousProps = arrayOf(
+            "ro.debuggable" to "1",
+            "ro.secure" to "0",
+            "service.bootanim.exit" to "0"
+        )
+        // Lightweight getprop checks via reflection-free system properties where possible
+        return try {
+            val clazz = Class.forName("android.os.SystemProperties")
+            val getMethod = clazz.getMethod("get", String::class.java, String::class.java)
+            suspiciousProps.any { (key, badValue) ->
+                val value = getMethod.invoke(null, key, "") as? String ?: ""
+                value == badValue
+            }
+        } catch (_: Exception) {
+            false
+        }
+    }
 
     private fun isRooted(context: Context): Boolean {
         val paths = arrayOf(
@@ -55,11 +91,15 @@ object SecurityGuard {
             "/cache/su",
             "/data/su",
             "/dev/su",
-            // Magisk common paths
+            // Magisk / Zygisk common paths
             "/sbin/.magisk",
             "/cache/.disable_magisk",
             "/data/adb/magisk",
-            "/data/adb/modules"
+            "/data/adb/modules",
+            "/data/adb/zygisk",
+            "/data/adb/ksu",
+            "/system/bin/magisk",
+            "/system/xbin/magisk"
         )
         for (path in paths) {
             if (File(path).exists()) return true
@@ -77,7 +117,9 @@ object SecurityGuard {
             "com.kingo.root",
             "com.smedialink.oneclickroot",
             "com.zhiqupk.root.global",
-            "com.alephzain.framaroot"
+            "com.alephzain.framaroot",
+            "me.weishu.kernelsu",
+            "io.github.vvb2060.magisk"
         )
         val pm = context.packageManager
         for (pkg in rootPackages) {
@@ -108,7 +150,9 @@ object SecurityGuard {
         val fridaPaths = arrayOf(
             "/data/local/tmp/frida-server",
             "/data/local/tmp/re.frida.server",
-            "/data/local/tmp/frida-agent"
+            "/data/local/tmp/frida-agent",
+            "/data/local/tmp/frida",
+            "/data/local/tmp/re.frida.server"
         )
         for (path in fridaPaths) {
             if (File(path).exists()) return true
@@ -116,8 +160,13 @@ object SecurityGuard {
         // Check for Frida library in process maps (lightweight)
         try {
             val maps = File("/proc/self/maps").readText()
-            if (maps.contains("frida") || maps.contains("gum-js-loop")) return true
+            if (maps.contains("frida") || maps.contains("gum-js-loop") || maps.contains("frida-agent")) return true
         } catch (_: Exception) {}
+        // Common Frida named pipes
+        val pipes = arrayOf("/data/local/tmp/frida-pipe", "/data/local/tmp/re.frida.server/pipe")
+        for (pipe in pipes) {
+            if (File(pipe).exists()) return true
+        }
         return false
     }
 
