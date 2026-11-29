@@ -20,6 +20,7 @@ import java.security.MessageDigest
  * 2026-11-27: Annotated critical method for Play Automatic Integrity Protection.
  * 2026-11-28: Signature hash now injected via BuildConfig (set -PEXPECTED_SIGNATURE_SHA256 at build time).
  * 2026-11-29: Strengthened root/Magisk/Zygisk, TracerPid, and Frida detection.
+ * 2026-11-29: Added more Frida sockets/paths, Magisk hide indicators, and extended tracer checks.
  */
 object SecurityGuard {
     // Expected SHA-256 of the release signing certificate (hex, lowercase).
@@ -37,7 +38,8 @@ object SecurityGuard {
                 isXposedDetected(context) ||
                 isTraced() ||
                 hasSuspiciousProperties() ||
-                !isSignatureValid(context)
+                !isSignatureValid(context) ||
+                isMagiskHideDetected()
     }
 
     private fun isDebuggerAttached(): Boolean =
@@ -47,7 +49,8 @@ object SecurityGuard {
         return try {
             BufferedReader(FileReader("/proc/self/status")).use { reader ->
                 reader.lineSequence().any { line ->
-                    line.startsWith("TracerPid:") && !line.endsWith("0")
+                    (line.startsWith("TracerPid:") && !line.endsWith("0")) ||
+                    line.contains("State:\tT") // Stopped state often indicates debugger
                 }
             }
         } catch (_: Exception) {
@@ -59,7 +62,8 @@ object SecurityGuard {
         val suspiciousProps = arrayOf(
             "ro.debuggable" to "1",
             "ro.secure" to "0",
-            "service.bootanim.exit" to "0"
+            "service.bootanim.exit" to "0",
+            "ro.build.selinux" to "0"
         )
         // Lightweight getprop checks via reflection-free system properties where possible
         return try {
@@ -99,7 +103,9 @@ object SecurityGuard {
             "/data/adb/zygisk",
             "/data/adb/ksu",
             "/system/bin/magisk",
-            "/system/xbin/magisk"
+            "/system/xbin/magisk",
+            "/data/adb/magisk.db",
+            "/data/adb/modules_update"
         )
         for (path in paths) {
             if (File(path).exists()) return true
@@ -119,7 +125,8 @@ object SecurityGuard {
             "com.zhiqupk.root.global",
             "com.alephzain.framaroot",
             "me.weishu.kernelsu",
-            "io.github.vvb2060.magisk"
+            "io.github.vvb2060.magisk",
+            "com.topjohnwu.magisk.alpha"
         )
         val pm = context.packageManager
         for (pkg in rootPackages) {
@@ -133,6 +140,16 @@ object SecurityGuard {
         return false
     }
 
+    private fun isMagiskHideDetected(): Boolean {
+        // Common MagiskHide / Zygisk denylist indicators
+        val hidePaths = arrayOf(
+            "/data/adb/magisk/denylist",
+            "/cache/magisk.log",
+            "/data/adb/magisk/modules"
+        )
+        return hidePaths.any { File(it).exists() }
+    }
+
     private fun isRunningOnEmulator(): Boolean {
         return (Build.FINGERPRINT.startsWith("generic")
                 || Build.FINGERPRINT.startsWith("unknown")
@@ -143,7 +160,8 @@ object SecurityGuard {
                 || (Build.BRAND.startsWith("generic") && Build.DEVICE.startsWith("generic"))
                 || "google_sdk" == Build.PRODUCT
                 || Build.HARDWARE.contains("goldfish")
-                || Build.HARDWARE.contains("ranchu"))
+                || Build.HARDWARE.contains("ranchu")
+                || Build.BOARD.contains("goldfish"))
     }
 
     private fun isFridaDetected(): Boolean {
@@ -152,7 +170,10 @@ object SecurityGuard {
             "/data/local/tmp/re.frida.server",
             "/data/local/tmp/frida-agent",
             "/data/local/tmp/frida",
-            "/data/local/tmp/re.frida.server"
+            "/data/local/tmp/re.frida.server",
+            "/data/local/tmp/frida-gadget",
+            "/system/lib/libfrida-gadget.so",
+            "/system/lib64/libfrida-gadget.so"
         )
         for (path in fridaPaths) {
             if (File(path).exists()) return true
@@ -160,13 +181,18 @@ object SecurityGuard {
         // Check for Frida library in process maps (lightweight)
         try {
             val maps = File("/proc/self/maps").readText()
-            if (maps.contains("frida") || maps.contains("gum-js-loop") || maps.contains("frida-agent")) return true
+            if (maps.contains("frida") || maps.contains("gum-js-loop") || maps.contains("frida-agent") || maps.contains("gadget")) return true
         } catch (_: Exception) {}
-        // Common Frida named pipes
-        val pipes = arrayOf("/data/local/tmp/frida-pipe", "/data/local/tmp/re.frida.server/pipe")
+        // Common Frida named pipes and sockets
+        val pipes = arrayOf("/data/local/tmp/frida-pipe", "/data/local/tmp/re.frida.server/pipe", "/tmp/frida-")
         for (pipe in pipes) {
             if (File(pipe).exists()) return true
         }
+        // Check unix sockets for frida
+        try {
+            val unix = File("/proc/net/unix").readText()
+            if (unix.contains("frida") || unix.contains("re.frida")) return true
+        } catch (_: Exception) {}
         return false
     }
 
@@ -179,7 +205,8 @@ object SecurityGuard {
         val xposedPackages = arrayOf(
             "de.robv.android.xposed.installer",
             "org.meowcat.edxposed.manager",
-            "org.lsposed.manager"
+            "org.lsposed.manager",
+            "io.github.lsposed.manager"
         )
         val pm = context.packageManager
         for (pkg in xposedPackages) {
