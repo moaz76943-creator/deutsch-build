@@ -140,14 +140,18 @@ class _OfflineLexiconHubState extends State<OfflineLexiconHub> {
                   )
                 : ListView.builder(
                     padding: const EdgeInsets.symmetric(horizontal: 12),
+                    cacheExtent: 300,
+                    addAutomaticKeepAlives: false,
                     itemCount: results.length,
                     itemBuilder: (c, i) {
                       final x = results[i];
-                      return _LexiconWordCard(
-                        item: x,
-                        profile: _profileFor(x),
-                        speak: _speak,
-                        presentation: widget.presentation,
+                      return RepaintBoundary(
+                        child: _LexiconWordCard(
+                          item: x,
+                          profile: _profileFor(x),
+                          speak: _speak,
+                          presentation: widget.presentation,
+                        ),
                       );
                     },
                   ),
