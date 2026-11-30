@@ -126,56 +126,73 @@ class MistakeCoachPage extends StatelessWidget {
   Widget build(BuildContext c) {
     final state = repo.load();
     final report = MistakeEngine.from(state.attempts, corpus);
+    final items = report.items.take(8).toList();
+    final hasHeader = true;
+    final hasEmpty = items.isEmpty;
+    final itemCount = 1 + (hasEmpty ? 1 : 0) + items.length; // header + optional empty + items
+
     return Scaffold(
       appBar: AppBar(title: const Text('مدرب الأخطاء الذكي')),
-      body: ListView(
+      body: ListView.builder(
         padding: const EdgeInsets.all(18),
-        children: [
-          Card(
-            child: ListTile(
-              leading: const Icon(Icons.auto_fix_high_outlined),
-              title: const Text('من الأخطاء إلى تدريب علاجي'),
-              subtitle: Text(report.headline),
-            ),
-          ),
-          const SizedBox(height: 10),
-          if (report.items.isEmpty)
-            const Card(
-              child: ListTile(
-                title: Text('لا توجد أخطاء متكررة بعد.'),
-                subtitle: Text(
-                  'أكمل اختبارات أو محادثات أو فحص كتابة ليبني التطبيق نمطًا عن أخطائك.',
+        cacheExtent: 300,
+        addAutomaticKeepAlives: false,
+        itemCount: itemCount,
+        itemBuilder: (context, index) {
+          if (index == 0) {
+            return RepaintBoundary(
+              child: Card(
+                child: ListTile(
+                  leading: const Icon(Icons.auto_fix_high_outlined),
+                  title: const Text('من الأخطاء إلى تدريب علاجي'),
+                  subtitle: Text(report.headline),
                 ),
               ),
-            ),
-          ...report.items.take(8).map(
-                (m) => Card(
-                  child: ListTile(
-                    leading: CircleAvatar(child: Text('${m.errorCount}')),
-                    title: Text(
-                      '${m.itemId} • ${mistakeCategoryLabel(m.category)}',
-                    ),
-                    subtitle: Text(
-                      '${m.errorCount} أخطاء من ${m.attemptCount} محاولات • شدة ${m.severity}%\n${m.correctiveStreak} إجابات صحيحة متتالية',
-                    ),
-                    isThreeLine: true,
-                    trailing: const Icon(Icons.arrow_forward_ios, size: 16),
-                    onTap: () => Navigator.push(
-                      c,
-                      MaterialPageRoute(
-                        builder: (_) => MistakeRepairPage(
-                          repo: repo,
-                          mistake: m,
-                          corpus: corpus,
-                          exerciseStrategy: exerciseStrategy,
-                          contentQuality: contentQuality,
-                        ),
-                      ),
+            );
+          }
+          if (hasEmpty && index == 1) {
+            return const RepaintBoundary(
+              child: Card(
+                child: ListTile(
+                  title: Text('لا توجد أخطاء متكررة بعد.'),
+                  subtitle: Text(
+                    'أكمل اختبارات أو محادثات أو فحص كتابة ليبني التطبيق نمطًا عن أخطائك.',
+                  ),
+                ),
+              ),
+            );
+          }
+          final itemIndex = hasEmpty ? index - 2 : index - 1;
+          if (itemIndex < 0 || itemIndex >= items.length) return const SizedBox.shrink();
+          final m = items[itemIndex];
+          return RepaintBoundary(
+            child: Card(
+              child: ListTile(
+                leading: CircleAvatar(child: Text('${m.errorCount}')),
+                title: Text(
+                  '${m.itemId} • ${mistakeCategoryLabel(m.category)}',
+                ),
+                subtitle: Text(
+                  '${m.errorCount} أخطاء من ${m.attemptCount} محاولات • شدة ${m.severity}%\n${m.correctiveStreak} إجابات صحيحة متتالية',
+                ),
+                isThreeLine: true,
+                trailing: const Icon(Icons.arrow_forward_ios, size: 16),
+                onTap: () => Navigator.push(
+                  c,
+                  MaterialPageRoute(
+                    builder: (_) => MistakeRepairPage(
+                      repo: repo,
+                      mistake: m,
+                      corpus: corpus,
+                      exerciseStrategy: exerciseStrategy,
+                      contentQuality: contentQuality,
                     ),
                   ),
                 ),
               ),
-        ],
+            ),
+          );
+        },
       ),
     );
   }
