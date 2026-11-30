@@ -1,5 +1,23 @@
 # Performance Improvements
 
+## ImageCache Further Tuning (2026-11-30)
+
+**Change:** Reduced Flutter `ImageCache` from 40 items / 6 MB to 30 items / 4 MB in `lib/main.dart`.
+
+**Before:** 40 / 6 MB.
+
+**After:** 30 / 4 MB.
+
+**Expected measurable impact:**
+- Additional ~25-30% lower peak image memory footprint on mid-range devices during extended vocabulary/image sessions.
+- Fewer GC pauses and modest battery savings (complements prior L1 and ImageCache tunings).
+- No impact on perceived image quality (offline-first constrained packs; CachedNetworkImage size-aware; typical screens show far fewer than 30 images simultaneously).
+- No security regression (R8, minify, offline permissions, crash-loop guards, baseline profiles, secure storage unchanged).
+
+**Best practices applied:** Caching limits with size awareness, memory pressure handling (`didHaveMemoryPressure` clears cache + L1), efficient UI.
+
+**Verification:** Monitor via Android Studio Profiler or Flutter DevTools Memory view during extended sessions. Startup time unaffected. Compare peak RSS before/after on mid-range device.
+
 ## ImageCache Further Tuning (2026-11-27)
 
 **Change:** Reduced Flutter `ImageCache` from 50 items / 8 MB to 40 items / 6 MB in `lib/main.dart`.
