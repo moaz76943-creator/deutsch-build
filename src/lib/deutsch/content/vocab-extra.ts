@@ -2199,4 +2199,295 @@ export const vocabExtra = [
     example: 'Der Bus kommt in fünf Minuten.',
     exampleAr: 'الحافلة تأتي بعد خمس دقائق.'
   },
+  {
+    id: 'v-extra-821',
+    type: 'verb',
+    infinitive: 'antworten',
+    arabic: 'يجيب',
+    conjugation: {
+      ich: 'antworte',
+      du: 'antwortest',
+      er: 'antwortet',
+      wir: 'antworten',
+      ihr: 'antwortet',
+      sie_pl: 'antworten',
+      präteritum: 'antwortete',
+      perfekt: 'hat geantwortet',
+      aux: 'haben'
+    },
+    example: 'Ich antworte auf die Frage.',
+    exampleAr: 'أجيب على السؤال.'
+  },
+  {
+    id: 'v-extra-822',
+    type: 'verb',
+    infinitive: 'fragen',
+    arabic: 'يسأل',
+    conjugation: {
+      ich: 'frage',
+      du: 'fragst',
+      er: 'fragt',
+      wir: 'fragen',
+      ihr: 'fragt',
+      sie_pl: 'fragen',
+      präteritum: 'fragte',
+      perfekt: 'hat gefragt',
+      aux: 'haben'
+    },
+    example: 'Sie fragt den Lehrer.',
+    exampleAr: 'هي تسأل المعلم.'
+  },
+  {
+    id: 'v-extra-823',
+    type: 'verb',
+    infinitive: 'helfen',
+    arabic: 'يساعد',
+    conjugation: {
+      ich: 'helfe',
+      du: 'hilfst',
+      er: 'hilft',
+      wir: 'helfen',
+      ihr: 'helft',
+      sie_pl: 'helfen',
+      präteritum: 'half',
+      perfekt: 'hat geholfen',
+      aux: 'haben'
+    },
+    example: 'Wir helfen den Freunden.',
+    exampleAr: 'نحن نساعد الأصدقاء.'
+  },
+  {
+    id: 'v-extra-824',
+    type: 'verb',
+    infinitive: 'warten',
+    arabic: 'ينتظر',
+    conjugation: {
+      ich: 'warte',
+      du: 'wartest',
+      er: 'wartet',
+      wir: 'warten',
+      ihr: 'wartet',
+      sie_pl: 'warten',
+      präteritum: 'wartete',
+      perfekt: 'hat gewartet',
+      aux: 'haben'
+    },
+    example: 'Ich warte auf den Bus.',
+    exampleAr: 'أنتظر الحافلة.'
+  },
+  {
+    id: 'v-extra-825',
+    type: 'verb',
+    infinitive: 'suchen',
+    arabic: 'يبحث',
+    conjugation: {
+      ich: 'suche',
+      du: 'suchst',
+      er: 'sucht',
+      wir: 'suchen',
+      ihr: 'sucht',
+      sie_pl: 'suchen',
+      präteritum: 'suchte',
+      perfekt: 'hat gesucht',
+      aux: 'haben'
+    },
+    example: 'Er sucht seine Schlüssel.',
+    exampleAr: 'هو يبحث عن مفاتيحه.'
+  },
+  {
+    id: 'v-extra-826',
+    type: 'verb',
+    infinitive: 'brauchen',
+    arabic: 'يحتاج',
+    conjugation: {
+      ich: 'brauche',
+      du: 'brauchst',
+      er: 'braucht',
+      wir: 'brauchen',
+      ihr: 'braucht',
+      sie_pl: 'brauchen',
+      präteritum: 'brauchte',
+      perfekt: 'hat gebraucht',
+      aux: 'haben'
+    },
+    example: 'Wir brauchen mehr Zeit.',
+    exampleAr: 'نحن نحتاج المزيد من الوقت.'
+  },
+  {
+    id: 'v-extra-827',
+    type: 'verb',
+    infinitive: 'kochen',
+    arabic: 'يطبخ',
+    conjugation: {
+      ich: 'koche',
+      du: 'kochst',
+      er: 'kocht',
+      wir: 'kochen',
+      ihr: 'kocht',
+      sie_pl: 'kochen',
+      präteritum: 'kochte',
+      perfekt: 'hat gekocht',
+      aux: 'haben'
+    },
+    example: 'Meine Mutter kocht das Abendessen.',
+    exampleAr: 'أمي تطبخ العشاء.'
+  },
+  {
+    id: 'v-extra-828',
+    type: 'verb',
+    infinitive: 'reisen',
+    arabic: 'يسافر',
+    conjugation: {
+      ich: 'reise',
+      du: 'reist',
+      er: 'reist',
+      wir: 'reisen',
+      ihr: 'reist',
+      sie_pl: 'reisen',
+      präteritum: 'reiste',
+      perfekt: 'ist gereist',
+      aux: 'sein'
+    },
+    example: 'Sie reisen nach Berlin.',
+    exampleAr: 'هم يسافرون إلى برلين.'
+  },
+  {
+    id: 'v-extra-829',
+    type: 'verb',
+    infinitive: 'beginnen',
+    arabic: 'يبدأ',
+    conjugation: {
+      ich: 'beginne',
+      du: 'beginnst',
+      er: 'beginnt',
+      wir: 'beginnen',
+      ihr: 'beginnt',
+      sie_pl: 'beginnen',
+      präteritum: 'begann',
+      perfekt: 'hat begonnen',
+      aux: 'haben'
+    },
+    example: 'Der Film beginnt um acht Uhr.',
+    exampleAr: 'الفيلم يبدأ في الساعة الثامنة.'
+  },
+  {
+    id: 'v-extra-830',
+    type: 'verb',
+    infinitive: 'laufen',
+    arabic: 'يجري / يمشي',
+    conjugation: {
+      ich: 'laufe',
+      du: 'läufst',
+      er: 'läuft',
+      wir: 'laufen',
+      ihr: 'lauft',
+      sie_pl: 'laufen',
+      präteritum: 'lief',
+      perfekt: 'ist gelaufen',
+      aux: 'sein'
+    },
+    example: 'Die Kinder laufen im Park.',
+    exampleAr: 'الأطفال يجرون في الحديقة.'
+  },
+  {
+    id: 'v-extra-831',
+    type: 'noun',
+    word: 'Wohnung',
+    article: 'die',
+    plural: 'Wohnungen',
+    arabic: 'الشقة',
+    example: 'Unsere Wohnung ist im dritten Stock.',
+    exampleAr: 'شقتنا في الطابق الثالث.'
+  },
+  {
+    id: 'v-extra-832',
+    type: 'noun',
+    word: 'Zimmer',
+    article: 'das',
+    plural: 'Zimmer',
+    arabic: 'الغرفة',
+    example: 'Das Zimmer ist hell und groß.',
+    exampleAr: 'الغرفة مضيئة وكبيرة.'
+  },
+  {
+    id: 'v-extra-833',
+    type: 'noun',
+    word: 'Telefon',
+    article: 'das',
+    plural: 'Telefone',
+    arabic: 'الهاتف',
+    example: 'Mein Telefon ist neu.',
+    exampleAr: 'هاتفي جديد.'
+  },
+  {
+    id: 'v-extra-834',
+    type: 'noun',
+    word: 'Computer',
+    article: 'der',
+    plural: 'Computer',
+    arabic: 'الكمبيوتر',
+    example: 'Der Computer ist ausgeschaltet.',
+    exampleAr: 'الكمبيوتر مطفأ.'
+  },
+  {
+    id: 'v-extra-835',
+    type: 'noun',
+    word: 'Heft',
+    article: 'das',
+    plural: 'Hefte',
+    arabic: 'الكراسة',
+    example: 'Ich schreibe in das Heft.',
+    exampleAr: 'أكتب في الكراسة.'
+  },
+  {
+    id: 'v-extra-836',
+    type: 'noun',
+    word: 'Stift',
+    article: 'der',
+    plural: 'Stifte',
+    arabic: 'القلم',
+    example: 'Gib mir bitte den Stift.',
+    exampleAr: 'أعطني القلم من فضلك.'
+  },
+  {
+    id: 'v-extra-837',
+    type: 'noun',
+    word: 'Tasche',
+    article: 'die',
+    plural: 'Taschen',
+    arabic: 'الحقيبة',
+    example: 'Die Tasche ist schwer.',
+    exampleAr: 'الحقيبة ثقيلة.'
+  },
+  {
+    id: 'v-extra-838',
+    type: 'noun',
+    word: 'Schuh',
+    article: 'der',
+    plural: 'Schuhe',
+    arabic: 'الحذاء',
+    example: 'Meine Schuhe sind schwarz.',
+    exampleAr: 'أحذيتي سوداء.'
+  },
+  {
+    id: 'v-extra-839',
+    type: 'noun',
+    word: 'Hose',
+    article: 'die',
+    plural: 'Hosen',
+    arabic: 'البنطلون',
+    example: 'Die Hose ist zu lang.',
+    exampleAr: 'البنطلون طويل جداً.'
+  },
+  {
+    id: 'v-extra-840',
+    type: 'noun',
+    word: 'Hemd',
+    article: 'das',
+    plural: 'Hemden',
+    arabic: 'القميص',
+    example: 'Er trägt ein weißes Hemd.',
+    exampleAr: 'هو يرتدي قميصاً أبيض.'
+  },
 ];
+
