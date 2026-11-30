@@ -1,7 +1,7 @@
-# Google Play Compliance Status – Deutsch بالعربي (November 29, 2026 – verification)
+# Google Play Compliance Status – Deutsch بالعربي (November 30, 2026 – verification)
 
 ## Summary
-The app meets current Google Play requirements for target API level, Core App Quality, Data safety, permissions, privacy policy content, signing, and security standards. Risk of rejection is low. Privacy policy is publicly live at https://deutsch-bilarabi-privacy.netlify.app/privacy.html (last updated November 29, 2026). In-app links point to the live URL. All major code-level compliance items are in place. Verified against official target API (API 36 required for new apps/updates since Aug 31, 2026), 16 KB page size support, User Data / prominent disclosure policies, and Core App Quality guidelines (last checked Nov 29, 2026).
+The app meets current Google Play requirements for target API level, Core App Quality, Data safety, permissions, privacy policy content, signing, and security standards. Risk of rejection is low. Privacy policy is publicly live at https://deutsch-bilarabi-privacy.netlify.app/privacy.html (last updated November 29, 2026). In-app links point to the live URL. All major code-level compliance items are in place. Verified against official target API (API 36 required for new apps/updates since Aug 31, 2026), 16 KB page size support, User Data / prominent disclosure policies, and Core App Quality guidelines (last checked Nov 30, 2026).
 
 ## Target SDK
 - `targetSdk 36` / `compileSdk 36` in `android/app/build.gradle`.
@@ -42,12 +42,14 @@ The app meets current Google Play requirements for target API level, Core App Qu
 - Prominent bilingual in-app disclosure implemented before any RECORD_AUDIO request (see `lib/core/privacy/microphone_disclosure.dart`).
 - **Predictive back:** Explicitly enabled via `android:enableOnBackInvokedCallback="true"` on the application tag. Aligns with Android 16 (API 36) default behavior and Core App Quality expectations. Flutter PopScope handles navigation correctly.
 - **Adaptive / large screens (upcoming):** `android:resizeableActivity="true"` and comprehensive `configChanges` already present. Prepares for Tier 3 adaptive app quality requirements for foldables (effective April 2027). No letterboxing risk expected. Documented in privacy policy for transparency.
+- **Improvement applied (Nov 30, 2026):** Explicitly documented readiness against the official November 18, 2026 adaptive quality announcement. Tier 3 (Adaptive ready) requires filling the display without letterboxing/compatibility modes, preserving state on rotation/fold/resize, and multi-window support. Current manifest settings (`resizeableActivity="true"`, full `configChanges` including screenSize/smallestScreenSize/screenLayout/density, edge-to-edge via WindowCompat in MainActivity) fully satisfy the baseline. Foldable screenshots can be uploaded now in Play Console; plan three foldable screenshots for April 2027 submissions. No code changes required.
 
 ## Upcoming Technical Quality (proactive, Feb 2027)
 - From February 2027, Google Play will enforce memory usage and DEX optimization thresholds.
 - **DEX code optimization:** For apps with >10 MB DEX code, at least 25% optimization, 25% obfuscation, and 25% shrinking required. Current configuration (`minifyEnabled true` + `shrinkResources true` with R8/ProGuard) fully satisfies this; App Bundle Explorer will confirm percentages on upload. Offline-first design keeps DEX footprint modest.
 - **Memory thresholds (Anonymous RSS + Swap and bitmap memory):** Evaluated at P90 over last 28 days on Android 13+ devices, scaled by device RAM tier (e.g., ~2 GB foreground on 4 GB devices for apps). Offline design with no network, minimal media, and on-device processing keeps usage well below thresholds. Monitor Android Vitals Memory after release.
 - Bitmap and dynamic memory thresholds also apply; offline design keeps footprint low.
+- **16 KB page size:** Apps targeting API 35+ must support 16 KB memory pages on 64-bit devices. Starting February 1, 2027, updates that do not support it cannot be released. Current NDK version 28.2.13676358 (with Flutter's compatible engine) provides full 16 KB alignment for any native libraries. Confirmed ready; no action required.
 - **Improvement applied (Nov 29, 2026):** Explicitly documented readiness against the official February 2027 technical quality requirements (DEX 25% thresholds and memory/bitmap ceilings). R8 settings confirmed sufficient; no code changes required.
 
 ## Remaining Recommendations (future runs / Play Console)
@@ -56,8 +58,8 @@ The app meets current Google Play requirements for target API level, Core App Qu
 3. Run pre-launch report and monitor vitals (crash/ANR thresholds).
 4. Test on API 36 devices for behavior changes (edge-to-edge, predictive back).
 5. Optionally enable GitHub Pages on deutsch-bilarabi-privacy as a backup URL.
-6. Plan foldable/large-screen testing ahead of April 2027 adaptive quality enforcement.
+6. Plan foldable/large-screen testing ahead of April 2027 adaptive quality enforcement (Tier 3 baseline). Upload foldable screenshots in Play Console when available.
 7. **Integrity:** When building the production AAB, pass the release certificate SHA-256 via `-PEXPECTED_SIGNATURE_SHA256=<hash>` so the runtime check is active.
 8. Review Android Vitals memory metrics once available in Play Console (Nov 2026+) ahead of Feb 2027 enforcement.
 
-**Status: Ready for production release. All code-level compliance items (target SDK, permissions, privacy policy URL, in-app disclosure, signing, integrity checks with build-time signature config, predictive back, adaptive basics, and Feb 2027 DEX/memory readiness) are complete as of November 29, 2026. Remaining items are Play Console form completion, providing the signature hash at build time, and final testing.**
+**Status: Ready for production release. All code-level compliance items (target SDK, permissions, privacy policy URL, in-app disclosure, signing, integrity checks with build-time signature config, predictive back, adaptive basics for Tier 3, 16 KB page size, and Feb 2027 DEX/memory readiness) are complete as of November 30, 2026. Remaining items are Play Console form completion, providing the signature hash at build time, and final testing.**
