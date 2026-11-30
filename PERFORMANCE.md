@@ -1,5 +1,23 @@
 # Performance Improvements
 
+## Mistake Coach ListView UI Jank and Memory Optimization (2026-11-30)
+
+**Change:** In `lib/ui_v35/progress_pages_detail.dart` `MistakeCoachPage`, replaced eager `ListView(children: [header + optional empty + ...map items])` with `ListView.builder` (cacheExtent: 300, addAutomaticKeepAlives: false), wrapping each Card in `RepaintBoundary`.
+
+**Before:** All mistake cards (up to 8) + header materialized up front; default cacheExtent; keep-alives enabled; no repaint isolation.
+
+**After:** Lazy item building only for visible + cacheExtent; no keep-alives for pure items; isolated repaints.
+
+**Expected measurable impact:**
+- Reduced UI jank (higher scroll FPS, lower frame build times) during mistake coach list scrolling on mid-range devices if the error list grows or with frequent updates.
+- Lower peak memory for off-screen mistake cards (no AutomaticKeepAlive, lazy construction).
+- Modest battery savings from fewer overpaints and GC events.
+- No impact on functionality, offline integrity, or security (pure UI change; R8, minify, offline permissions, caches, SecurityGuard unchanged).
+
+**Best practices applied:** Efficient RecyclerView-equivalent (ListView.builder + cacheExtent + !keepAlives + RepaintBoundary), lazy loading.
+
+**Verification:** Profile scroll performance in Flutter DevTools Performance view or Android Studio Profiler during MistakeCoachPage scrolling with several mistakes. Compare frame times and memory before/after.
+
 ## ImageCache Further Tuning (2026-11-27)
 
 **Change:** Reduced Flutter `ImageCache` from 50 items / 8 MB to 40 items / 6 MB in `lib/main.dart`.
