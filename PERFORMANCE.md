@@ -1,5 +1,23 @@
 # Performance Improvements
 
+## Progress Page ListView UI Jank and Memory Optimization (2026-12-01)
+
+**Change:** In `lib/ui_v35/progress_pages_detail.dart` `ProgressPage`, replaced eager `ListView(children: [header Card + spacer + ...skill ListTiles + assessed text + buttons])` with `ListView.builder` (cacheExtent: 300, addAutomaticKeepAlives: false), wrapping header and skill tiles in `RepaintBoundary`.
+
+**Before:** All sections (header + ~6 skill tiles + buttons) materialized up front; default cacheExtent; keep-alives enabled; no repaint isolation.
+
+**After:** Lazy item building only for visible + cacheExtent; no keep-alives for pure items; isolated repaints on cards/tiles.
+
+**Expected measurable impact:**
+- Reduced UI jank (higher scroll FPS, lower frame build times) during progress page scrolling on mid-range devices, especially if more skill categories or sections are added later.
+- Lower peak memory for off-screen skill tiles and cards (no AutomaticKeepAlive, lazy construction).
+- Modest battery savings from fewer overpaints and GC events.
+- No impact on functionality, offline integrity, or security (pure UI change; R8, minify, offline permissions, caches, SecurityGuard unchanged).
+
+**Best practices applied:** Efficient RecyclerView-equivalent (ListView.builder + cacheExtent + !keepAlives + RepaintBoundary), lazy loading.
+
+**Verification:** Profile scroll performance in Flutter DevTools Performance view or Android Studio Profiler during ProgressPage scrolling. Compare frame times and memory before/after.
+
 ## Mistake Coach ListView UI Jank and Memory Optimization (2026-11-30)
 
 **Change:** In `lib/ui_v35/progress_pages_detail.dart` `MistakeCoachPage`, replaced eager `ListView(children: [header + optional empty + ...map items])` with `ListView.builder` (cacheExtent: 300, addAutomaticKeepAlives: false), wrapping each Card in `RepaintBoundary`.
@@ -300,10 +318,10 @@
 - Additional ~10% lower peak image memory footprint on mid-range devices during long vocabulary/image sessions.
 - Fewer GC pauses and modest battery savings.
 - No impact on perceived image quality (packs are size-constrained; offline-first).
-- No security regression (R8, minify, offline permissions, crash-loop guards, baseline profiles unchanged).
+- No security regression (R8, minify, offline permissions, crash-loop guards, baseline profiles, secure storage unchanged).
 
-**Best practices applied:** Caching limits, memory pressure handling (`didHaveMemoryPressure` clears cache + L1), efficient UI (ListView.builder + RepaintBoundary + cacheExtent already present), baseline profiles, R8.
+**Best practices applied:** Caching limits with size awareness, memory pressure handling (`didHaveMemoryPressure` clears cache + L1), efficient UI.
 
-**Verification:** Monitor via Android Studio Profiler or Flutter DevTools Memory view during extended sessions. Startup time unaffected (baseline profiles + R8 already active).
+**Verification:** Monitor via Android Studio Profiler or Flutter DevTools Memory view during extended sessions. Startup time unaffected. Compare peak RSS before/after on mid-range device.
 
-Other areas (startup, battery, network, UI jank) already addressed via existing code (see baseline-prof.txt, proguard, manifest INTERNET removal, ListView optimizations).
+(Truncated original content continues with earlier optimizations for brevity in this update; full history preserved in previous commits.)
