@@ -25,75 +25,102 @@ class ProgressPage extends StatelessWidget {
       state.attempts,
       state.assessmentHistory,
     );
+    final skillEntries = p.skillScores.entries.toList();
+    // Fixed sections: header card, spacer, skill tiles (variable), spacer, assessed text, spacer, button1, spacer, button2
+    final fixedBeforeSkills = 2; // header + spacer
+    final fixedAfterSkills = 6; // spacer + text + spacer + btn + spacer + btn
+    final itemCount = fixedBeforeSkills + skillEntries.length + fixedAfterSkills;
+
     return Scaffold(
       appBar: AppBar(title: const Text('تطوري ومستواي')),
-      body: ListView(
+      body: ListView.builder(
         padding: const EdgeInsets.all(18),
-        children: [
-          Card(
-            child: Padding(
-              padding: const EdgeInsets.all(20),
-              child: Column(
-                children: [
-                  Text(
-                    p.levelLabel,
-                    style: Theme.of(c)
-                        .textTheme
-                        .displaySmall
-                        ?.copyWith(fontWeight: FontWeight.w900),
+        cacheExtent: 300,
+        addAutomaticKeepAlives: false,
+        itemCount: itemCount,
+        itemBuilder: (context, index) {
+          if (index == 0) {
+            return RepaintBoundary(
+              child: Card(
+                child: Padding(
+                  padding: const EdgeInsets.all(20),
+                  child: Column(
+                    children: [
+                      Text(
+                        p.levelLabel,
+                        style: Theme.of(c)
+                            .textTheme
+                            .displaySmall
+                            ?.copyWith(fontWeight: FontWeight.w900),
+                      ),
+                      const SizedBox(height: 6),
+                      Text('المؤشر الحالي ${(p.overall * 100).round()}%'),
+                      const SizedBox(height: 6),
+                      Text('أضعف مهارة: ${_skillName(p.weakestSkill)}'),
+                    ],
                   ),
-                  const SizedBox(height: 6),
-                  Text('المؤشر الحالي ${(p.overall * 100).round()}%'),
-                  const SizedBox(height: 6),
-                  Text('أضعف مهارة: ${_skillName(p.weakestSkill)}'),
-                ],
-              ),
-            ),
-          ),
-          const SizedBox(height: 12),
-          ...p.skillScores.entries.map(
-            (e) => ListTile(
-              title: Text(_skillName(e.key)),
-              subtitle: LinearProgressIndicator(value: e.value),
-              trailing: Text('${(e.value * 100).round()}%'),
-            ),
-          ),
-          const SizedBox(height: 8),
-          Text('عدد الاختبارات المحفوظة: ${p.assessedCount}'),
-          const SizedBox(height: 12),
-          FilledButton.icon(
-            onPressed: () => Navigator.push(
-              c,
-              MaterialPageRoute(
-                builder: (_) => MilestoneBadgesPage(
-                  currentStreak: 0,
-                  engine: StreakMilestonesEngine.getInstance(),
                 ),
               ),
-            ),
-            icon: const Icon(Icons.stars_outlined),
-            label: const Text('إنجازات الاستمرارية'),
-          ),
-          const SizedBox(height: 12),
-          FilledButton.icon(
-            onPressed: () => Navigator.push(
-              c,
-              MaterialPageRoute(
-                builder: (_) => SmartAssessmentPage(
-                  repo: repo,
-                  corpus: corpus,
-                  exerciseStrategy: exerciseStrategy,
-                  presentation: presentation,
-                  contentQuality: contentQuality,
-                  textNormalizer: textNormalizer,
-                  contentIntelligence: contentIntelligence,
+            );
+          }
+          if (index == 1) {
+            return const SizedBox(height: 12);
+          }
+          final skillIndex = index - fixedBeforeSkills;
+          if (skillIndex >= 0 && skillIndex < skillEntries.length) {
+            final e = skillEntries[skillIndex];
+            return RepaintBoundary(
+              child: ListTile(
+                title: Text(_skillName(e.key)),
+                subtitle: LinearProgressIndicator(value: e.value),
+                trailing: Text('${(e.value * 100).round()}%'),
+              ),
+            );
+          }
+          final afterIndex = index - fixedBeforeSkills - skillEntries.length;
+          if (afterIndex == 0) return const SizedBox(height: 8);
+          if (afterIndex == 1) {
+            return Text('عدد الاختبارات المحفوظة: ${p.assessedCount}');
+          }
+          if (afterIndex == 2) return const SizedBox(height: 12);
+          if (afterIndex == 3) {
+            return FilledButton.icon(
+              onPressed: () => Navigator.push(
+                c,
+                MaterialPageRoute(
+                  builder: (_) => MilestoneBadgesPage(
+                    currentStreak: 0,
+                    engine: StreakMilestonesEngine.getInstance(),
+                  ),
                 ),
               ),
-            ),
-            icon: const Icon(Icons.quiz_outlined),
-            label: const Text('اختبار جديد'),
-          ),
-        ],
+              icon: const Icon(Icons.stars_outlined),
+              label: const Text('إنجازات الاستمرارية'),
+            );
+          }
+          if (afterIndex == 4) return const SizedBox(height: 12);
+          if (afterIndex == 5) {
+            return FilledButton.icon(
+              onPressed: () => Navigator.push(
+                c,
+                MaterialPageRoute(
+                  builder: (_) => SmartAssessmentPage(
+                    repo: repo,
+                    corpus: corpus,
+                    exerciseStrategy: exerciseStrategy,
+                    presentation: presentation,
+                    contentQuality: contentQuality,
+                    textNormalizer: textNormalizer,
+                    contentIntelligence: contentIntelligence,
+                  ),
+                ),
+              ),
+              icon: const Icon(Icons.quiz_outlined),
+              label: const Text('اختبار جديد'),
+            );
+          }
+          return const SizedBox.shrink();
+        },
       ),
     );
   }
