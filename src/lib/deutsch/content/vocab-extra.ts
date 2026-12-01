@@ -2491,3 +2491,294 @@ export const vocabExtra = [
   },
 ];
 
+  {
+    id: 'v-extra-841',
+    type: 'verb',
+    infinitive: 'spielen',
+    arabic: 'يلعب',
+    conjugation: {
+      ich: 'spiele',
+      du: 'spielst',
+      er: 'spielt',
+      wir: 'spielen',
+      ihr: 'spielt',
+      sie_pl: 'spielen',
+      präteritum: 'spielte',
+      perfekt: 'hat gespielt',
+      aux: 'haben'
+    },
+    example: 'Die Kinder spielen im Park.',
+    exampleAr: 'الأطفال يلعبون في الحديقة.'
+  },
+  {
+    id: 'v-extra-842',
+    type: 'verb',
+    infinitive: 'hören',
+    arabic: 'يسمع / يستمع',
+    conjugation: {
+      ich: 'höre',
+      du: 'hörst',
+      er: 'hört',
+      wir: 'hören',
+      ihr: 'hört',
+      sie_pl: 'hören',
+      präteritum: 'hörte',
+      perfekt: 'hat gehört',
+      aux: 'haben'
+    },
+    example: 'Ich höre Musik.',
+    exampleAr: 'أنا أستمع إلى الموسيقى.'
+  },
+  {
+    id: 'v-extra-843',
+    type: 'verb',
+    infinitive: 'fragen',
+    arabic: 'يسأل',
+    conjugation: {
+      ich: 'frage',
+      du: 'fragst',
+      er: 'fragt',
+      wir: 'fragen',
+      ihr: 'fragt',
+      sie_pl: 'fragen',
+      präteritum: 'fragte',
+      perfekt: 'hat gefragt',
+      aux: 'haben'
+    },
+    example: 'Kannst du den Lehrer fragen?',
+    exampleAr: 'هل يمكنك أن تسأل المعلم؟'
+  },
+  {
+    id: 'v-extra-844',
+    type: 'verb',
+    infinitive: 'antworten',
+    arabic: 'يجيب',
+    conjugation: {
+      ich: 'antworte',
+      du: 'antwortest',
+      er: 'antwortet',
+      wir: 'antworten',
+      ihr: 'antwortet',
+      sie_pl: 'antworten',
+      präteritum: 'antwortete',
+      perfekt: 'hat geantwortet',
+      aux: 'haben'
+    },
+    example: 'Sie antwortet auf die Frage.',
+    exampleAr: 'هي تجيب على السؤال.'
+  },
+  {
+    id: 'v-extra-845',
+    type: 'verb',
+    infinitive: 'warten',
+    arabic: 'ينتظر',
+    conjugation: {
+      ich: 'warte',
+      du: 'wartest',
+      er: 'wartet',
+      wir: 'warten',
+      ihr: 'wartet',
+      sie_pl: 'warten',
+      präteritum: 'wartete',
+      perfekt: 'hat gewartet',
+      aux: 'haben'
+    },
+    example: 'Wir warten auf den Bus.',
+    exampleAr: 'نحن ننتظر الحافلة.'
+  },
+  {
+    id: 'v-extra-846',
+    type: 'verb',
+    infinitive: 'bleiben',
+    arabic: 'يبقى',
+    conjugation: {
+      ich: 'bleibe',
+      du: 'bleibst',
+      er: 'bleibt',
+      wir: 'bleiben',
+      ihr: 'bleibt',
+      sie_pl: 'bleiben',
+      präteritum: 'blieb',
+      perfekt: 'ist geblieben',
+      aux: 'sein'
+    },
+    example: 'Ich bleibe zu Hause.',
+    exampleAr: 'أنا أبقى في البيت.'
+  },
+  {
+    id: 'v-extra-847',
+    type: 'verb',
+    infinitive: 'finden',
+    arabic: 'يجد',
+    conjugation: {
+      ich: 'finde',
+      du: 'findest',
+      er: 'findet',
+      wir: 'finden',
+      ihr: 'findet',
+      sie_pl: 'finden',
+      präteritum: 'fand',
+      perfekt: 'hat gefunden',
+      aux: 'haben'
+    },
+    example: 'Hast du den Schlüssel gefunden?',
+    exampleAr: 'هل وجدت المفتاح؟'
+  },
+  {
+    id: 'v-extra-848',
+    type: 'verb',
+    infinitive: 'geben',
+    arabic: 'يعطي',
+    conjugation: {
+      ich: 'gebe',
+      du: 'gibst',
+      er: 'gibt',
+      wir: 'geben',
+      ihr: 'gebt',
+      sie_pl: 'geben',
+      präteritum: 'gab',
+      perfekt: 'hat gegeben',
+      aux: 'haben'
+    },
+    example: 'Kannst du mir das Buch geben?',
+    exampleAr: 'هل يمكنك أن تعطيني الكتاب؟'
+  },
+  {
+    id: 'v-extra-849',
+    type: 'verb',
+    infinitive: 'nehmen',
+    arabic: 'يأخذ',
+    conjugation: {
+      ich: 'nehme',
+      du: 'nimmst',
+      er: 'nimmt',
+      wir: 'nehmen',
+      ihr: 'nehmt',
+      sie_pl: 'nehmen',
+      präteritum: 'nahm',
+      perfekt: 'hat genommen',
+      aux: 'haben'
+    },
+    example: 'Ich nehme den Zug.',
+    exampleAr: 'أنا آخذ القطار.'
+  },
+  {
+    id: 'v-extra-850',
+    type: 'verb',
+    infinitive: 'verstehen',
+    arabic: 'يفهم',
+    conjugation: {
+      ich: 'verstehe',
+      du: 'verstehst',
+      er: 'versteht',
+      wir: 'verstehen',
+      ihr: 'versteht',
+      sie_pl: 'verstehen',
+      präteritum: 'verstand',
+      perfekt: 'hat verstanden',
+      aux: 'haben'
+    },
+    example: 'Verstehst du mich?',
+    exampleAr: 'هل تفهمني؟'
+  },
+  {
+    id: 'v-extra-851',
+    type: 'noun',
+    word: 'Apfel',
+    article: 'der',
+    plural: 'Äpfel',
+    arabic: 'التفاحة',
+    example: 'Der Apfel ist rot und süß.',
+    exampleAr: 'التفاحة حمراء وحلوة.'
+  },
+  {
+    id: 'v-extra-852',
+    type: 'noun',
+    word: 'Banane',
+    article: 'die',
+    plural: 'Bananen',
+    arabic: 'الموز',
+    example: 'Die Banane ist gelb.',
+    exampleAr: 'الموزة صفراء.'
+  },
+  {
+    id: 'v-extra-853',
+    type: 'noun',
+    word: 'Milch',
+    article: 'die',
+    plural: 'Milch',
+    arabic: 'الحليب',
+    example: 'Ich trinke jeden Morgen Milch.',
+    exampleAr: 'أشرب الحليب كل صباح.'
+  },
+  {
+    id: 'v-extra-854',
+    type: 'noun',
+    word: 'Tee',
+    article: 'der',
+    plural: 'Tees',
+    arabic: 'الشاي',
+    example: 'Der Tee ist heiß.',
+    exampleAr: 'الشاي ساخن.'
+  },
+  {
+    id: 'v-extra-855',
+    type: 'noun',
+    word: 'Suppe',
+    article: 'die',
+    plural: 'Suppen',
+    arabic: 'الحساء',
+    example: 'Die Suppe schmeckt gut.',
+    exampleAr: 'الحساء لذيذ.'
+  },
+  {
+    id: 'v-extra-856',
+    type: 'noun',
+    word: 'Restaurant',
+    article: 'das',
+    plural: 'Restaurants',
+    arabic: 'المطعم',
+    example: 'Wir essen im Restaurant.',
+    exampleAr: 'نحن نأكل في المطعم.'
+  },
+  {
+    id: 'v-extra-857',
+    type: 'noun',
+    word: 'Bahnhof',
+    article: 'der',
+    plural: 'Bahnhöfe',
+    arabic: 'محطة القطار',
+    example: 'Der Bahnhof ist groß.',
+    exampleAr: 'محطة القطار كبيرة.'
+  },
+  {
+    id: 'v-extra-858',
+    type: 'noun',
+    word: 'Flughafen',
+    article: 'der',
+    plural: 'Flughäfen',
+    arabic: 'المطار',
+    example: 'Der Flughafen ist weit weg.',
+    exampleAr: 'المطار بعيد.'
+  },
+  {
+    id: 'v-extra-859',
+    type: 'noun',
+    word: 'Hotel',
+    article: 'das',
+    plural: 'Hotels',
+    arabic: 'الفندق',
+    example: 'Das Hotel ist teuer.',
+    exampleAr: 'الفندق غالي.'
+  },
+  {
+    id: 'v-extra-860',
+    type: 'noun',
+    word: 'Krankenhaus',
+    article: 'das',
+    plural: 'Krankenhäuser',
+    arabic: 'المستشفى',
+    example: 'Er geht ins Krankenhaus.',
+    exampleAr: 'هو يذهب إلى المستشفى.'
+  },
+];
