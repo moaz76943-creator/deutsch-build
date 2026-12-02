@@ -8,7 +8,7 @@ class AppTheme {
   /// Builds a Material 3 theme that prefers dynamic (Material You) colors
   /// when available, otherwise falls back to the brand seed.
   /// Enhanced for accessibility (TalkBack, contrast, font scaling), dark mode,
-  /// and smoother animations.
+  /// smoother animations, and Google Play design quality compliance.
   static ThemeData build({
     required Brightness brightness,
     ColorScheme? dynamicScheme,
@@ -22,21 +22,26 @@ class AppTheme {
           primary: isDark ? AppColors.primaryDark : AppColors.primary,
           secondary: isDark ? AppColors.secondaryDark : AppColors.secondary,
           tertiary: isDark ? AppColors.tertiaryDark : AppColors.tertiary,
-          surface: isDark ? AppColors.darkSurface : AppColors.lightSurface,
-          background: isDark ? const Color(0xFF0B1F4D) : const Color(0xFFF8FAFC),
+          surface: isDark ? const Color(0xFF12151A) : AppColors.lightSurface,
+          surfaceContainer: isDark ? const Color(0xFF1B1F25) : const Color(0xFFF8FAFC),
+          background: isDark ? const Color(0xFF0A0E14) : const Color(0xFFF8FAFC),
         );
 
-    // Boost contrast for WCAG AA+ accessibility (TalkBack + low-vision users)
+    // Boost contrast for WCAG AA+/AAA accessibility (TalkBack + low-vision + high-contrast)
     final adjustedScheme = colorScheme.copyWith(
-      onSurface: isDark ? const Color(0xFFF1F5F9) : const Color(0xFF0F172A),
-      onSurfaceVariant: isDark ? const Color(0xFFCBD5E1) : const Color(0xFF475569),
-      surfaceContainerHighest: isDark ? const Color(0xFF1E293B) : const Color(0xFFE2E8F0),
-      outline: isDark ? const Color(0xFF94A3B8) : const Color(0xFF64748B),
+      onSurface: isDark ? const Color(0xFFF8FAFC) : const Color(0xFF0F172A),
+      onSurfaceVariant: isDark ? const Color(0xFFE2E8F0) : const Color(0xFF334155),
+      surfaceContainerHighest: isDark ? const Color(0xFF252A33) : const Color(0xFFE2E8F0),
+      surfaceContainerHigh: isDark ? const Color(0xFF1E232B) : const Color(0xFFF1F5F9),
+      outline: isDark ? const Color(0xFFCBD5E1) : const Color(0xFF64748B),
+      outlineVariant: isDark ? const Color(0xFF475569) : const Color(0xFF94A3B8),
+      primary: isDark ? const Color(0xFFAFC6FF) : AppColors.primary,
+      onPrimary: isDark ? const Color(0xFF0A1628) : Colors.white,
     );
 
     return ThemeData(
       useMaterial3: true,
-      brightness: brightness, // Fixed: was always light
+      brightness: brightness,
       fontFamily: 'Cairo',
       fontFamilyFallback: AppTypography.fallbackFontFamilies,
       colorScheme: adjustedScheme,
@@ -48,6 +53,7 @@ class AppTheme {
           minimumSize: const Size(64, 48),
           padding: const EdgeInsets.symmetric(horizontal: 24, vertical: 14),
           shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(12)),
+          elevation: isDark ? 1 : 2,
         ),
       ),
       filledButtonTheme: FilledButtonThemeData(
@@ -68,31 +74,49 @@ class AppTheme {
       iconButtonTheme: IconButtonThemeData(
         style: IconButton.styleFrom(
           minimumSize: const Size(48, 48),
+          padding: const EdgeInsets.all(12),
         ),
       ),
       cardTheme: CardTheme(
-        elevation: isDark ? 2 : 1,
+        elevation: isDark ? 1 : 2,
         shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(16)),
-        color: adjustedScheme.surface,
+        color: adjustedScheme.surfaceContainer,
         surfaceTintColor: adjustedScheme.surfaceTint,
-        margin: const EdgeInsets.symmetric(vertical: 4),
+        margin: const EdgeInsets.symmetric(vertical: 6, horizontal: 4),
+        clipBehavior: Clip.antiAlias,
       ),
       appBarTheme: AppBarTheme(
         backgroundColor: adjustedScheme.surface,
         foregroundColor: adjustedScheme.onSurface,
         elevation: 0,
-        scrolledUnderElevation: 2,
+        scrolledUnderElevation: 3,
         centerTitle: true,
-        titleTextStyle: AppTypography.h2.copyWith(color: adjustedScheme.onSurface),
+        titleTextStyle: AppTypography.h2.copyWith(
+          color: adjustedScheme.onSurface,
+          fontWeight: FontWeight.w700,
+        ),
+        iconTheme: IconThemeData(color: adjustedScheme.onSurface, size: 24),
       ),
       navigationBarTheme: NavigationBarThemeData(
         height: 72,
         labelBehavior: NavigationDestinationLabelBehavior.alwaysShow,
         indicatorColor: adjustedScheme.secondaryContainer,
+        backgroundColor: adjustedScheme.surfaceContainer,
+        elevation: 3,
+        shadowColor: adjustedScheme.shadow.withOpacity(0.1),
+        labelTextStyle: WidgetStateProperty.resolveWith((states) {
+          return TextStyle(
+            fontSize: 12,
+            fontWeight: states.contains(WidgetState.selected) ? FontWeight.w600 : FontWeight.w500,
+            color: states.contains(WidgetState.selected)
+                ? adjustedScheme.onSecondaryContainer
+                : adjustedScheme.onSurfaceVariant,
+          );
+        }),
       ),
       inputDecorationTheme: InputDecorationTheme(
         filled: true,
-        fillColor: adjustedScheme.surfaceContainerHighest.withOpacity(0.5),
+        fillColor: adjustedScheme.surfaceContainerHighest.withOpacity(0.6),
         border: OutlineInputBorder(
           borderRadius: BorderRadius.circular(12),
           borderSide: BorderSide(color: adjustedScheme.outline),
@@ -107,18 +131,29 @@ class AppTheme {
         ),
         contentPadding: const EdgeInsets.symmetric(horizontal: 16, vertical: 16),
         labelStyle: TextStyle(color: adjustedScheme.onSurfaceVariant),
+        hintStyle: TextStyle(color: adjustedScheme.onSurfaceVariant.withOpacity(0.7)),
+      ),
+      dividerTheme: DividerThemeData(
+        color: adjustedScheme.outlineVariant.withOpacity(0.5),
+        thickness: 1,
+        space: 1,
       ),
       // Smoother page transitions for better perceived performance
       pageTransitionsTheme: const PageTransitionsTheme(
         builders: {
           TargetPlatform.android: ZoomPageTransitionsBuilder(),
           TargetPlatform.iOS: CupertinoPageTransitionsBuilder(),
+          TargetPlatform.linux: ZoomPageTransitionsBuilder(),
+          TargetPlatform.macOS: CupertinoPageTransitionsBuilder(),
+          TargetPlatform.windows: ZoomPageTransitionsBuilder(),
         },
       ),
       visualDensity: VisualDensity.adaptivePlatformDensity,
       // Respect system font scaling for accessibility (no textScaleFactor override)
       materialTapTargetSize: MaterialTapTargetSize.padded,
       splashFactory: InkSparkle.splashFactory, // Modern Material 3 ripple
+      // High contrast and accessibility enhancements
+      colorScheme: adjustedScheme,
     );
   }
 
