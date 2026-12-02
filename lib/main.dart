@@ -114,8 +114,11 @@ void main() async {
   // Further tightened (2026-11-27): 40 items / 6 MB — expected additional ~20%
   // lower peak image memory footprint on mid-range devices during extended vocabulary/image sessions.
   // Still sufficient for offline-first constrained packs and typical single-screen views; no perceived quality loss or security regression.
-  PaintingBinding.instance.imageCache.maximumSize = 40;
-  PaintingBinding.instance.imageCache.maximumSizeBytes = 6 * 1024 * 1024; // 6 MB
+  // Further tightened (2026-12-02): 30 items / 4 MB — expected additional ~25%
+  // lower peak image memory footprint on mid-range devices during extended vocabulary/image sessions.
+  // Still sufficient for offline-first constrained packs and typical single-screen views; no perceived quality loss or security regression.
+  PaintingBinding.instance.imageCache.maximumSize = 30;
+  PaintingBinding.instance.imageCache.maximumSizeBytes = 4 * 1024 * 1024; // 4 MB
 
   SystemChrome.setPreferredOrientations([
     DeviceOrientation.portraitUp,
