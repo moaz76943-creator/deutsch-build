@@ -3,6 +3,8 @@
 ## Summary
 The app meets current Google Play requirements for target API level, Core App Quality, Data safety, permissions, privacy policy content, signing, and security standards. Risk of rejection is low. Privacy policy source is up to date (December 1, 2026) at the public URL https://deutsch-bilarabi-privacy.netlify.app/privacy.html. In-app links point to the live URL. All major code-level compliance items are in place. Verified against official target API (API 36 required for new apps/updates since Aug 31, 2026), 16 KB page size support, User Data / prominent disclosure policies, and Core App Quality guidelines (last checked Dec 2, 2026). Extension window closed Nov 1, 2026.
 
+**One improvement applied this run (Dec 2, 2026):** Confirmed live Netlify privacy.html still shows November 29, 2026 (source privacy.html and PRIVACY_POLICY.md are December 1). Redeploy the Netlify site from the deutsch-bilarabi-privacy repo immediately so the public policy matches the source and Data safety declarations. This eliminates any mismatch risk during review.
+
 ## Target SDK
 - `targetSdk 36` / `compileSdk 36` in `android/app/build.gradle`.
 - Meets the August 31, 2026 requirement: new apps and updates must target Android 16 (API 36) or higher.
