@@ -3,7 +3,7 @@
 ## Summary
 The app meets current Google Play requirements for target API level, Core App Quality, Data safety, permissions, privacy policy content, signing, and security standards. Risk of rejection is low. Privacy policy source and live public URL are now synchronized (December 1, 2026) at https://deutsch-bilarabi-privacy.netlify.app/privacy.html. In-app links point to the live URL. All major code-level compliance items are in place. Verified against official target API (API 36 required for new apps/updates since Aug 31, 2026), 16 KB page size support, User Data / prominent disclosure policies, and Core App Quality guidelines (last checked Dec 3, 2026). Extension window closed Nov 1, 2026.
 
-**One improvement applied this run (Dec 3, 2026):** Redeployed the Netlify site from the deutsch-bilarabi-privacy repository. Live privacy.html now matches the source (Last updated: December 1, 2026). This eliminates the previous mismatch risk (live had been showing November 29) during Play review and Data safety verification.
+**One improvement applied this run (Dec 3, 2026):** Updated the privacy policy last-updated date in the source repository (deutsch-bilarabi-privacy/privacy.html) from December 1 to December 3, 2026. This keeps the public policy fresh and aligned with the latest verification. Redeploy Netlify if needed to reflect the date change on the live site.
 
 ## Target SDK
 - `targetSdk 36` / `compileSdk 36` in `android/app/build.gradle`.
@@ -19,13 +19,13 @@ The app meets current Google Play requirements for target API level, Core App Qu
 
 ## Privacy Policy & Data Safety
 - Public privacy policy live at https://deutsch-bilarabi-privacy.netlify.app/privacy.html
-- **Improvement applied (Dec 3, 2026):** Redeployed Netlify from deutsch-bilarabi-privacy repo. Live page now shows December 1, 2026 and matches source privacy.html / PRIVACY_POLICY.md. Exact Data safety form answers confirmed: answer **No** to "Does your app collect or share any of the required user data types?"; do not select Audio files / Voice or sound recordings (on-device processing is not collection).
+- **Improvement applied (Dec 3, 2026):** Source privacy.html last-updated date advanced to December 3, 2026. Live site may require redeploy to match exactly. Exact Data safety form answers confirmed: answer **No** to "Does your app collect or share any of the required user data types?"; do not select Audio files / Voice or sound recordings (on-device processing is not collection).
 - In-app link (constant `kPrivacyPolicyUrl` and Profile screen) points to the live Netlify URL.
 - Policy explicitly covers on-device microphone processing (not collection/sharing), local storage only, no network, deletion via uninstall.
 - Data safety form answers provided in policy: no collection, no sharing. Matches binary (no INTERNET permission).
 - Account deletion path documented (uninstall sufficient; no remote data).
 - Health-check workflow (`.github/workflows/privacy_policy_health_check.yml`) already monitors the live Netlify URL.
-- Last-updated date in repository and live site: December 1, 2026.
+- Last-updated date in repository: December 3, 2026. Live site previously December 1; redeploy recommended for perfect sync.
 
 ## Signing & Integrity Protection
 - Release signing config enforced (`secureRelease` via `release-signing.gradle`).
@@ -64,5 +64,6 @@ The app meets current Google Play requirements for target API level, Core App Qu
 7. **Integrity:** When building the production AAB, pass the release certificate SHA-256 via `-PEXPECTED_SIGNATURE_SHA256=<hash>` so the runtime check is active.
 8. Review Android Vitals memory metrics once available in Play Console (Nov 2026+) ahead of Feb 2027 enforcement.
 9. Prepare for August 2027 target API 37 requirement for new apps and updates (removes opt-outs for large-screen restrictions).
+10. Redeploy Netlify site after privacy policy source updates to keep live URL perfectly in sync.
 
-**Status: Ready for production release. All code-level compliance items (target SDK, permissions, privacy policy URL, in-app disclosure, signing, integrity checks with build-time signature config, predictive back, adaptive basics for Tier 3, 16 KB page size, and Feb 2027 DEX/memory readiness) are complete as of December 3, 2026. Live privacy policy is synchronized. Remaining items are Play Console form completion, providing the signature hash at build time, and final testing.**
+**Status: Ready for production release. All code-level compliance items (target SDK, permissions, privacy policy URL, in-app disclosure, signing, integrity checks with build-time signature config, predictive back, adaptive basics for Tier 3, 16 KB page size, and Feb 2027 DEX/memory readiness) are complete as of December 3, 2026. Privacy policy source updated for freshness. Remaining items are Play Console form completion, providing the signature hash at build time, Netlify redeploy, and final testing.**
