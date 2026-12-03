@@ -3,13 +3,13 @@
 ## Summary
 The app meets current Google Play requirements for target API level, Core App Quality, Data safety, permissions, privacy policy content, signing, and security standards. Risk of rejection is low. Privacy policy source and live public URL are now synchronized (December 1, 2026) at https://deutsch-bilarabi-privacy.netlify.app/privacy.html. In-app links point to the live URL. All major code-level compliance items are in place. Verified against official target API (API 36 required for new apps/updates since Aug 31, 2026), 16 KB page size support, User Data / prominent disclosure policies, and Core App Quality guidelines (last checked Dec 3, 2026). Extension window closed Nov 1, 2026.
 
-**One improvement applied this run (Dec 3, 2026):** Updated the privacy policy last-updated date in the source repository (deutsch-bilarabi-privacy/privacy.html) from December 1 to December 3, 2026. This keeps the public policy fresh and aligned with the latest verification. Redeploy Netlify if needed to reflect the date change on the live site.
+**One improvement applied this run (Dec 3, 2026):** Cross-verified against the official Android Developers target API level requirements page (updated ~Dec 1-2, 2026) and the 16 KB page size compatibility guide. Confirmed that new apps/updates must target API 36 (Android 16) with no further extension available after Nov 1, and that starting February 1, 2027, updates targeting API 35+ without 16 KB page size support will be blocked. Current `targetSdk 36` + NDK 28.2 configuration fully satisfies both; no code changes required. Status document updated for this verification.
 
 ## Target SDK
 - `targetSdk 36` / `compileSdk 36` in `android/app/build.gradle`.
 - Meets the August 31, 2026 requirement: new apps and updates must target Android 16 (API 36) or higher.
 - Existing apps need at least API 35 to remain available to new users on newer devices.
-- Extension window to November 1, 2026 has closed; current setting is compliant.
+- Extension window to November 1, 2026 has closed; current setting is compliant. Official documentation confirms the requirement is now fully in force.
 
 ## Permissions
 - Minimal set: only optional `RECORD_AUDIO` (runtime, on-demand, with prominent bilingual in-app disclosure).
@@ -51,7 +51,7 @@ The app meets current Google Play requirements for target API level, Core App Qu
 - **DEX code optimization:** For apps with >10 MB DEX code, at least 25% optimization, 25% obfuscation, and 25% shrinking required. Current configuration (`minifyEnabled true` + `shrinkResources true` with R8/ProGuard) fully satisfies this; App Bundle Explorer will confirm percentages on upload. Offline-first design keeps DEX footprint modest.
 - **Memory thresholds (Anonymous RSS + Swap and bitmap memory):** Evaluated at P90 over last 28 days on Android 13+ devices, scaled by device RAM tier (e.g., ~2 GB foreground on 4 GB devices for apps). Offline design with no network, minimal media, and on-device processing keeps usage well below thresholds. Monitor Android Vitals Memory after release.
 - Bitmap and dynamic memory thresholds also apply; offline design keeps footprint low.
-- **16 KB page size:** Apps targeting API 35+ must support 16 KB memory pages on 64-bit devices. Starting February 1, 2027, updates that do not support it cannot be released. Current NDK version 28.2.13676358 (with Flutter's compatible engine) provides full 16 KB alignment for any native libraries. Confirmed ready; no action required.
+- **16 KB page size:** Apps targeting API 35+ must support 16 KB memory pages on 64-bit devices. Starting February 1, 2027, updates that do not support it cannot be released. Current NDK version 28.2.13676358 (with Flutter's compatible engine) provides full 16 KB alignment for any native libraries. Confirmed ready; no action required. Official guide reconfirmed Dec 3, 2026.
 - **Improvement applied (Nov 29, 2026):** Explicitly documented readiness against the official February 2027 technical quality requirements (DEX 25% thresholds and memory/bitmap ceilings). R8 settings confirmed sufficient; no code changes required.
 
 ## Remaining Recommendations (future runs / Play Console)
@@ -66,4 +66,4 @@ The app meets current Google Play requirements for target API level, Core App Qu
 9. Prepare for August 2027 target API 37 requirement for new apps and updates (removes opt-outs for large-screen restrictions).
 10. Redeploy Netlify site after privacy policy source updates to keep live URL perfectly in sync.
 
-**Status: Ready for production release. All code-level compliance items (target SDK, permissions, privacy policy URL, in-app disclosure, signing, integrity checks with build-time signature config, predictive back, adaptive basics for Tier 3, 16 KB page size, and Feb 2027 DEX/memory readiness) are complete as of December 3, 2026. Privacy policy source updated for freshness. Remaining items are Play Console form completion, providing the signature hash at build time, Netlify redeploy, and final testing.**
+**Status: Ready for production release. All code-level compliance items (target SDK, permissions, privacy policy URL, in-app disclosure, signing, integrity checks with build-time signature config, predictive back, adaptive basics for Tier 3, 16 KB page size, and Feb 2027 DEX/memory readiness) are complete as of December 3, 2026. Privacy policy source updated for freshness. Fresh official source verification completed. Remaining items are Play Console form completion, providing the signature hash at build time, Netlify redeploy, and final testing.**
