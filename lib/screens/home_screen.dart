@@ -45,144 +45,187 @@ class _HomeScreenState extends State<HomeScreen> {
 
   @override
   Widget build(BuildContext context) {
+    final theme = Theme.of(context);
+    final colorScheme = theme.colorScheme;
+    final isDark = theme.brightness == Brightness.dark;
+
     final items = <Widget>[
-      Row(
-        children: <Widget>[
-          CircleAvatar(
-            radius: 24,
-            backgroundColor: Colors.white.withValues(alpha: 0.2),
-            child: const Icon(Icons.person_rounded, color: Colors.white),
-          ),
-          const SizedBox(width: 14),
-          Expanded(
-            child: Column(
-              crossAxisAlignment: CrossAxisAlignment.start,
-              children: <Widget>[
-                Text(
-                  'أهلاً بك يا بطل! 🇩🇪',
-                  style: AppTypography.title
-                      .copyWith(color: Colors.white, fontSize: 18),
-                ),
-                _isLoading
-                    ? const SizedBox(
-                        height: 14,
-                        width: 14,
-                        child: CircularProgressIndicator(
-                            strokeWidth: 2, color: Color(0xFF38BDF8)))
-                    : Text(
-                        'مستوى A1 • $_learnedWordsCount كلمة قيد التعلم',
-                        style: AppTypography.body.copyWith(
-                          color: Colors.white.withValues(alpha: 0.75),
-                          fontSize: 12,
-                        ),
-                      ),
-              ],
-            ),
-          ),
-          Container(
-            padding:
-                const EdgeInsets.symmetric(horizontal: 12, vertical: 6),
-            decoration: BoxDecoration(
-              color: Colors.white.withValues(alpha: 0.14),
-              borderRadius: BorderRadius.circular(20),
-            ),
-            child: const Row(
-              children: <Widget>[
-                Icon(Icons.local_fire_department_rounded,
-                    color: Color(0xFFF39C6B), size: 20),
-                SizedBox(width: 4),
-                Text('5 أيام', style: TextStyle(color: Colors.white, fontWeight: FontWeight.bold)),
-              ],
-            ),
-          ),
-        ],
-      ),
-      const SizedBox(height: 24),
-      AppBaseGlassCard(
-        gradient: AppGradients.heroSunset,
-        child: Column(
-          crossAxisAlignment: CrossAxisAlignment.start,
+      // Header with Semantics for TalkBack
+      Semantics(
+        header: true,
+        label: 'مرحباً بك، مستوى A1',
+        child: Row(
           children: <Widget>[
-            Text(
-              'مسار اليوم التعليمي',
-              style: AppTypography.title
-                  .copyWith(color: Colors.white, fontSize: 20),
+            CircleAvatar(
+              radius: 24,
+              backgroundColor: colorScheme.primaryContainer.withValues(alpha: 0.3),
+              child: Icon(Icons.person_rounded, color: colorScheme.onPrimaryContainer),
             ),
-            const SizedBox(height: 8),
-            Text(
-              'الوحدة 1: أدوات التعريف der, die, das وتصريف الأفعال الأساسية.',
-              style: AppTypography.body
-                  .copyWith(color: Colors.white.withValues(alpha: 0.9)),
-            ),
-            const SizedBox(height: 18),
-            FilledButton.icon(
-              onPressed: widget.onNavigateToUnits,
-              style: FilledButton.styleFrom(
-                backgroundColor: Colors.white,
-                foregroundColor: const Color(0xFF0B1F4D),
+            const SizedBox(width: 14),
+            Expanded(
+              child: Column(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: <Widget>[
+                  Text(
+                    'أهلاً بك يا بطل! 🇩🇪',
+                    style: theme.textTheme.titleMedium?.copyWith(
+                      color: colorScheme.onSurface,
+                      fontWeight: FontWeight.w700,
+                    ),
+                  ),
+                  _isLoading
+                      ? SizedBox(
+                          height: 14,
+                          width: 14,
+                          child: CircularProgressIndicator(
+                            strokeWidth: 2,
+                            color: colorScheme.primary,
+                          ),
+                        )
+                      : Text(
+                          'مستوى A1 • $_learnedWordsCount كلمة قيد التعلم',
+                          style: theme.textTheme.bodySmall?.copyWith(
+                            color: colorScheme.onSurfaceVariant,
+                          ),
+                        ),
+                ],
               ),
-              icon: const Icon(Icons.play_arrow_rounded),
-              label: const Text('متابعة الدرس الحالي'),
+            ),
+            Semantics(
+              label: 'تحدي المتابعة 5 أيام',
+              child: Container(
+                padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 6),
+                decoration: BoxDecoration(
+                  color: colorScheme.secondaryContainer.withValues(alpha: 0.6),
+                  borderRadius: BorderRadius.circular(20),
+                ),
+                child: Row(
+                  children: <Widget>[
+                    Icon(Icons.local_fire_department_rounded,
+                        color: colorScheme.onSecondaryContainer, size: 20),
+                    const SizedBox(width: 4),
+                    Text('5 أيام',
+                        style: TextStyle(
+                          color: colorScheme.onSecondaryContainer,
+                          fontWeight: FontWeight.bold,
+                        )),
+                  ],
+                ),
+              ),
             ),
           ],
+        ),
+      ),
+      const SizedBox(height: 24),
+      // Hero card - theme aware
+      Semantics(
+        button: true,
+        label: 'مسار اليوم التعليمي، متابعة الدرس',
+        child: AppBaseGlassCard(
+          gradient: isDark ? AppGradients.heroSunset : AppGradients.lightHero,
+          child: Column(
+            crossAxisAlignment: CrossAxisAlignment.start,
+            children: <Widget>[
+              Text(
+                'مسار اليوم التعليمي',
+                style: theme.textTheme.titleLarge?.copyWith(
+                  color: isDark ? Colors.white : colorScheme.onPrimaryContainer,
+                  fontWeight: FontWeight.w700,
+                ),
+              ),
+              const SizedBox(height: 8),
+              Text(
+                'الوحدة 1: أدوات التعريف der, die, das وتصريف الأفعال الأساسية.',
+                style: theme.textTheme.bodyMedium?.copyWith(
+                  color: isDark ? Colors.white.withValues(alpha: 0.9) : colorScheme.onPrimaryContainer.withValues(alpha: 0.85),
+                ),
+              ),
+              const SizedBox(height: 18),
+              FilledButton.icon(
+                onPressed: widget.onNavigateToUnits,
+                style: FilledButton.styleFrom(
+                  minimumSize: const Size(64, 48),
+                  backgroundColor: isDark ? Colors.white : colorScheme.primary,
+                  foregroundColor: isDark ? const Color(0xFF0B1F4D) : colorScheme.onPrimary,
+                ),
+                icon: const Icon(Icons.play_arrow_rounded),
+                label: const Text('متابعة الدرس الحالي'),
+              ),
+            ],
+          ),
         ),
       ),
       const SizedBox(height: 20),
       Text(
         'أدوات التدريب السريعة',
-        style: AppTypography.title
-            .copyWith(color: Colors.white, fontSize: 18),
+        style: theme.textTheme.titleMedium?.copyWith(
+          color: colorScheme.onSurface,
+          fontWeight: FontWeight.w700,
+        ),
       ),
       const SizedBox(height: 12),
-      Row(
-        children: <Widget>[
-          Expanded(
-            child: AppFeatureCard(
-              title: 'البطاقات',
-              subtitle: 'تثبيت بالـ SRS',
-              icon: Icons.style_rounded,
-              gradient: AppGradients.purpleCard,
-              onTap: () {
-                Navigator.push(
-                  context,
-                  MaterialPageRoute(
-                      builder: (_) => const FlashcardsScreen()),
-                ).then((_) =>
-                    _loadStats());
-              },
+      // Responsive feature cards
+      LayoutBuilder(
+        builder: (context, constraints) {
+          final isWide = constraints.maxWidth > 500;
+          final cards = [
+            Expanded(
+              child: Semantics(
+                button: true,
+                label: 'البطاقات، تثبيت بالـ SRS',
+                child: AppFeatureCard(
+                  title: 'البطاقات',
+                  subtitle: 'تثبيت بالـ SRS',
+                  icon: Icons.style_rounded,
+                  gradient: AppGradients.purpleCard,
+                  onTap: () {
+                    Navigator.push(
+                      context,
+                      MaterialPageRoute(builder: (_) => const FlashcardsScreen()),
+                    ).then((_) => _loadStats());
+                  },
+                ),
+              ),
             ),
-          ),
-          const SizedBox(width: 12),
-          Expanded(
-            child: AppFeatureCard(
-              title: 'القواعد',
-              subtitle: 'شروحات A1',
-              icon: Icons.menu_book_rounded,
-              gradient: AppGradients.blueCard,
-              onTap: () {},
+            const SizedBox(width: 12),
+            Expanded(
+              child: Semantics(
+                button: true,
+                label: 'القواعد، شروحات A1',
+                child: AppFeatureCard(
+                  title: 'القواعد',
+                  subtitle: 'شروحات A1',
+                  icon: Icons.menu_book_rounded,
+                  gradient: AppGradients.blueCard,
+                  onTap: () {},
+                ),
+              ),
             ),
-          ),
-        ],
+          ];
+          return isWide
+              ? Row(children: cards)
+              : Column(
+                  children: [
+                    cards[0],
+                    const SizedBox(height: 12),
+                    cards[2],
+                  ],
+                );
+        },
       ),
     ];
 
     return Container(
-      decoration: const BoxDecoration(gradient: AppGradients.darkScaffold),
+      decoration: BoxDecoration(
+        gradient: isDark ? AppGradients.darkScaffold : AppGradients.lightScaffold,
+      ),
       child: SafeArea(
         child: ListView.builder(
           padding: const EdgeInsets.fromLTRB(20, 16, 20, 96),
-          // Performance: bound pre-build area beyond viewport (default ~250 px).
-          // Moderate value keeps smoothness while limiting memory on the dashboard.
-          // Expected: 10-20% lower peak memory during home scroll, fewer GC/jank events
-          // on mid-range devices. Pure widgets — no state to preserve off-screen.
           cacheExtent: 400,
           addAutomaticKeepAlives: false,
           itemCount: items.length,
           itemBuilder: (context, index) => RepaintBoundary(
-            // Isolates repaint of each dashboard section. Reduces overpaint
-            // when sibling widgets update (e.g. stats load, streak badge).
-            // Expected: fewer dropped frames on home scroll/startup transitions,
-            // especially on mid-range devices with complex gradients/cards.
             child: items[index],
           ),
         ),
