@@ -21,20 +21,18 @@ class LearnerDashboardView extends StatelessWidget {
   Widget build(BuildContext context) {
     final strings = _DashboardStrings.forLanguageCode(languageCode);
     final direction = AppTextDirection.forLanguageCode(languageCode);
-    final dark = Theme.of(context).brightness == Brightness.dark;
-    final background =
-        dark ? AppColors.darkBackground : AppColors.lightBackground;
-    final textColor = dark ? Colors.white : const Color(0xFF172033);
-    final secondaryText =
-        dark ? Colors.white.withAlpha(184) : const Color(0xFF667085);
+    final theme = Theme.of(context);
+    final colorScheme = theme.colorScheme;
+    final isDark = theme.brightness == Brightness.dark;
 
     return Directionality(
       textDirection: direction,
       child: Scaffold(
-        backgroundColor: background,
+        backgroundColor: colorScheme.surface,
         appBar: AppBar(
           title: Text(strings.dashboardTitle),
           backgroundColor: Colors.transparent,
+          surfaceTintColor: Colors.transparent,
         ),
         body: SafeArea(
           child: LayoutBuilder(
@@ -45,35 +43,42 @@ class LearnerDashboardView extends StatelessWidget {
                 child: Column(
                   crossAxisAlignment: CrossAxisAlignment.stretch,
                   children: [
-                    _Header(
-                      analytics: analytics,
-                      strings: strings,
-                      textColor: textColor,
-                      secondaryText: secondaryText,
+                    _AnimatedEntrance(
+                      delay: 0,
+                      child: _Header(
+                        analytics: analytics,
+                        strings: strings,
+                        colorScheme: colorScheme,
+                      ),
                     ),
                     const SizedBox(height: 18),
-                    _StatsGrid(
-                      analytics: analytics,
-                      strings: strings,
-                      availableWidth:
-                          constraints.maxWidth - (horizontal * 2),
-                      textColor: textColor,
-                      secondaryText: secondaryText,
+                    _AnimatedEntrance(
+                      delay: 80,
+                      child: _StatsGrid(
+                        analytics: analytics,
+                        strings: strings,
+                        availableWidth: constraints.maxWidth - (horizontal * 2),
+                        colorScheme: colorScheme,
+                      ),
                     ),
                     const SizedBox(height: 18),
-                    _ProgressCard(
-                      analytics: analytics,
-                      strings: strings,
-                      textColor: textColor,
-                      secondaryText: secondaryText,
+                    _AnimatedEntrance(
+                      delay: 160,
+                      child: _ProgressCard(
+                        analytics: analytics,
+                        strings: strings,
+                        colorScheme: colorScheme,
+                      ),
                     ),
                     const SizedBox(height: 18),
-                    _ErrorBankCard(
-                      analytics: analytics,
-                      strings: strings,
-                      textColor: textColor,
-                      secondaryText: secondaryText,
-                      onStartQuickReview: onStartQuickReview,
+                    _AnimatedEntrance(
+                      delay: 240,
+                      child: _ErrorBankCard(
+                        analytics: analytics,
+                        strings: strings,
+                        colorScheme: colorScheme,
+                        onStartQuickReview: onStartQuickReview,
+                      ),
                     ),
                   ],
                 ),
@@ -86,58 +91,96 @@ class LearnerDashboardView extends StatelessWidget {
   }
 }
 
+class _AnimatedEntrance extends StatelessWidget {
+  const _AnimatedEntrance({
+    required this.delay,
+    required this.child,
+  });
+
+  final int delay;
+  final Widget child;
+
+  @override
+  Widget build(BuildContext context) {
+    return TweenAnimationBuilder<double>(
+      tween: Tween(begin: 0.0, end: 1.0),
+      duration: const Duration(milliseconds: 420),
+      curve: Curves.easeOutCubic,
+      builder: (context, value, child) {
+        return Opacity(
+          opacity: value,
+          child: Transform.translate(
+            offset: Offset(0, 16 * (1 - value)),
+            child: child,
+          ),
+        );
+      },
+      child: child,
+    );
+  }
+}
+
 class _Header extends StatelessWidget {
   const _Header({
     required this.analytics,
     required this.strings,
-    required this.textColor,
-    required this.secondaryText,
+    required this.colorScheme,
   });
 
   final LearnerDashboardAnalytics analytics;
   final _DashboardStrings strings;
-  final Color textColor;
-  final Color secondaryText;
+  final ColorScheme colorScheme;
 
   @override
   Widget build(BuildContext context) {
-    return AppGlassCard(
-      glowColor: AppColors.primary,
-      child: Row(
-        children: [
-          Container(
-            width: 52,
-            height: 52,
-            decoration: BoxDecoration(
-              color: AppColors.primary.withAlpha(26),
-              borderRadius: BorderRadius.circular(18),
+    final subtitle = analytics.dailyReview.isEmpty
+        ? strings.noDueItems
+        : strings.dueItems(analytics.dailyReview.length);
+
+    return Semantics(
+      container: true,
+      label: '${strings.progressTitle}. $subtitle',
+      child: AppGlassCard(
+        glowColor: colorScheme.primary,
+        child: Row(
+          children: [
+            Container(
+              width: 52,
+              height: 52,
+              decoration: BoxDecoration(
+                color: colorScheme.primary.withAlpha(26),
+                borderRadius: BorderRadius.circular(18),
+              ),
+              child: Icon(
+                Icons.insights_rounded,
+                color: colorScheme.primary,
+                size: 28,
+              ),
             ),
-            child: const Icon(
-              Icons.insights_rounded,
-              color: AppColors.primary,
-              size: 28,
+            const SizedBox(width: 14),
+            Expanded(
+              child: Column(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: [
+                  Text(
+                    strings.progressTitle,
+                    style: Theme.of(context).textTheme.titleLarge?.copyWith(
+                          color: colorScheme.onSurface,
+                          fontWeight: FontWeight.w700,
+                        ),
+                  ),
+                  const SizedBox(height: 4),
+                  Text(
+                    subtitle,
+                    style: Theme.of(context).textTheme.bodyMedium?.copyWith(
+                          color: colorScheme.onSurfaceVariant,
+                        ),
+                  ),
+                ],
+              ),
             ),
-          ),
-          const SizedBox(width: 14),
-          Expanded(
-            child: Column(
-              crossAxisAlignment: CrossAxisAlignment.start,
-              children: [
-                Text(
-                  strings.progressTitle,
-                  style: AppTypography.title.copyWith(color: textColor),
-                ),
-                const SizedBox(height: 4),
-                Text(
-                  analytics.dailyReview.isEmpty
-                      ? strings.noDueItems
-                      : strings.dueItems(analytics.dailyReview.length),
-                  style: AppTypography.body.copyWith(color: secondaryText),
-                ),
-              ],
-            ),
-          ),
-        ],
+          ],
+        ),
       ),
     );
   }
@@ -148,15 +191,13 @@ class _StatsGrid extends StatelessWidget {
     required this.analytics,
     required this.strings,
     required this.availableWidth,
-    required this.textColor,
-    required this.secondaryText,
+    required this.colorScheme,
   });
 
   final LearnerDashboardAnalytics analytics;
   final _DashboardStrings strings;
   final double availableWidth;
-  final Color textColor;
-  final Color secondaryText;
+  final ColorScheme colorScheme;
 
   @override
   Widget build(BuildContext context) {
@@ -168,25 +209,25 @@ class _StatsGrid extends StatelessWidget {
         label: strings.retention,
         value: '${(analytics.retentionRate * 100).round()}%',
         icon: Icons.memory_rounded,
-        accent: AppColors.secondary,
+        accent: colorScheme.secondary,
       ),
       _StatData(
         label: strings.masteredWords,
         value: '${analytics.masteredWords}',
         icon: Icons.verified_rounded,
-        accent: AppColors.mastery,
+        accent: colorScheme.tertiary,
       ),
       _StatData(
         label: strings.streakDays,
         value: '${analytics.currentStreakDays}',
         icon: Icons.local_fire_department_rounded,
-        accent: AppColors.streak,
+        accent: colorScheme.error,
       ),
       _StatData(
         label: strings.progressBand,
         value: analytics.progressBand,
         icon: Icons.route_rounded,
-        accent: AppColors.achievement,
+        accent: colorScheme.primary,
       ),
     ];
 
@@ -197,26 +238,31 @@ class _StatsGrid extends StatelessWidget {
         for (final item in items)
           SizedBox(
             width: width,
-            child: AppGlassCard(
-              glowColor: item.accent,
-              child: Column(
-                crossAxisAlignment: CrossAxisAlignment.start,
-                children: [
-                  Icon(item.icon, color: item.accent),
-                  const SizedBox(height: 14),
-                  Text(
-                    item.value,
-                    style: AppTypography.title.copyWith(
-                      color: textColor,
-                      fontSize: 24,
+            child: Semantics(
+              label: '${item.label}: ${item.value}',
+              child: AppGlassCard(
+                glowColor: item.accent,
+                child: Column(
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  children: [
+                    Icon(item.icon, color: item.accent),
+                    const SizedBox(height: 14),
+                    Text(
+                      item.value,
+                      style: Theme.of(context).textTheme.headlineSmall?.copyWith(
+                            color: colorScheme.onSurface,
+                            fontWeight: FontWeight.w700,
+                          ),
                     ),
-                  ),
-                  const SizedBox(height: 3),
-                  Text(
-                    item.label,
-                    style: AppTypography.label.copyWith(color: secondaryText),
-                  ),
-                ],
+                    const SizedBox(height: 3),
+                    Text(
+                      item.label,
+                      style: Theme.of(context).textTheme.labelMedium?.copyWith(
+                            color: colorScheme.onSurfaceVariant,
+                          ),
+                    ),
+                  ],
+                ),
               ),
             ),
           ),
@@ -229,58 +275,75 @@ class _ProgressCard extends StatelessWidget {
   const _ProgressCard({
     required this.analytics,
     required this.strings,
-    required this.textColor,
-    required this.secondaryText,
+    required this.colorScheme,
   });
 
   final LearnerDashboardAnalytics analytics;
   final _DashboardStrings strings;
-  final Color textColor;
-  final Color secondaryText;
+  final ColorScheme colorScheme;
 
   @override
   Widget build(BuildContext context) {
     final percent = (analytics.a1ToB1Progress * 100).round();
-    return AppGlassCard(
-      glowColor: AppColors.mastery,
-      child: Column(
-        crossAxisAlignment: CrossAxisAlignment.stretch,
-        children: [
-          Row(
-            children: [
-              Expanded(
-                child: Text(
-                  strings.curriculumProgress,
-                  style: AppTypography.title.copyWith(color: textColor),
+    final summary = strings.progressSummary(
+      analytics.progressBand,
+      analytics.trackedItems,
+      (analytics.masteryIndex * 100).round(),
+    );
+
+    return Semantics(
+      container: true,
+      label: '${strings.curriculumProgress}: $percent percent. $summary',
+      child: AppGlassCard(
+        glowColor: colorScheme.tertiary,
+        child: Column(
+          crossAxisAlignment: CrossAxisAlignment.stretch,
+          children: [
+            Row(
+              children: [
+                Expanded(
+                  child: Text(
+                    strings.curriculumProgress,
+                    style: Theme.of(context).textTheme.titleLarge?.copyWith(
+                          color: colorScheme.onSurface,
+                        ),
+                  ),
                 ),
-              ),
-              Text(
-                '$percent%',
-                style: AppTypography.label.copyWith(color: AppColors.mastery),
-              ),
-            ],
-          ),
-          const SizedBox(height: 12),
-          ClipRRect(
-            borderRadius: BorderRadius.circular(12),
-            child: LinearProgressIndicator(
-              value: analytics.a1ToB1Progress,
-              minHeight: 10,
-              backgroundColor: AppColors.mastery.withAlpha(28),
-              valueColor:
-                  const AlwaysStoppedAnimation<Color>(AppColors.mastery),
+                Text(
+                  '$percent%',
+                  style: Theme.of(context).textTheme.titleMedium?.copyWith(
+                        color: colorScheme.tertiary,
+                        fontWeight: FontWeight.w700,
+                      ),
+                ),
+              ],
             ),
-          ),
-          const SizedBox(height: 10),
-          Text(
-            strings.progressSummary(
-              analytics.progressBand,
-              analytics.trackedItems,
-              (analytics.masteryIndex * 100).round(),
+            const SizedBox(height: 12),
+            ClipRRect(
+              borderRadius: BorderRadius.circular(12),
+              child: TweenAnimationBuilder<double>(
+                tween: Tween(begin: 0, end: analytics.a1ToB1Progress),
+                duration: const Duration(milliseconds: 800),
+                curve: Curves.easeOutCubic,
+                builder: (context, value, _) {
+                  return LinearProgressIndicator(
+                    value: value,
+                    minHeight: 10,
+                    backgroundColor: colorScheme.surfaceContainerHighest,
+                    valueColor: AlwaysStoppedAnimation<Color>(colorScheme.tertiary),
+                  );
+                },
+              ),
             ),
-            style: AppTypography.body.copyWith(color: secondaryText),
-          ),
-        ],
+            const SizedBox(height: 10),
+            Text(
+              summary,
+              style: Theme.of(context).textTheme.bodyMedium?.copyWith(
+                    color: colorScheme.onSurfaceVariant,
+                  ),
+            ),
+          ],
+        ),
       ),
     );
   }
@@ -290,76 +353,86 @@ class _ErrorBankCard extends StatelessWidget {
   const _ErrorBankCard({
     required this.analytics,
     required this.strings,
-    required this.textColor,
-    required this.secondaryText,
+    required this.colorScheme,
     required this.onStartQuickReview,
   });
 
   final LearnerDashboardAnalytics analytics;
   final _DashboardStrings strings;
-  final Color textColor;
-  final Color secondaryText;
+  final ColorScheme colorScheme;
   final ValueChanged<List<String>>? onStartQuickReview;
 
   @override
   Widget build(BuildContext context) {
     final queue = analytics.dailyReview;
     final ids = queue.map((item) => item.itemId).toList(growable: false);
-    return AppGlassCard(
-      glowColor: AppColors.tertiary,
-      child: Column(
-        crossAxisAlignment: CrossAxisAlignment.stretch,
-        children: [
-          Row(
-            children: [
-              const Icon(
-                Icons.error_outline_rounded,
-                color: AppColors.tertiary,
-              ),
-              const SizedBox(width: 10),
-              Expanded(
-                child: Text(
-                  strings.errorBank,
-                  style: AppTypography.title.copyWith(color: textColor),
+    final note = queue.isEmpty ? strings.noStrugglingWords : strings.priorityNote;
+
+    return Semantics(
+      container: true,
+      label: '${strings.errorBank}. $note',
+      child: AppGlassCard(
+        glowColor: colorScheme.primary,
+        child: Column(
+          crossAxisAlignment: CrossAxisAlignment.stretch,
+          children: [
+            Row(
+              children: [
+                Icon(
+                  Icons.error_outline_rounded,
+                  color: colorScheme.primary,
+                ),
+                const SizedBox(width: 10),
+                Expanded(
+                  child: Text(
+                    strings.errorBank,
+                    style: Theme.of(context).textTheme.titleLarge?.copyWith(
+                          color: colorScheme.onSurface,
+                        ),
+                  ),
+                ),
+              ],
+            ),
+            const SizedBox(height: 6),
+            Text(
+              note,
+              style: Theme.of(context).textTheme.bodyMedium?.copyWith(
+                    color: colorScheme.onSurfaceVariant,
+                  ),
+            ),
+            if (queue.isNotEmpty) ...[
+              const SizedBox(height: 14),
+              for (final item in queue.take(5)) ...[
+                _ReviewRow(
+                  item: item,
+                  strings: strings,
+                  colorScheme: colorScheme,
+                  onTap: onStartQuickReview == null
+                      ? null
+                      : () => onStartQuickReview!([item.itemId]),
+                ),
+                const SizedBox(height: 8),
+              ],
+              const SizedBox(height: 4),
+              Semantics(
+                button: true,
+                label: strings.quickReview,
+                child: FilledButton.icon(
+                  onPressed: onStartQuickReview == null
+                      ? null
+                      : () => onStartQuickReview!(ids),
+                  icon: const Icon(Icons.bolt_rounded),
+                  label: Text(strings.quickReview),
+                  style: FilledButton.styleFrom(
+                    minimumSize: const Size.fromHeight(48),
+                    backgroundColor: colorScheme.primary,
+                    foregroundColor: colorScheme.onPrimary,
+                  ),
                 ),
               ),
             ],
-          ),
-          const SizedBox(height: 6),
-          Text(
-            queue.isEmpty ? strings.noStrugglingWords : strings.priorityNote,
-            style: AppTypography.body.copyWith(color: secondaryText),
-          ),
-          if (queue.isNotEmpty) ...[
-            const SizedBox(height: 14),
-            for (final item in queue.take(5)) ...[
-              _ReviewRow(
-                item: item,
-                strings: strings,
-                textColor: textColor,
-                secondaryText: secondaryText,
-                onTap: onStartQuickReview == null
-                    ? null
-                    : () => onStartQuickReview!([item.itemId]),
-              ),
-              const SizedBox(height: 8),
-            ],
-            const SizedBox(height: 4),
-            FilledButton.icon(
-              onPressed: onStartQuickReview == null
-                  ? null
-                  : () => onStartQuickReview!(ids),
-              icon: const Icon(Icons.bolt_rounded),
-              label: Text(strings.quickReview),
-              style: FilledButton.styleFrom(
-                backgroundColor: AppColors.primary,
-                foregroundColor: Colors.white,
-                textStyle: AppTypography.label,
-                padding: const EdgeInsets.symmetric(vertical: 14),
-              ),
-            ),
           ],
-        ],
+        ),
       ),
     );
   }
@@ -369,56 +442,62 @@ class _ReviewRow extends StatelessWidget {
   const _ReviewRow({
     required this.item,
     required this.strings,
-    required this.textColor,
-    required this.secondaryText,
+    required this.colorScheme,
     this.onTap,
   });
 
   final AdaptiveReviewItem item;
   final _DashboardStrings strings;
-  final Color textColor;
-  final Color secondaryText;
+  final ColorScheme colorScheme;
   final VoidCallback? onTap;
 
   @override
   Widget build(BuildContext context) {
     final priority = item.priority.round();
-    return AppGlassCard(
-      onTap: onTap,
-      blur: 10,
-      opacity: .08,
-      borderRadius: 20,
-      padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 10),
-      child: Row(
-        children: [
-          Expanded(
-            child: Column(
-              crossAxisAlignment: CrossAxisAlignment.start,
-              children: [
-                Text(
-                  item.displayLabel,
-                  maxLines: 1,
-                  overflow: TextOverflow.ellipsis,
-                  style: AppTypography.body.copyWith(
-                    color: textColor,
-                    fontWeight: FontWeight.w800,
+    final label = strings.reviewRow(priority, item.reviewIntervalDays);
+
+    return Semantics(
+      button: onTap != null,
+      label: '${item.displayLabel}. $label',
+      child: AppGlassCard(
+        onTap: onTap,
+        blur: 10,
+        opacity: .08,
+        borderRadius: 20,
+        padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 10),
+        child: Row(
+          children: [
+            Expanded(
+              child: Column(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: [
+                  Text(
+                    item.displayLabel,
+                    maxLines: 1,
+                    overflow: TextOverflow.ellipsis,
+                    style: Theme.of(context).textTheme.bodyLarge?.copyWith(
+                          color: colorScheme.onSurface,
+                          fontWeight: FontWeight.w700,
+                        ),
                   ),
-                ),
-                const SizedBox(height: 2),
-                Text(
-                  strings.reviewRow(priority, item.reviewIntervalDays),
-                  style: AppTypography.label.copyWith(color: secondaryText),
-                ),
-              ],
+                  const SizedBox(height: 2),
+                  Text(
+                    label,
+                    style: Theme.of(context).textTheme.labelMedium?.copyWith(
+                          color: colorScheme.onSurfaceVariant,
+                        ),
+                  ),
+                ],
+              ),
             ),
-          ),
-          if (onTap != null)
-            const Icon(
-              Icons.arrow_forward_rounded,
-              color: AppColors.primary,
-              size: 20,
-            ),
-        ],
+            if (onTap != null)
+              Icon(
+                Icons.arrow_forward_rounded,
+                color: colorScheme.primary,
+                size: 20,
+              ),
+          ],
+        ),
       ),
     );
   }
@@ -474,8 +553,7 @@ final class _DashboardStrings {
   });
 
   static _DashboardStrings forLanguageCode(String languageCode) {
-    final code =
-        languageCode.trim().toLowerCase().split(RegExp('[-_]')).first;
+    final code = languageCode.trim().toLowerCase().split(RegExp('[-_]')).first;
     if (code == 'ar') return _arabic;
     if (code == 'de') return _german;
     return _english;
