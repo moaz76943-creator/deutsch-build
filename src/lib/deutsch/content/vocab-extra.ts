@@ -3071,4 +3071,296 @@ export const vocabExtra = [
     example: 'Der Student lernt für die Prüfung.',
     exampleAr: 'الطالب يدرس للامتحان.'
   },
+
+  {
+    id: 'v-extra-901',
+    type: 'verb',
+    infinitive: 'spielen',
+    arabic: 'يلعب',
+    conjugation: {
+      ich: 'spiele',
+      du: 'spielst',
+      er: 'spielt',
+      wir: 'spielen',
+      ihr: 'spielt',
+      sie_pl: 'spielen',
+      präteritum: 'spielte',
+      perfekt: 'hat gespielt',
+      aux: 'haben'
+    },
+    example: 'Die Kinder spielen im Park Fußball.',
+    exampleAr: 'الأطفال يلعبون كرة القدم في الحديقة.'
+  },
+  {
+    id: 'v-extra-902',
+    type: 'verb',
+    infinitive: 'hören',
+    arabic: 'يسمع / يستمع',
+    conjugation: {
+      ich: 'höre',
+      du: 'hörst',
+      er: 'hört',
+      wir: 'hören',
+      ihr: 'hört',
+      sie_pl: 'hören',
+      präteritum: 'hörte',
+      perfekt: 'hat gehört',
+      aux: 'haben'
+    },
+    example: 'Ich höre gerne Musik am Abend.',
+    exampleAr: 'أحب أن أستمع إلى الموسيقى في المساء.'
+  },
+  {
+    id: 'v-extra-903',
+    type: 'verb',
+    infinitive: 'laufen',
+    arabic: 'يجري / يمشي',
+    conjugation: {
+      ich: 'laufe',
+      du: 'läufst',
+      er: 'läuft',
+      wir: 'laufen',
+      ihr: 'lauft',
+      sie_pl: 'laufen',
+      präteritum: 'lief',
+      perfekt: 'ist gelaufen',
+      aux: 'sein'
+    },
+    example: 'Wir laufen jeden Morgen im Park.',
+    exampleAr: 'نحن نجري كل صباح في الحديقة.'
+  },
+  {
+    id: 'v-extra-904',
+    type: 'verb',
+    infinitive: 'fahren',
+    arabic: 'يقود / يسافر',
+    conjugation: {
+      ich: 'fahre',
+      du: 'fährst',
+      er: 'fährt',
+      wir: 'fahren',
+      ihr: 'fahrt',
+      sie_pl: 'fahren',
+      präteritum: 'fuhr',
+      perfekt: 'ist gefahren',
+      aux: 'sein'
+    },
+    example: 'Er fährt mit dem Zug nach München.',
+    exampleAr: 'هو يسافر بالقطار إلى ميونخ.'
+  },
+  {
+    id: 'v-extra-905',
+    type: 'verb',
+    infinitive: 'stehen',
+    arabic: 'يقف',
+    conjugation: {
+      ich: 'stehe',
+      du: 'stehst',
+      er: 'steht',
+      wir: 'stehen',
+      ihr: 'steht',
+      sie_pl: 'stehen',
+      präteritum: 'stand',
+      perfekt: 'hat gestanden',
+      aux: 'haben'
+    },
+    example: 'Das Auto steht vor dem Haus.',
+    exampleAr: 'السيارة تقف أمام المنزل.'
+  },
+  {
+    id: 'v-extra-906',
+    type: 'verb',
+    infinitive: 'sitzen',
+    arabic: 'يجلس',
+    conjugation: {
+      ich: 'sitze',
+      du: 'sitzt',
+      er: 'sitzt',
+      wir: 'sitzen',
+      ihr: 'sitzt',
+      sie_pl: 'sitzen',
+      präteritum: 'saß',
+      perfekt: 'hat gesessen',
+      aux: 'haben'
+    },
+    example: 'Wir sitzen am Tisch und essen.',
+    exampleAr: 'نحن نجلس على الطاولة ونأكل.'
+  },
+  {
+    id: 'v-extra-907',
+    type: 'verb',
+    infinitive: 'bringen',
+    arabic: 'يجلب / يحضر',
+    conjugation: {
+      ich: 'bringe',
+      du: 'bringst',
+      er: 'bringt',
+      wir: 'bringen',
+      ihr: 'bringt',
+      sie_pl: 'bringen',
+      präteritum: 'brachte',
+      perfekt: 'hat gebracht',
+      aux: 'haben'
+    },
+    example: 'Kannst du mir bitte Wasser bringen?',
+    exampleAr: 'هل يمكنك أن تحضر لي ماء من فضلك؟'
+  },
+  {
+    id: 'v-extra-908',
+    type: 'verb',
+    infinitive: 'holen',
+    arabic: 'يجلب / يحضر',
+    conjugation: {
+      ich: 'hole',
+      du: 'holst',
+      er: 'holt',
+      wir: 'holen',
+      ihr: 'holt',
+      sie_pl: 'holen',
+      präteritum: 'holte',
+      perfekt: 'hat geholt',
+      aux: 'haben'
+    },
+    example: 'Ich hole das Buch aus dem Regal.',
+    exampleAr: 'أنا أحضر الكتاب من الرف.'
+  },
+  {
+    id: 'v-extra-909',
+    type: 'verb',
+    infinitive: 'öffnen',
+    arabic: 'يفتح',
+    conjugation: {
+      ich: 'öffne',
+      du: 'öffnest',
+      er: 'öffnet',
+      wir: 'öffnen',
+      ihr: 'öffnet',
+      sie_pl: 'öffnen',
+      präteritum: 'öffnete',
+      perfekt: 'hat geöffnet',
+      aux: 'haben'
+    },
+    example: 'Bitte öffne das Fenster.',
+    exampleAr: 'من فضلك افتح النافذة.'
+  },
+  {
+    id: 'v-extra-910',
+    type: 'verb',
+    infinitive: 'warten',
+    arabic: 'ينتظر',
+    conjugation: {
+      ich: 'warte',
+      du: 'wartest',
+      er: 'wartet',
+      wir: 'warten',
+      ihr: 'wartet',
+      sie_pl: 'warten',
+      präteritum: 'wartete',
+      perfekt: 'hat gewartet',
+      aux: 'haben'
+    },
+    example: 'Wir warten auf den Bus.',
+    exampleAr: 'نحن ننتظر الحافلة.'
+  },
+  {
+    id: 'v-extra-911',
+    type: 'noun',
+    word: 'Haus',
+    article: 'das',
+    plural: 'Häuser',
+    arabic: 'المنزل',
+    example: 'Unser Haus hat einen großen Garten.',
+    exampleAr: 'منزلنا لديه حديقة كبيرة.'
+  },
+  {
+    id: 'v-extra-912',
+    type: 'noun',
+    word: 'Apfel',
+    article: 'der',
+    plural: 'Äpfel',
+    arabic: 'التفاحة',
+    example: 'Der Apfel ist rot und süß.',
+    exampleAr: 'التفاحة حمراء وحلوة.'
+  },
+  {
+    id: 'v-extra-913',
+    type: 'noun',
+    word: 'Wasser',
+    article: 'das',
+    plural: 'Wasser',
+    arabic: 'الماء',
+    example: 'Ich trinke jeden Tag viel Wasser.',
+    exampleAr: 'أنا أشرب الكثير من الماء كل يوم.'
+  },
+  {
+    id: 'v-extra-914',
+    type: 'noun',
+    word: 'Freund',
+    article: 'der',
+    plural: 'Freunde',
+    arabic: 'الصديق',
+    example: 'Mein Freund kommt heute Abend.',
+    exampleAr: 'صديقي يأتي هذا المساء.'
+  },
+  {
+    id: 'v-extra-915',
+    type: 'noun',
+    word: 'Mutter',
+    article: 'die',
+    plural: 'Mütter',
+    arabic: 'الأم',
+    example: 'Meine Mutter kocht sehr gut.',
+    exampleAr: 'أمي تطبخ جيداً جداً.'
+  },
+  {
+    id: 'v-extra-916',
+    type: 'noun',
+    word: 'Kind',
+    article: 'das',
+    plural: 'Kinder',
+    arabic: 'الطفل',
+    example: 'Das Kind spielt im Garten.',
+    exampleAr: 'الطفل يلعب في الحديقة.'
+  },
+  {
+    id: 'v-extra-917',
+    type: 'noun',
+    word: 'Zeit',
+    article: 'die',
+    plural: 'Zeiten',
+    arabic: 'الوقت',
+    example: 'Ich habe keine Zeit heute.',
+    exampleAr: 'ليس لدي وقت اليوم.'
+  },
+  {
+    id: 'v-extra-918',
+    type: 'noun',
+    word: 'Tag',
+    article: 'der',
+    plural: 'Tage',
+    arabic: 'اليوم',
+    example: 'Heute ist ein schöner Tag.',
+    exampleAr: 'اليوم يوم جميل.'
+  },
+  {
+    id: 'v-extra-919',
+    type: 'noun',
+    word: 'Stadt',
+    article: 'die',
+    plural: 'Städte',
+    arabic: 'المدينة',
+    example: 'Berlin ist eine große Stadt.',
+    exampleAr: 'برلين مدينة كبيرة.'
+  },
+  {
+    id: 'v-extra-920',
+    type: 'noun',
+    word: 'Straße',
+    article: 'die',
+    plural: 'Straßen',
+    arabic: 'الشارع',
+    example: 'Die Straße ist sehr laut.',
+    exampleAr: 'الشارع صاخب جداً.'
+  }
+
 ];
