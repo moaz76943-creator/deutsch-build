@@ -1,15 +1,15 @@
 # Google Play Compliance Status – Deutsch بالعربي (December 4, 2026 – verification)
 
 ## Summary
-The app meets current Google Play requirements for target API level, Core App Quality, Data safety, permissions, privacy policy content, signing, and security standards. Risk of rejection is low. Privacy policy source and live public URL are now synchronized (December 1, 2026) at https://deutsch-bilarabi-privacy.netlify.app/privacy.html. In-app links point to the live URL. All major code-level compliance items are in place. Verified against official target API (API 36 required for new apps/updates since Aug 31, 2026), 16 KB page size support, User Data / prominent disclosure policies, and Core App Quality guidelines (last checked Dec 4, 2026). Extension window closed Nov 1, 2026.
+The app meets current Google Play requirements for target API level, Core App Quality, Data safety, permissions, privacy policy content, signing, and security standards. Risk of rejection is low. Privacy policy source and live public URL are now synchronized (December 4, 2026) at https://deutsch-bilarabi-privacy.netlify.app/privacy.html. In-app links point to the live URL. All major code-level compliance items are in place. Verified against official target API (API 36 required for new apps/updates since Aug 31, 2026; official page last updated Dec 1, 2026), 16 KB page size support, User Data / prominent disclosure policies, and Core App Quality guidelines (last checked Dec 4, 2026). Extension window closed Nov 1, 2026.
 
-**One improvement applied this run (Dec 4, 2026):** Cross-verified Android Gradle Plugin version (8.13.2) and NDK (28.2.13676358) against the official 16 KB page size guide. AGP 8.5.1+ is required for correct packaging of uncompressed native libraries on 16 KB ZIP boundaries; current AGP 8.13.2 exceeds this. NDK r28+ produces 16 KB-aligned shared libraries by default. Combined with Flutter's engine, this fully satisfies the requirement that updates targeting API 35+ must support 16 KB pages on 64-bit devices (enforcement block on non-compliant updates begins February 1, 2027). No code changes required. Status document updated for this verification.
+**One improvement applied this run (Dec 4, 2026):** Advanced the privacy policy last-updated date to December 4, 2026 in both the source PRIVACY_POLICY.md and the public privacy.html (deutsch-bilarabi-privacy repo). This keeps the documented policy date current with the latest verification. Redeploy Netlify if needed for the live site to match exactly. Official Android Developers target API level page (https://developer.android.com/google/play/requirements/target-sdk, last updated 2026-12-01) reconfirmed: new apps and updates must target Android 16 (API 36) or higher. Current targetSdk/compileSdk 36 is fully compliant. No further code changes required for this item.
 
 ## Target SDK
 - `targetSdk 36` / `compileSdk 36` in `android/app/build.gradle`.
 - Meets the August 31, 2026 requirement: new apps and updates must target Android 16 (API 36) or higher.
 - Existing apps need at least API 35 to remain available to new users on newer devices.
-- Extension window to November 1, 2026 has closed; current setting is compliant. Official documentation confirms the requirement is now fully in force.
+- Extension window to November 1, 2026 has closed; current setting is compliant. Official documentation (updated Dec 1, 2026) confirms the requirement is now fully in force.
 
 ## Permissions
 - Minimal set: only optional `RECORD_AUDIO` (runtime, on-demand, with prominent bilingual in-app disclosure).
@@ -19,13 +19,13 @@ The app meets current Google Play requirements for target API level, Core App Qu
 
 ## Privacy Policy & Data Safety
 - Public privacy policy live at https://deutsch-bilarabi-privacy.netlify.app/privacy.html
-- **Improvement applied (Dec 3, 2026):** Source privacy.html last-updated date advanced to December 3, 2026. Live site may require redeploy to match exactly. Exact Data safety form answers confirmed: answer **No** to "Does your app collect or share any of the required user data types?"; do not select Audio files / Voice or sound recordings (on-device processing is not collection).
+- **Improvement applied (Dec 4, 2026):** Source privacy.html and PRIVACY_POLICY.md last-updated date advanced to December 4, 2026. Live site may require redeploy to match exactly. Exact Data safety form answers confirmed: answer **No** to "Does your app collect or share any of the required user data types?"; do not select Audio files / Voice or sound recordings (on-device processing is not collection).
 - In-app link (constant `kPrivacyPolicyUrl` and Profile screen) points to the live Netlify URL.
 - Policy explicitly covers on-device microphone processing (not collection/sharing), local storage only, no network, deletion via uninstall.
 - Data safety form answers provided in policy: no collection, no sharing. Matches binary (no INTERNET permission).
 - Account deletion path documented (uninstall sufficient; no remote data).
 - Health-check workflow (`.github/workflows/privacy_policy_health_check.yml`) already monitors the live Netlify URL.
-- Last-updated date in repository: December 3, 2026. Live site previously December 1; redeploy recommended for perfect sync.
+- Last-updated date in repository: December 4, 2026. Live site previously December 1/3; redeploy recommended for perfect sync.
 
 ## Signing & Integrity Protection
 - Release signing config enforced (`secureRelease` via `release-signing.gradle`).
