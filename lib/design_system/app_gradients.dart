@@ -13,6 +13,16 @@ abstract final class AppGradients {
     stops: <double>[0.0, 0.34, 0.72, 1.0],
   );
 
+  static const LinearGradient lightHero = LinearGradient(
+    begin: Alignment.topLeft,
+    end: Alignment.bottomRight,
+    colors: <Color>[
+      Color(0xFF365AA8),
+      Color(0xFF5B8DEF),
+      Color(0xFFAFC6FF),
+    ],
+  );
+
   static const LinearGradient deepOcean = LinearGradient(
     begin: Alignment.topLeft,
     end: Alignment.bottomRight,
@@ -70,6 +80,16 @@ abstract final class AppGradients {
       Color(0xFF081325),
       Color(0xFF0C1E3C),
       Color(0xFF12284A),
+    ],
+  );
+
+  static const LinearGradient lightScaffold = LinearGradient(
+    begin: Alignment.topCenter,
+    end: Alignment.bottomCenter,
+    colors: <Color>[
+      Color(0xFFF8FAFC),
+      Color(0xFFF1F5F9),
+      Color(0xFFE2E8F0),
     ],
   );
 
