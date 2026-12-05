@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:speech_to_text/speech_to_text.dart' as stt;
 import 'package:permission_handler/permission_handler.dart';
 import 'package:flutter_tts/flutter_tts.dart';
+import 'package:deutsch_build/core/privacy/microphone_disclosure.dart';
 
 class PronunciationTrainerScreen extends StatefulWidget {
   final String expectedPhrase;
@@ -25,11 +26,11 @@ class _PronunciationTrainerScreenState extends State<PronunciationTrainerScreen>
   double _confidence = 0.0;
   double _score = 0.0;
   bool _hasPermission = false;
+  bool _speechInitialized = false;
 
   @override
   void initState() {
     super.initState();
-    _initSpeech();
     _initTts();
   }
 
@@ -38,20 +39,30 @@ class _PronunciationTrainerScreenState extends State<PronunciationTrainerScreen>
     await _tts.setSpeechRate(0.5);
   }
 
-  Future<void> _initSpeech() async {
+  Future<bool> _ensurePermissionAndSpeech() async {
+    if (_hasPermission && _speechInitialized) return true;
+
+    // Google Play User Data policy: prominent in-app disclosure must
+    // immediately precede the runtime RECORD_AUDIO permission request.
+    final accepted = await showMicrophoneDisclosure(context);
+    if (!accepted || !mounted) return false;
+
     final status = await Permission.microphone.request();
     _hasPermission = status.isGranted;
-    if (_hasPermission) {
+    if (_hasPermission && !_speechInitialized) {
       await _speech.initialize(
         onStatus: (status) => setState(() => _isListening = status == 'listening'),
         onError: (error) => debugPrint('Speech error: $error'),
       );
+      _speechInitialized = true;
     }
     setState(() {});
+    return _hasPermission;
   }
 
   void _startListening() async {
-    if (!_hasPermission || !_speech.isAvailable) return;
+    final ready = await _ensurePermissionAndSpeech();
+    if (!ready || !_speech.isAvailable) return;
     await _speech.listen(
       onResult: (result) {
         setState(() {
