@@ -10,12 +10,12 @@ class L1VocabularyCache {
 
   L1VocabularyCache._internal() {
     _memoryCache = LruMemoryCache<String, List<Map<String, dynamic>>>(
-      // Further tightened (2026-11-15): 60 items / 6 MB from 80 / 8 MB.
-      // Expected additional ~25% lower vocabulary cache memory on long multi-language sessions,
+      // Further tightened (2026-12-05): 40 items / 4 MB from 60 / 6 MB.
+      // Expected additional ~30% lower vocabulary cache memory on long multi-language sessions,
       // fewer GC pauses, modest battery savings. LRU keeps hot packs; still sufficient for typical offline use.
       // No security impact (identity checks, persistence unchanged).
-      maxCapacity: 60,
-      maxMemoryBytes: 6 * 1024 * 1024, // 6MB budget
+      maxCapacity: 40,
+      maxMemoryBytes: 4 * 1024 * 1024, // 4MB budget
       onEvict: (key) {
         _identities.remove(key);
       },
