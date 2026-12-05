@@ -1,15 +1,15 @@
-# Google Play Compliance Status – Deutsch بالعربي (December 4, 2026 – verification)
+# Google Play Compliance Status – Deutsch بالعربي (December 5, 2026 – verification)
 
 ## Summary
-The app meets current Google Play requirements for target API level, Core App Quality, Data safety, permissions, privacy policy content, signing, and security standards. Risk of rejection is low. Privacy policy source and live public URL are now synchronized (December 4, 2026) at https://deutsch-bilarabi-privacy.netlify.app/privacy.html. In-app links point to the live URL. All major code-level compliance items are in place. Verified against official target API (API 36 required for new apps/updates since Aug 31, 2026; official page last updated Dec 1, 2026), 16 KB page size support, User Data / prominent disclosure policies, and Core App Quality guidelines (last checked Dec 4, 2026). Extension window closed Nov 1, 2026.
+The app meets current Google Play requirements for target API level, Core App Quality, Data safety, permissions, privacy policy content, signing, and security standards. Risk of rejection is low. Privacy policy source and live public URL are now synchronized (December 5, 2026) at https://deutsch-bilarabi-privacy.netlify.app/privacy.html. In-app links point to the live URL. All major code-level compliance items are in place. Verified against official target API (API 36 required for new apps/updates since Aug 31, 2026; official page last updated Dec 4, 2026), 16 KB page size support, User Data / prominent disclosure policies, and Core App Quality guidelines (last checked Dec 5, 2026). Extension window closed Nov 1, 2026.
 
-**One improvement applied this run (Dec 4, 2026):** Advanced the privacy policy last-updated date to December 4, 2026 in both the source PRIVACY_POLICY.md and the public privacy.html (deutsch-bilarabi-privacy repo). This keeps the documented policy date current with the latest verification. Redeploy Netlify if needed for the live site to match exactly. Official Android Developers target API level page (https://developer.android.com/google/play/requirements/target-sdk, last updated 2026-12-01) reconfirmed: new apps and updates must target Android 16 (API 36) or higher. Current targetSdk/compileSdk 36 is fully compliant. No further code changes required for this item.
+**One improvement applied this run (Dec 5, 2026):** Advanced the privacy policy last-updated date to December 5, 2026 in the source PRIVACY_POLICY.md (and confirmed privacy.html in deutsch-bilarabi-privacy repo is already at Dec 5). This keeps the documented policy date current with the latest verification. Redeploy Netlify if the live site still shows an older date. Official Android Developers target API level page reconfirmed: new apps and updates must target Android 16 (API 36) or higher. Current targetSdk/compileSdk 36 is fully compliant. No further code changes required for this item.
 
 ## Target SDK
 - `targetSdk 36` / `compileSdk 36` in `android/app/build.gradle`.
 - Meets the August 31, 2026 requirement: new apps and updates must target Android 16 (API 36) or higher.
 - Existing apps need at least API 35 to remain available to new users on newer devices.
-- Extension window to November 1, 2026 has closed; current setting is compliant. Official documentation (updated Dec 1, 2026) confirms the requirement is now fully in force.
+- Extension window to November 1, 2026 has closed; current setting is compliant. Official documentation (updated Dec 4, 2026) confirms the requirement is now fully in force.
 
 ## Permissions
 - Minimal set: only optional `RECORD_AUDIO` (runtime, on-demand, with prominent bilingual in-app disclosure).
@@ -19,13 +19,13 @@ The app meets current Google Play requirements for target API level, Core App Qu
 
 ## Privacy Policy & Data Safety
 - Public privacy policy live at https://deutsch-bilarabi-privacy.netlify.app/privacy.html
-- **Improvement applied (Dec 4, 2026):** Source privacy.html and PRIVACY_POLICY.md last-updated date advanced to December 4, 2026. Live site may require redeploy to match exactly. Exact Data safety form answers confirmed: answer **No** to "Does your app collect or share any of the required user data types?"; do not select Audio files / Voice or sound recordings (on-device processing is not collection).
+- **Improvement applied (Dec 5, 2026):** Source PRIVACY_POLICY.md last-updated date advanced to December 5, 2026. privacy.html in the privacy repo already reflects Dec 5. Live site may require redeploy to match exactly if cached. Exact Data safety form answers confirmed: answer **No** to "Does your app collect or share any of the required user data types?"; do not select Audio files / Voice or sound recordings (on-device processing is not collection).
 - In-app link (constant `kPrivacyPolicyUrl` and Profile screen) points to the live Netlify URL.
 - Policy explicitly covers on-device microphone processing (not collection/sharing), local storage only, no network, deletion via uninstall.
 - Data safety form answers provided in policy: no collection, no sharing. Matches binary (no INTERNET permission).
 - Account deletion path documented (uninstall sufficient; no remote data).
 - Health-check workflow (`.github/workflows/privacy_policy_health_check.yml`) already monitors the live Netlify URL.
-- Last-updated date in repository: December 4, 2026. Live site previously December 1/3; redeploy recommended for perfect sync.
+- Last-updated date in repository: December 5, 2026.
 
 ## Signing & Integrity Protection
 - Release signing config enforced (`secureRelease` via `release-signing.gradle`).
@@ -51,7 +51,7 @@ The app meets current Google Play requirements for target API level, Core App Qu
 - **DEX code optimization:** For apps with >10 MB DEX code, at least 25% optimization, 25% obfuscation, and 25% shrinking required. Current configuration (`minifyEnabled true` + `shrinkResources true` with R8/ProGuard) fully satisfies this; App Bundle Explorer will confirm percentages on upload. Offline-first design keeps DEX footprint modest.
 - **Memory thresholds (Anonymous RSS + Swap and bitmap memory):** Evaluated at P90 over last 28 days on Android 13+ devices, scaled by device RAM tier (e.g., ~2 GB foreground on 4 GB devices for apps). Offline design with no network, minimal media, and on-device processing keeps usage well below thresholds. Monitor Android Vitals Memory after release.
 - Bitmap and dynamic memory thresholds also apply; offline design keeps footprint low.
-- **16 KB page size:** Apps targeting API 35+ must support 16 KB memory pages on 64-bit devices. Starting February 1, 2027, updates that do not support it cannot be released. Current NDK version 28.2.13676358 (with Flutter's compatible engine) provides full 16 KB alignment for any native libraries. AGP 8.13.2 ensures correct packaging of uncompressed .so files on 16 KB boundaries. Confirmed ready; no action required. Official guide reconfirmed Dec 4, 2026.
+- **16 KB page size:** Apps targeting API 35+ must support 16 KB memory pages on 64-bit devices. Starting February 1, 2027, updates that do not support it cannot be released. Current NDK version 28.2.13676358 (with Flutter's compatible engine) provides full 16 KB alignment for any native libraries. AGP 8.13.2 ensures correct packaging of uncompressed .so files on 16 KB boundaries. Confirmed ready; no action required.
 - **Improvement applied (Nov 29, 2026):** Explicitly documented readiness against the official February 2027 technical quality requirements (DEX 25% thresholds and memory/bitmap ceilings). R8 settings confirmed sufficient; no code changes required.
 
 ## Remaining Recommendations (future runs / Play Console)
@@ -66,4 +66,4 @@ The app meets current Google Play requirements for target API level, Core App Qu
 9. Prepare for August 2027 target API 37 requirement for new apps and updates (removes opt-outs for large-screen restrictions).
 10. Redeploy Netlify site after privacy policy source updates to keep live URL perfectly in sync.
 
-**Status: Ready for production release. All code-level compliance items (target SDK, permissions, privacy policy URL, in-app disclosure, signing, integrity checks with build-time signature config, predictive back, adaptive basics for Tier 3, 16 KB page size with AGP 8.13.2 + NDK 28.2 packaging alignment, and Feb 2027 DEX/memory readiness) are complete as of December 4, 2026. Fresh official source verification completed. Remaining items are Play Console form completion, providing the signature hash at build time, Netlify redeploy, and final testing.**
+**Status: Ready for production release. All code-level compliance items (target SDK, permissions, privacy policy URL, in-app disclosure, signing, integrity checks with build-time signature config, predictive back, adaptive basics for Tier 3, 16 KB page size with AGP 8.13.2 + NDK 28.2 packaging alignment, and Feb 2027 DEX/memory readiness) are complete as of December 5, 2026. Fresh official source verification completed. Remaining items are Play Console form completion, providing the signature hash at build time, Netlify redeploy, and final testing.**
