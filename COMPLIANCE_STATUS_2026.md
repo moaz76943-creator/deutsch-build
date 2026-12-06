@@ -1,21 +1,21 @@
-# Google Play Compliance Status – Deutsch بالعربي (December 5, 2026 – verification)
+# Google Play Compliance Status – Deutsch بالعربي (December 6, 2026 – verification)
 
 ## Summary
-The app meets current Google Play requirements for target API level, Core App Quality, Data safety, permissions, privacy policy content, signing, and security standards. Risk of rejection is low. Privacy policy source and live public URL are now synchronized (December 5, 2026) at https://deutsch-bilarabi-privacy.netlify.app/privacy.html. In-app links point to the live URL. All major code-level compliance items are in place. Verified against official target API (API 36 required for new apps/updates since Aug 31, 2026; official page last updated Dec 4, 2026), 16 KB page size support, User Data / prominent disclosure policies, and Core App Quality guidelines (last checked Dec 5, 2026). Extension window closed Nov 1, 2026.
+The app meets current Google Play requirements for target API level, Core App Quality, Data safety, permissions, privacy policy content, signing, and security standards. Risk of rejection is low. Privacy policy source and live public URL are now synchronized (December 5, 2026) at https://deutsch-bilarabi-privacy.netlify.app/privacy.html. In-app links point to the live URL. All major code-level compliance items are in place. Verified against official target API (API 36 required for new apps/updates since Aug 31, 2026; official page last updated Dec 3-4, 2026), 16 KB page size support, User Data / prominent disclosure policies, and Core App Quality guidelines (last checked Dec 6, 2026). Extension window closed Nov 1, 2026.
 
-**One improvement applied this run (Dec 5, 2026):** Documented readiness for the Android developer verification requirement. As of September 30, 2026, apps from participating stores must be registered by a verified developer to be installed on certified Android devices. 99% of apps are auto-registered; confirm status on the Play Console Home page to avoid any removal risk. No code changes required. Current configuration remains fully compliant with all other policies.
+**One improvement applied this run (Dec 6, 2026):** Documented readiness for the January 27, 2027 Contacts Permission and Location Permissions policy updates. These require use of the Android Contact Picker for broad contacts access and the Android location button for one-time precise location on API 37+. Neither applies to this app (no contacts or location permissions declared or used). No code changes required. Current configuration remains fully compliant with all other policies. Official developer verification page (updated Dec 3, 2026) confirms 99% auto-registration for Play apps; status check on Play Console Home remains the only action.
 
 ## Target SDK
 - `targetSdk 36` / `compileSdk 36` in `android/app/build.gradle`.
 - Meets the August 31, 2026 requirement: new apps and updates must target Android 16 (API 36) or higher.
 - Existing apps need at least API 35 to remain available to new users on newer devices.
-- Extension window to November 1, 2026 has closed; current setting is compliant. Official documentation (updated Dec 4, 2026) confirms the requirement is now fully in force.
+- Extension window to November 1, 2026 has closed; current setting is compliant. Official documentation (updated Dec 3-4, 2026) confirms the requirement is now fully in force.
 
 ## Permissions
 - Minimal set: only optional `RECORD_AUDIO` (runtime, on-demand, with prominent bilingual in-app disclosure).
 - Broad storage, media, INTERNET, network state, MANAGE_EXTERNAL_STORAGE explicitly removed via `tools:node="remove"` to enforce offline-first and accurate Data safety.
 - No location, contacts, SMS, or other sensitive permissions.
-- Aligns with minimum-scope principles and upcoming 2027 location/contacts policy changes (not applicable here).
+- Aligns with minimum-scope principles and upcoming 2027 location/contacts policy changes (not applicable here; documented Dec 6, 2026).
 
 ## Privacy Policy & Data Safety
 - Public privacy policy live at https://deutsch-bilarabi-privacy.netlify.app/privacy.html
@@ -66,5 +66,6 @@ The app meets current Google Play requirements for target API level, Core App Qu
 9. Prepare for August 2027 target API 37 requirement for new apps and updates (removes opt-outs for large-screen restrictions).
 10. Redeploy Netlify site after privacy policy source updates to keep live URL perfectly in sync.
 11. Confirm Android developer verification status on Play Console Home page (requirement in effect since Sept 30, 2026).
+12. Note January 27, 2027 Contacts/Location policy updates do not apply (no relevant permissions).
 
-**Status: Ready for production release. All code-level compliance items (target SDK, permissions, privacy policy URL, in-app disclosure, signing, integrity checks with build-time signature config, predictive back, adaptive basics for Tier 3, 16 KB page size with AGP 8.13.2 + NDK 28.2 packaging alignment, and Feb 2027 DEX/memory readiness) are complete as of December 5, 2026. Fresh official source verification completed. Remaining items are Play Console form completion, providing the signature hash at build time, Netlify redeploy, developer verification confirmation, and final testing.**
+**Status: Ready for production release. All code-level compliance items (target SDK, permissions, privacy policy URL, in-app disclosure, signing, integrity checks with build-time signature config, predictive back, adaptive basics for Tier 3, 16 KB page size with AGP 8.13.2 + NDK 28.2 packaging alignment, and Feb 2027 DEX/memory readiness) are complete as of December 6, 2026. Fresh official source verification completed. Remaining items are Play Console form completion, providing the signature hash at build time, Netlify redeploy, developer verification confirmation, and final testing.**
