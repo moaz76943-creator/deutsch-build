@@ -3361,6 +3361,296 @@ export const vocabExtra = [
     arabic: 'الشارع',
     example: 'Die Straße ist sehr laut.',
     exampleAr: 'الشارع صاخب جداً.'
-  }
+  },
 
+  {
+    id: 'v-extra-921',
+    type: 'verb',
+    infinitive: 'fragen',
+    arabic: 'يسأل',
+    conjugation: {
+      ich: 'frage',
+      du: 'fragst',
+      er: 'fragt',
+      wir: 'fragen',
+      ihr: 'fragt',
+      sie_pl: 'fragen',
+      präteritum: 'fragte',
+      perfekt: 'hat gefragt',
+      aux: 'haben'
+    },
+    example: 'Ich frage den Lehrer.',
+    exampleAr: 'أسأل المعلم.'
+  },
+  {
+    id: 'v-extra-922',
+    type: 'verb',
+    infinitive: 'antworten',
+    arabic: 'يجيب',
+    conjugation: {
+      ich: 'antworte',
+      du: 'antwortest',
+      er: 'antwortet',
+      wir: 'antworten',
+      ihr: 'antwortet',
+      sie_pl: 'antworten',
+      präteritum: 'antwortete',
+      perfekt: 'hat geantwortet',
+      aux: 'haben'
+    },
+    example: 'Sie antwortet auf die Frage.',
+    exampleAr: 'هي تجيب على السؤال.'
+  },
+  {
+    id: 'v-extra-923',
+    type: 'verb',
+    infinitive: 'geben',
+    arabic: 'يعطي',
+    conjugation: {
+      ich: 'gebe',
+      du: 'gibst',
+      er: 'gibt',
+      wir: 'geben',
+      ihr: 'gebt',
+      sie_pl: 'geben',
+      präteritum: 'gab',
+      perfekt: 'hat gegeben',
+      aux: 'haben'
+    },
+    example: 'Er gibt mir das Buch.',
+    exampleAr: 'هو يعطيني الكتاب.'
+  },
+  {
+    id: 'v-extra-924',
+    type: 'verb',
+    infinitive: 'nehmen',
+    arabic: 'يأخذ',
+    conjugation: {
+      ich: 'nehme',
+      du: 'nimmst',
+      er: 'nimmt',
+      wir: 'nehmen',
+      ihr: 'nehmt',
+      sie_pl: 'nehmen',
+      präteritum: 'nahm',
+      perfekt: 'hat genommen',
+      aux: 'haben'
+    },
+    example: 'Ich nehme den Bus.',
+    exampleAr: 'آخذ الحافلة.'
+  },
+  {
+    id: 'v-extra-925',
+    type: 'verb',
+    infinitive: 'finden',
+    arabic: 'يجد',
+    conjugation: {
+      ich: 'finde',
+      du: 'findest',
+      er: 'findet',
+      wir: 'finden',
+      ihr: 'findet',
+      sie_pl: 'finden',
+      präteritum: 'fand',
+      perfekt: 'hat gefunden',
+      aux: 'haben'
+    },
+    example: 'Wir finden den Weg.',
+    exampleAr: 'نحن نجد الطريق.'
+  },
+  {
+    id: 'v-extra-926',
+    type: 'verb',
+    infinitive: 'bleiben',
+    arabic: 'يبقى',
+    conjugation: {
+      ich: 'bleibe',
+      du: 'bleibst',
+      er: 'bleibt',
+      wir: 'bleiben',
+      ihr: 'bleibt',
+      sie_pl: 'bleiben',
+      präteritum: 'blieb',
+      perfekt: 'ist geblieben',
+      aux: 'sein'
+    },
+    example: 'Ich bleibe zu Hause.',
+    exampleAr: 'أبقى في المنزل.'
+  },
+  {
+    id: 'v-extra-927',
+    type: 'verb',
+    infinitive: 'verstehen',
+    arabic: 'يفهم',
+    conjugation: {
+      ich: 'verstehe',
+      du: 'verstehst',
+      er: 'versteht',
+      wir: 'verstehen',
+      ihr: 'versteht',
+      sie_pl: 'verstehen',
+      präteritum: 'verstand',
+      perfekt: 'hat verstanden',
+      aux: 'haben'
+    },
+    example: 'Verstehst du mich?',
+    exampleAr: 'هل تفهمني؟'
+  },
+  {
+    id: 'v-extra-928',
+    type: 'verb',
+    infinitive: 'kennen',
+    arabic: 'يعرف (شخصاً أو مكاناً)',
+    conjugation: {
+      ich: 'kenne',
+      du: 'kennst',
+      er: 'kennt',
+      wir: 'kennen',
+      ihr: 'kennt',
+      sie_pl: 'kennen',
+      präteritum: 'kannte',
+      perfekt: 'hat gekannt',
+      aux: 'haben'
+    },
+    example: 'Ich kenne die Stadt gut.',
+    exampleAr: 'أعرف المدينة جيداً.'
+  },
+  {
+    id: 'v-extra-929',
+    type: 'verb',
+    infinitive: 'wissen',
+    arabic: 'يعرف (معلومة)',
+    conjugation: {
+      ich: 'weiß',
+      du: 'weißt',
+      er: 'weiß',
+      wir: 'wissen',
+      ihr: 'wisst',
+      sie_pl: 'wissen',
+      präteritum: 'wusste',
+      perfekt: 'hat gewusst',
+      aux: 'haben'
+    },
+    example: 'Ich weiß die Antwort nicht.',
+    exampleAr: 'لا أعرف الإجابة.'
+  },
+  {
+    id: 'v-extra-930',
+    type: 'verb',
+    infinitive: 'mögen',
+    arabic: 'يحب / يفضل',
+    conjugation: {
+      ich: 'mag',
+      du: 'magst',
+      er: 'mag',
+      wir: 'mögen',
+      ihr: 'mögt',
+      sie_pl: 'mögen',
+      präteritum: 'mochte',
+      perfekt: 'hat gemocht',
+      aux: 'haben'
+    },
+    example: 'Ich mag Kaffee.',
+    exampleAr: 'أحب القهوة.'
+  },
+  {
+    id: 'v-extra-931',
+    type: 'noun',
+    word: 'Banane',
+    article: 'die',
+    plural: 'Bananen',
+    arabic: 'الموزة',
+    example: 'Die Banane ist gelb.',
+    exampleAr: 'الموزة صفراء.'
+  },
+  {
+    id: 'v-extra-932',
+    type: 'noun',
+    word: 'Milch',
+    article: 'die',
+    plural: 'Milch',
+    arabic: 'الحليب',
+    example: 'Ich trinke jeden Morgen Milch.',
+    exampleAr: 'أشرب الحليب كل صباح.'
+  },
+  {
+    id: 'v-extra-933',
+    type: 'noun',
+    word: 'Kaffee',
+    article: 'der',
+    plural: 'Kaffees',
+    arabic: 'القهوة',
+    example: 'Der Kaffee ist heiß.',
+    exampleAr: 'القهوة ساخنة.'
+  },
+  {
+    id: 'v-extra-934',
+    type: 'noun',
+    word: 'Tee',
+    article: 'der',
+    plural: 'Tees',
+    arabic: 'الشاي',
+    example: 'Möchtest du Tee oder Kaffee?',
+    exampleAr: 'هل تريد شاياً أم قهوة؟'
+  },
+  {
+    id: 'v-extra-935',
+    type: 'noun',
+    word: 'Telefon',
+    article: 'das',
+    plural: 'Telefone',
+    arabic: 'الهاتف',
+    example: 'Das Telefon klingelt.',
+    exampleAr: 'الهاتف يرن.'
+  },
+  {
+    id: 'v-extra-936',
+    type: 'noun',
+    word: 'Handy',
+    article: 'das',
+    plural: 'Handys',
+    arabic: 'الهاتف المحمول',
+    example: 'Mein Handy ist neu.',
+    exampleAr: 'هاتفي المحمول جديد.'
+  },
+  {
+    id: 'v-extra-937',
+    type: 'noun',
+    word: 'Computer',
+    article: 'der',
+    plural: 'Computer',
+    arabic: 'الحاسوب',
+    example: 'Der Computer ist aus.',
+    exampleAr: 'الحاسوب مغلق.'
+  },
+  {
+    id: 'v-extra-938',
+    type: 'noun',
+    word: 'Bett',
+    article: 'das',
+    plural: 'Betten',
+    arabic: 'السرير',
+    example: 'Ich gehe ins Bett.',
+    exampleAr: 'أذهب إلى السرير.'
+  },
+  {
+    id: 'v-extra-939',
+    type: 'noun',
+    word: 'Küche',
+    article: 'die',
+    plural: 'Küchen',
+    arabic: 'المطبخ',
+    example: 'Die Küche ist sauber.',
+    exampleAr: 'المطبخ نظيف.'
+  },
+  {
+    id: 'v-extra-940',
+    type: 'noun',
+    word: 'Zimmer',
+    article: 'das',
+    plural: 'Zimmer',
+    arabic: 'الغرفة',
+    example: 'Mein Zimmer ist klein.',
+    exampleAr: 'غرفتي صغيرة.'
+  }
 ];
