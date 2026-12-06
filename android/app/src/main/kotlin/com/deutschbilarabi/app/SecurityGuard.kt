@@ -21,6 +21,7 @@ import java.security.MessageDigest
  * 2026-11-28: Signature hash now injected via BuildConfig (set -PEXPECTED_SIGNATURE_SHA256 at build time).
  * 2026-11-29: Strengthened root/Magisk/Zygisk, TracerPid, and Frida detection.
  * 2026-11-29: Added more Frida sockets/paths, Magisk hide indicators, and extended tracer checks.
+ * 2026-12-06: Added timing-based anti-debug anomaly detection (simple loop timing).
  */
 object SecurityGuard {
     // Expected SHA-256 of the release signing certificate (hex, lowercase).
@@ -39,7 +40,24 @@ object SecurityGuard {
                 isTraced() ||
                 hasSuspiciousProperties() ||
                 !isSignatureValid(context) ||
-                isMagiskHideDetected()
+                isMagiskHideDetected() ||
+                isTimingAnomaly()
+    }
+
+    /**
+     * Simple timing-based anti-debug: a tight loop should complete quickly.
+     * Significant slowdown often indicates an attached debugger or instrumentation.
+     * Threshold is conservative to avoid false positives on slow devices.
+     */
+    private fun isTimingAnomaly(): Boolean {
+        val start = System.nanoTime()
+        var dummy = 0
+        for (i in 0 until 100_000) {
+            dummy = dummy xor i
+        }
+        val elapsedMs = (System.nanoTime() - start) / 1_000_000
+        // > 50ms is suspiciously slow for this loop on modern devices
+        return elapsedMs > 50
     }
 
     private fun isDebuggerAttached(): Boolean =
