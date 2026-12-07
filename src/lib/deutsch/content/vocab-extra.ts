@@ -3653,4 +3653,346 @@ export const vocabExtra = [
     example: 'Mein Zimmer ist klein.',
     exampleAr: 'غرفتي صغيرة.'
   }
+
+  {
+    id: 'v-extra-941',
+    type: 'verb',
+    infinitive: 'tanzen',
+    arabic: 'يرقص',
+    conjugation: {
+      ich: 'tanze',
+      du: 'tanzt',
+      er: 'tanzt',
+      wir: 'tanzen',
+      ihr: 'tanzt',
+      sie_pl: 'tanzen',
+      präteritum: 'tanzte',
+      perfekt: 'hat getanzt',
+      aux: 'haben'
+    },
+    example: 'Wir tanzen auf der Party.',
+    exampleAr: 'نحن نرقص في الحفلة.'
+  },
+  {
+    id: 'v-extra-942',
+    type: 'verb',
+    infinitive: 'singen',
+    arabic: 'يغني',
+    conjugation: {
+      ich: 'singe',
+      du: 'singst',
+      er: 'singt',
+      wir: 'singen',
+      ihr: 'singt',
+      sie_pl: 'singen',
+      präteritum: 'sang',
+      perfekt: 'hat gesungen',
+      aux: 'haben'
+    },
+    example: 'Sie singt ein schönes Lied.',
+    exampleAr: 'هي تغني أغنية جميلة.'
+  },
+  {
+    id: 'v-extra-943',
+    type: 'verb',
+    infinitive: 'schwimmen',
+    arabic: 'يسبح',
+    conjugation: {
+      ich: 'schwimme',
+      du: 'schwimmst',
+      er: 'schwimmt',
+      wir: 'schwimmen',
+      ihr: 'schwimmt',
+      sie_pl: 'schwimmen',
+      präteritum: 'schwamm',
+      perfekt: 'ist geschwommen',
+      aux: 'sein'
+    },
+    example: 'Ich schwimme im See.',
+    exampleAr: 'أسبح في البحيرة.'
+  },
+  {
+    id: 'v-extra-944',
+    type: 'verb',
+    infinitive: 'lachen',
+    arabic: 'يضحك',
+    conjugation: {
+      ich: 'lache',
+      du: 'lachst',
+      er: 'lacht',
+      wir: 'lachen',
+      ihr: 'lacht',
+      sie_pl: 'lachen',
+      präteritum: 'lachte',
+      perfekt: 'hat gelacht',
+      aux: 'haben'
+    },
+    example: 'Die Kinder lachen laut.',
+    exampleAr: 'الأطفال يضحكون بصوت عالٍ.'
+  },
+  {
+    id: 'v-extra-945',
+    type: 'verb',
+    infinitive: 'waschen',
+    arabic: 'يغسل',
+    conjugation: {
+      ich: 'wasche',
+      du: 'wäschst',
+      er: 'wäscht',
+      wir: 'waschen',
+      ihr: 'wascht',
+      sie_pl: 'waschen',
+      präteritum: 'wusch',
+      perfekt: 'hat gewaschen',
+      aux: 'haben'
+    },
+    example: 'Ich wasche die Hände.',
+    exampleAr: 'أغسل اليدين.'
+  },
+  {
+    id: 'v-extra-946',
+    type: 'verb',
+    infinitive: 'tragen',
+    arabic: 'يحمل / يرتدي',
+    conjugation: {
+      ich: 'trage',
+      du: 'trägst',
+      er: 'trägt',
+      wir: 'tragen',
+      ihr: 'tragt',
+      sie_pl: 'tragen',
+      präteritum: 'trug',
+      perfekt: 'hat getragen',
+      aux: 'haben'
+    },
+    example: 'Er trägt eine blaue Jacke.',
+    exampleAr: 'هو يرتدي سترة زرقاء.'
+  },
+  {
+    id: 'v-extra-947',
+    type: 'verb',
+    infinitive: 'zeigen',
+    arabic: 'يُظهر / يُشير',
+    conjugation: {
+      ich: 'zeige',
+      du: 'zeigst',
+      er: 'zeigt',
+      wir: 'zeigen',
+      ihr: 'zeigt',
+      sie_pl: 'zeigen',
+      präteritum: 'zeigte',
+      perfekt: 'hat gezeigt',
+      aux: 'haben'
+    },
+    example: 'Kannst du mir den Weg zeigen?',
+    exampleAr: 'هل يمكنك أن تريني الطريق؟'
+  },
+  {
+    id: 'v-extra-948',
+    type: 'verb',
+    infinitive: 'denken',
+    arabic: 'يفكر',
+    conjugation: {
+      ich: 'denke',
+      du: 'denkst',
+      er: 'denkt',
+      wir: 'denken',
+      ihr: 'denkt',
+      sie_pl: 'denken',
+      präteritum: 'dachte',
+      perfekt: 'hat gedacht',
+      aux: 'haben'
+    },
+    example: 'Ich denke an meine Familie.',
+    exampleAr: 'أفكر في عائلتي.'
+  },
+  {
+    id: 'v-extra-949',
+    type: 'verb',
+    infinitive: 'vergessen',
+    arabic: 'ينسى',
+    conjugation: {
+      ich: 'vergesse',
+      du: 'vergisst',
+      er: 'vergisst',
+      wir: 'vergessen',
+      ihr: 'vergesst',
+      sie_pl: 'vergessen',
+      präteritum: 'vergaß',
+      perfekt: 'hat vergessen',
+      aux: 'haben'
+    },
+    example: 'Ich habe den Schlüssel vergessen.',
+    exampleAr: 'لقد نسيت المفتاح.'
+  },
+  {
+    id: 'v-extra-950',
+    type: 'verb',
+    infinitive: 'fliegen',
+    arabic: 'يطير',
+    conjugation: {
+      ich: 'fliege',
+      du: 'fliegst',
+      er: 'fliegt',
+      wir: 'fliegen',
+      ihr: 'fliegt',
+      sie_pl: 'fliegen',
+      präteritum: 'flog',
+      perfekt: 'ist geflogen',
+      aux: 'sein'
+    },
+    example: 'Das Flugzeug fliegt nach Berlin.',
+    exampleAr: 'الطائرة تطير إلى برلين.'
+  },
+  {
+    id: 'v-extra-951',
+    type: 'noun',
+    word: 'Orange',
+    article: 'die',
+    plural: 'Orangen',
+    arabic: 'البرتقالة',
+    example: 'Die Orange ist süß.',
+    exampleAr: 'البرتقالة حلوة.'
+  },
+  {
+    id: 'v-extra-952',
+    type: 'noun',
+    word: 'Tomate',
+    article: 'die',
+    plural: 'Tomaten',
+    arabic: 'الطماطم',
+    example: 'Die Tomaten sind rot.',
+    exampleAr: 'الطماطم حمراء.'
+  },
+  {
+    id: 'v-extra-953',
+    type: 'noun',
+    word: 'Kartoffel',
+    article: 'die',
+    plural: 'Kartoffeln',
+    arabic: 'البطاطا',
+    example: 'Ich koche Kartoffeln.',
+    exampleAr: 'أطبخ البطاطا.'
+  },
+  {
+    id: 'v-extra-954',
+    type: 'noun',
+    word: 'Käse',
+    article: 'der',
+    plural: 'Käse',
+    arabic: 'الجبن',
+    example: 'Der Käse schmeckt gut.',
+    exampleAr: 'الجبن طعمه جيد.'
+  },
+  {
+    id: 'v-extra-955',
+    type: 'noun',
+    word: 'Ei',
+    article: 'das',
+    plural: 'Eier',
+    arabic: 'البيضة',
+    example: 'Das Ei ist frisch.',
+    exampleAr: 'البيضة طازجة.'
+  },
+  {
+    id: 'v-extra-956',
+    type: 'noun',
+    word: 'Fisch',
+    article: 'der',
+    plural: 'Fische',
+    arabic: 'السمك',
+    example: 'Wir essen Fisch am Freitag.',
+    exampleAr: 'نأكل السمك يوم الجمعة.'
+  },
+  {
+    id: 'v-extra-957',
+    type: 'noun',
+    word: 'Gemüse',
+    article: 'das',
+    plural: 'Gemüse',
+    arabic: 'الخضروات',
+    example: 'Ich esse gerne Gemüse.',
+    exampleAr: 'أحب أكل الخضروات.'
+  },
+  {
+    id: 'v-extra-958',
+    type: 'noun',
+    word: 'Park',
+    article: 'der',
+    plural: 'Parks',
+    arabic: 'الحديقة',
+    example: 'Die Kinder spielen im Park.',
+    exampleAr: 'الأطفال يلعبون في الحديقة.'
+  },
+  {
+    id: 'v-extra-959',
+    type: 'noun',
+    word: 'Kirche',
+    article: 'die',
+    plural: 'Kirchen',
+    arabic: 'الكنيسة',
+    example: 'Die Kirche ist alt.',
+    exampleAr: 'الكنيسة قديمة.'
+  },
+  {
+    id: 'v-extra-960',
+    type: 'noun',
+    word: 'Arzt',
+    article: 'der',
+    plural: 'Ärzte',
+    arabic: 'الطبيب',
+    example: 'Der Arzt ist freundlich.',
+    exampleAr: 'الطبيب لطيف.'
+  },
+  {
+    id: 'v-extra-961',
+    type: 'noun',
+    word: 'Ärztin',
+    article: 'die',
+    plural: 'Ärztinnen',
+    arabic: 'الطبيبة',
+    example: 'Die Ärztin hilft dem Patienten.',
+    exampleAr: 'الطبيبة تساعد المريض.'
+  },
+  {
+    id: 'v-extra-962',
+    type: 'noun',
+    word: 'Geld',
+    article: 'das',
+    plural: 'Geld',
+    arabic: 'المال',
+    example: 'Ich habe kein Geld.',
+    exampleAr: 'ليس لدي مال.'
+  },
+  {
+    id: 'v-extra-963',
+    type: 'noun',
+    word: 'Bibliothek',
+    article: 'die',
+    plural: 'Bibliotheken',
+    arabic: 'المكتبة',
+    example: 'Ich lese in der Bibliothek.',
+    exampleAr: 'أقرأ في المكتبة.'
+  },
+  {
+    id: 'v-extra-964',
+    type: 'noun',
+    word: 'Universität',
+    article: 'die',
+    plural: 'Universitäten',
+    arabic: 'الجامعة',
+    example: 'Meine Schwester studiert an der Universität.',
+    exampleAr: 'أختي تدرس في الجامعة.'
+  },
+  {
+    id: 'v-extra-965',
+    type: 'noun',
+    word: 'Supermarkt',
+    article: 'der',
+    plural: 'Supermärkte',
+    arabic: 'السوبرماركت',
+    example: 'Wir kaufen im Supermarkt ein.',
+    exampleAr: 'نشتري من السوبرماركت.'
+  }
+
 ];

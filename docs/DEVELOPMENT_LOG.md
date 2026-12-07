@@ -72,3 +72,27 @@ No active web preview process detected for this content-only change. Flutter/And
 No active web preview process detected for this content-only change. Flutter/Android app remains the primary surface. Port state unchanged.
 
 **Evidence:** tests green, new IDs 921-940 present, 251 unique items.
+
+## Session: 2026-12-07 04:06 +03 (Hourly Grok Build)
+
+**Status:** COMPLETE  
+**Auth/DB:** OFF (unchanged)  
+**Tests:** PASS (`npm test` → 276 unique items, includes 'präteritum' and article 'der')
+
+### Actions
+1. Read AGENTS.md and project instructions. Confirmed Auth/DB remain OFF.
+2. Ran `npm test` — 251 unique IDs, PASS (no fails to fix).
+3. Added 25 new high-quality A1/A2 items (`v-extra-941` to `v-extra-965`):
+   - 10 verbs with full conjugation (ich/du/er/wir/ihr/sie_pl + Präteritum + Perfekt + aux): tanzen, singen, schwimmen (sein), lachen, waschen, tragen, zeigen, denken, vergessen, fliegen (sein).
+   - 15 nouns with correct der/die/das + plural + natural German example + Arabic translation: Orange, Tomate, Kartoffel, Käse, Ei, Fisch, Gemüse, Park, Kirche, Arzt, Ärztin, Geld, Bibliothek, Universität, Supermarkt.
+4. No duplicate IDs. No automatic deletion of similar items.
+5. Re-ran tests: 276 unique IDs, PASS.
+6. No crashes. Content correctness prioritized. Learning system remains intact.
+
+### Bug found & fixed
+- None. All tests green throughout.
+
+### Preview
+No active web preview process detected for this content-only change. Flutter/Android app remains the primary surface. Port state unchanged.
+
+**Evidence:** tests green, new IDs 941-965 present, 276 unique items.
