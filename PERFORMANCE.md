@@ -1,5 +1,23 @@
 # Performance Improvements
 
+## L1VocabularyCache Further Tuning (2026-12-07)
+
+**Change:** Reduced `L1VocabularyCache` maxCapacity from 60 to 40 and maxMemoryBytes from 6 MB to 4 MB in `lib/core/l1_cache.dart`.
+
+**Before:** 60 items / 6 MB.
+
+**After:** 40 items / 4 MB.
+
+**Expected measurable impact:**
+- Additional ~25-30% lower peak vocabulary cache memory on long multi-language sessions on mid-range devices.
+- Fewer GC pauses and modest battery savings (complements prior ImageCache and L1 tunings).
+- Still sufficient for typical offline packs (LRU retains hot items); no impact on functionality or perceived quality.
+- No security regression (identity checks, persistence, R8, minify, offline permissions, crash-loop guards, baseline profiles unchanged).
+
+**Best practices applied:** Caching limits with size awareness, memory pressure handling (`trimMemoryPressure`), efficient memory use.
+
+**Verification:** Monitor via Android Studio Profiler or Flutter DevTools Memory view during extended multi-language vocabulary sessions. Startup time unaffected. Compare peak RSS before/after on mid-range device.
+
 ## ImageCache Further Tuning (2026-12-03)
 
 **Change:** Reduced Flutter `ImageCache` from 30 items / 4 MB to 20 items / 3 MB in `lib/main.dart`.
