@@ -1,5 +1,23 @@
 # Performance Improvements
 
+## CategoryWordsPage ListView UI Jank and Memory Optimization (2026-12-07)
+
+**Change:** In `lib/ui_v35/pages/core_pages.dart` `CategoryWordsPage`, enhanced existing `ListView.builder` with `cacheExtent: 300`, `addAutomaticKeepAlives: false`, and wrapped each word Card in `RepaintBoundary`.
+
+**Before:** Default cacheExtent (~250px), AutomaticKeepAlives enabled, no repaint isolation for word cards.
+
+**After:** Bounded pre-build, no keep-alives for display-only items, isolated repaints.
+
+**Expected measurable impact:**
+- Reduced UI jank (higher scroll FPS, lower frame build/paint times) during scrolling of long category word lists (dozens of items) on mid-range devices.
+- Lower peak memory for off-screen word cards.
+- Modest battery savings from fewer overpaints and GC events.
+- No impact on functionality, offline integrity, or security (pure UI change; R8, minify, offline permissions, caches, SecurityGuard unchanged).
+
+**Best practices applied:** Efficient RecyclerView-equivalent (ListView.builder + cacheExtent + !keepAlives + RepaintBoundary), lazy loading.
+
+**Verification:** Profile scroll performance in Flutter DevTools Performance view or Android Studio Profiler during CategoryWordsPage scrolling with a large topic (e.g. 50+ words). Compare frame times and memory before/after.
+
 ## ImageCache Further Tuning (2026-12-03)
 
 **Change:** Reduced Flutter `ImageCache` from 30 items / 4 MB to 20 items / 3 MB in `lib/main.dart`.
