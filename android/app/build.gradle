@@ -102,6 +102,17 @@ android {
         }
     }
 
+    // Explicit 16 KB page size packaging configuration.
+    // AGP 8.5.1+ (current 8.13.2) + NDK r28+ automatically aligns uncompressed
+    // native libraries to 16 KB boundaries. Setting useLegacyPackaging = false
+    // locks this recommended behavior and documents readiness for the
+    // February 1, 2027 full enforcement on updates targeting API 35+.
+    packagingOptions {
+        jniLibs {
+            useLegacyPackaging false
+        }
+    }
+
     buildFeatures {
         buildConfig true
     }
