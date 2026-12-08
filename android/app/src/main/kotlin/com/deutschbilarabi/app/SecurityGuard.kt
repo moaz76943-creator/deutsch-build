@@ -12,15 +12,11 @@ import java.security.MessageDigest
 
 /**
  * Lightweight runtime integrity checks suitable for Google Play offline apps.
- * Detects common root indicators, Magisk, attached debuggers, emulators, basic Frida, and Xposed.
+ * Detects common root indicators, Magisk, KernelSU, APatch, attached debuggers, emulators, basic Frida, and Xposed.
  * Includes optional APK signature verification to detect repackaging/modding.
  * In release builds, suspicious environments cause the app to exit early.
  * Keep checks simple, fast, and non-network to preserve offline-first design.
- * Enhanced 2026-11-26: Added Xposed detection and more Frida indicators.
- * 2026-11-27: Annotated critical method for Play Automatic Integrity Protection.
- * 2026-11-28: Signature hash now injected via BuildConfig (set -PEXPECTED_SIGNATURE_SHA256 at build time).
- * 2026-11-29: Strengthened root/Magisk/Zygisk, TracerPid, and Frida detection.
- * 2026-11-29: Added more Frida sockets/paths, Magisk hide indicators, and extended tracer checks.
+ * Enhanced 2026-12-08: Added KernelSU, APatch, Shamiko, and additional modern root indicators.
  */
 object SecurityGuard {
     // Expected SHA-256 of the release signing certificate (hex, lowercase).
@@ -105,13 +101,21 @@ object SecurityGuard {
             "/system/bin/magisk",
             "/system/xbin/magisk",
             "/data/adb/magisk.db",
-            "/data/adb/modules_update"
+            "/data/adb/modules_update",
+            // KernelSU / APatch / modern root (2026)
+            "/data/adb/ksud",
+            "/data/adb/ap",
+            "/data/adb/apatch",
+            "/data/adb/modules/shamiko",
+            "/data/adb/modules/zygisk_shamiko",
+            "/system/bin/ksud",
+            "/system/bin/apd"
         )
         for (path in paths) {
             if (File(path).exists()) return true
         }
 
-        // Check for common root/Magisk packages
+        // Check for common root/Magisk/KernelSU packages
         val rootPackages = arrayOf(
             "com.topjohnwu.magisk",
             "eu.chainfire.supersu",
@@ -126,7 +130,9 @@ object SecurityGuard {
             "com.alephzain.framaroot",
             "me.weishu.kernelsu",
             "io.github.vvb2060.magisk",
-            "com.topjohnwu.magisk.alpha"
+            "com.topjohnwu.magisk.alpha",
+            "me.bmax.apatch",
+            "com.github.tiann.kernelsu"
         )
         val pm = context.packageManager
         for (pkg in rootPackages) {
@@ -141,11 +147,13 @@ object SecurityGuard {
     }
 
     private fun isMagiskHideDetected(): Boolean {
-        // Common MagiskHide / Zygisk denylist indicators
+        // Common MagiskHide / Zygisk denylist / Shamiko indicators
         val hidePaths = arrayOf(
             "/data/adb/magisk/denylist",
             "/cache/magisk.log",
-            "/data/adb/magisk/modules"
+            "/data/adb/magisk/modules",
+            "/data/adb/modules/shamiko",
+            "/data/adb/modules/zygisk_shamiko"
         )
         return hidePaths.any { File(it).exists() }
     }
