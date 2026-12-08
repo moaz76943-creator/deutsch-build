@@ -12,10 +12,11 @@ class AppTheme {
   static ThemeData build({
     required Brightness brightness,
     ColorScheme? dynamicScheme,
+    bool highContrast = false,
   }) {
     final isDark = brightness == Brightness.dark;
 
-    final ColorScheme colorScheme = dynamicScheme ??
+    final ColorScheme baseScheme = dynamicScheme ??
         ColorScheme.fromSeed(
           seedColor: isDark ? AppColors.primaryDark : AppColors.primary,
           brightness: brightness,
@@ -24,11 +25,15 @@ class AppTheme {
           tertiary: isDark ? AppColors.tertiaryDark : AppColors.tertiary,
           surface: isDark ? const Color(0xFF12151A) : AppColors.lightSurface,
           surfaceContainer: isDark ? const Color(0xFF1B1F25) : const Color(0xFFF8FAFC),
+          surfaceContainerHighest: isDark ? const Color(0xFF252A33) : const Color(0xFFE2E8F0),
+          surfaceContainerHigh: isDark ? const Color(0xFF1E232B) : const Color(0xFFF1F5F9),
+          surfaceContainerLow: isDark ? const Color(0xFF181C22) : const Color(0xFFFCFDFE),
+          surfaceContainerLowest: isDark ? const Color(0xFF0F1216) : Colors.white,
           background: isDark ? const Color(0xFF0A0E14) : const Color(0xFFF8FAFC),
         );
 
     // Boost contrast for WCAG AA+/AAA accessibility (TalkBack + low-vision + high-contrast)
-    final adjustedScheme = colorScheme.copyWith(
+    final adjustedScheme = baseScheme.copyWith(
       onSurface: isDark ? const Color(0xFFF8FAFC) : const Color(0xFF0F172A),
       onSurfaceVariant: isDark ? const Color(0xFFE2E8F0) : const Color(0xFF334155),
       surfaceContainerHighest: isDark ? const Color(0xFF252A33) : const Color(0xFFE2E8F0),
@@ -37,6 +42,10 @@ class AppTheme {
       outlineVariant: isDark ? const Color(0xFF475569) : const Color(0xFF94A3B8),
       primary: isDark ? const Color(0xFFAFC6FF) : AppColors.primary,
       onPrimary: isDark ? const Color(0xFF0A1628) : Colors.white,
+      // High contrast boosts
+      onPrimaryContainer: highContrast
+          ? (isDark ? Colors.black : Colors.white)
+          : null,
     );
 
     return ThemeData(
@@ -45,7 +54,7 @@ class AppTheme {
       fontFamily: 'Cairo',
       fontFamilyFallback: AppTypography.fallbackFontFamilies,
       colorScheme: adjustedScheme,
-      scaffoldBackgroundColor: adjustedScheme.background,
+      scaffoldBackgroundColor: adjustedScheme.surface,
       textTheme: _buildTextTheme(adjustedScheme),
       // Larger touch targets (min 48dp) for TalkBack and motor accessibility
       elevatedButtonTheme: ElevatedButtonThemeData(
@@ -68,7 +77,7 @@ class AppTheme {
           minimumSize: const Size(64, 48),
           padding: const EdgeInsets.symmetric(horizontal: 24, vertical: 14),
           shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(12)),
-          side: BorderSide(color: adjustedScheme.outline, width: 1.5),
+          side: BorderSide(color: adjustedScheme.outline, width: highContrast ? 2 : 1.5),
         ),
       ),
       iconButtonTheme: IconButtonThemeData(
@@ -152,8 +161,6 @@ class AppTheme {
       // Respect system font scaling for accessibility (no textScaleFactor override)
       materialTapTargetSize: MaterialTapTargetSize.padded,
       splashFactory: InkSparkle.splashFactory, // Modern Material 3 ripple
-      // High contrast and accessibility enhancements
-      colorScheme: adjustedScheme,
     );
   }
 
