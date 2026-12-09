@@ -4283,5 +4283,296 @@ export const vocabExtra = [
     arabic: 'الصديق',
     example: 'Mein Freund kommt heute Abend.',
     exampleAr: 'صديقي يأتي هذا المساء.'
+  },
+
+  {
+    id: 'v-extra-986',
+    type: 'verb',
+    infinitive: 'schreiben',
+    arabic: 'يكتب',
+    conjugation: {
+      ich: 'schreibe',
+      du: 'schreibst',
+      er: 'schreibt',
+      wir: 'schreiben',
+      ihr: 'schreibt',
+      sie_pl: 'schreiben',
+      präteritum: 'schrieb',
+      perfekt: 'hat geschrieben',
+      aux: 'haben'
+    },
+    example: 'Ich schreibe einen Brief an meine Familie.',
+    exampleAr: 'أكتب رسالة إلى عائلتي.'
+  },
+  {
+    id: 'v-extra-987',
+    type: 'verb',
+    infinitive: 'hören',
+    arabic: 'يسمع / يستمع',
+    conjugation: {
+      ich: 'höre',
+      du: 'hörst',
+      er: 'hört',
+      wir: 'hören',
+      ihr: 'hört',
+      sie_pl: 'hören',
+      präteritum: 'hörte',
+      perfekt: 'hat gehört',
+      aux: 'haben'
+    },
+    example: 'Wir hören gerne Musik am Abend.',
+    exampleAr: 'نحب الاستماع إلى الموسيقى في المساء.'
+  },
+  {
+    id: 'v-extra-988',
+    type: 'verb',
+    infinitive: 'spielen',
+    arabic: 'يلعب',
+    conjugation: {
+      ich: 'spiele',
+      du: 'spielst',
+      er: 'spielt',
+      wir: 'spielen',
+      ihr: 'spielt',
+      sie_pl: 'spielen',
+      präteritum: 'spielte',
+      perfekt: 'hat gespielt',
+      aux: 'haben'
+    },
+    example: 'Die Kinder spielen im Park Fußball.',
+    exampleAr: 'الأطفال يلعبون كرة القدم في الحديقة.'
+  },
+  {
+    id: 'v-extra-989',
+    type: 'verb',
+    infinitive: 'tanzen',
+    arabic: 'يرقص',
+    conjugation: {
+      ich: 'tanze',
+      du: 'tanzt',
+      er: 'tanzt',
+      wir: 'tanzen',
+      ihr: 'tanzt',
+      sie_pl: 'tanzen',
+      präteritum: 'tanzte',
+      perfekt: 'hat getanzt',
+      aux: 'haben'
+    },
+    example: 'Sie tanzt sehr gut auf der Party.',
+    exampleAr: 'هي ترقص جيداً جداً في الحفلة.'
+  },
+  {
+    id: 'v-extra-990',
+    type: 'verb',
+    infinitive: 'singen',
+    arabic: 'يغني',
+    conjugation: {
+      ich: 'singe',
+      du: 'singst',
+      er: 'singt',
+      wir: 'singen',
+      ihr: 'singt',
+      sie_pl: 'singen',
+      präteritum: 'sang',
+      perfekt: 'hat gesungen',
+      aux: 'haben'
+    },
+    example: 'Er singt ein schönes Lied.',
+    exampleAr: 'هو يغني أغنية جميلة.'
+  },
+  {
+    id: 'v-extra-991',
+    type: 'verb',
+    infinitive: 'kochen',
+    arabic: 'يطبخ',
+    conjugation: {
+      ich: 'koche',
+      du: 'kochst',
+      er: 'kocht',
+      wir: 'kochen',
+      ihr: 'kocht',
+      sie_pl: 'kochen',
+      präteritum: 'kochte',
+      perfekt: 'hat gekocht',
+      aux: 'haben'
+    },
+    example: 'Meine Mutter kocht jeden Tag das Abendessen.',
+    exampleAr: 'أمي تطبخ العشاء كل يوم.'
+  },
+  {
+    id: 'v-extra-992',
+    type: 'verb',
+    infinitive: 'waschen',
+    arabic: 'يغسل',
+    conjugation: {
+      ich: 'wasche',
+      du: 'wäschst',
+      er: 'wäscht',
+      wir: 'waschen',
+      ihr: 'wascht',
+      sie_pl: 'waschen',
+      präteritum: 'wusch',
+      perfekt: 'hat gewaschen',
+      aux: 'haben'
+    },
+    example: 'Ich wasche mir die Hände vor dem Essen.',
+    exampleAr: 'أغسل يدي قبل الأكل.'
+  },
+  {
+    id: 'v-extra-993',
+    type: 'verb',
+    infinitive: 'fragen',
+    arabic: 'يسأل',
+    conjugation: {
+      ich: 'frage',
+      du: 'fragst',
+      er: 'fragt',
+      wir: 'fragen',
+      ihr: 'fragt',
+      sie_pl: 'fragen',
+      präteritum: 'fragte',
+      perfekt: 'hat gefragt',
+      aux: 'haben'
+    },
+    example: 'Kannst du den Lehrer fragen?',
+    exampleAr: 'هل يمكنك أن تسأل المعلم؟'
+  },
+  {
+    id: 'v-extra-994',
+    type: 'verb',
+    infinitive: 'antworten',
+    arabic: 'يجيب',
+    conjugation: {
+      ich: 'antworte',
+      du: 'antwortest',
+      er: 'antwortet',
+      wir: 'antworten',
+      ihr: 'antwortet',
+      sie_pl: 'antworten',
+      präteritum: 'antwortete',
+      perfekt: 'hat geantwortet',
+      aux: 'haben'
+    },
+    example: 'Sie antwortet schnell auf die Frage.',
+    exampleAr: 'هي تجيب بسرعة على السؤال.'
+  },
+  {
+    id: 'v-extra-995',
+    type: 'verb',
+    infinitive: 'geben',
+    arabic: 'يعطي',
+    conjugation: {
+      ich: 'gebe',
+      du: 'gibst',
+      er: 'gibt',
+      wir: 'geben',
+      ihr: 'gebt',
+      sie_pl: 'geben',
+      präteritum: 'gab',
+      perfekt: 'hat gegeben',
+      aux: 'haben'
+    },
+    example: 'Der Lehrer gibt den Schülern die Bücher.',
+    exampleAr: 'المعلم يعطي الكتب للطلاب.'
+  },
+  {
+    id: 'v-extra-996',
+    type: 'noun',
+    word: 'Buch',
+    article: 'das',
+    plural: 'Bücher',
+    arabic: 'الكتاب',
+    example: 'Das Buch liegt auf dem Tisch.',
+    exampleAr: 'الكتاب موضوع على الطاولة.'
+  },
+  {
+    id: 'v-extra-997',
+    type: 'noun',
+    word: 'Haus',
+    article: 'das',
+    plural: 'Häuser',
+    arabic: 'المنزل',
+    example: 'Wir wohnen in einem großen Haus.',
+    exampleAr: 'نسكن في منزل كبير.'
+  },
+  {
+    id: 'v-extra-998',
+    type: 'noun',
+    word: 'Kind',
+    article: 'das',
+    plural: 'Kinder',
+    arabic: 'الطفل',
+    example: 'Das Kind spielt gerne im Garten.',
+    exampleAr: 'الطفل يحب اللعب في الحديقة.'
+  },
+  {
+    id: 'v-extra-999',
+    type: 'noun',
+    word: 'Mutter',
+    article: 'die',
+    plural: 'Mütter',
+    arabic: 'الأم',
+    example: 'Meine Mutter kocht sehr gut.',
+    exampleAr: 'أمي تطبخ جيداً جداً.'
+  },
+  {
+    id: 'v-extra-1000',
+    type: 'noun',
+    word: 'Vater',
+    article: 'der',
+    plural: 'Väter',
+    arabic: 'الأب',
+    example: 'Mein Vater arbeitet in der Stadt.',
+    exampleAr: 'أبي يعمل في المدينة.'
+  },
+  {
+    id: 'v-extra-1001',
+    type: 'noun',
+    word: 'Schule',
+    article: 'die',
+    plural: 'Schulen',
+    arabic: 'المدرسة',
+    example: 'Die Schule beginnt um acht Uhr.',
+    exampleAr: 'المدرسة تبدأ في الساعة الثامنة.'
+  },
+  {
+    id: 'v-extra-1002',
+    type: 'noun',
+    word: 'Lehrer',
+    article: 'der',
+    plural: 'Lehrer',
+    arabic: 'المعلم',
+    example: 'Der Lehrer erklärt die Grammatik.',
+    exampleAr: 'المعلم يشرح القواعد.'
+  },
+  {
+    id: 'v-extra-1003',
+    type: 'noun',
+    word: 'Student',
+    article: 'der',
+    plural: 'Studenten',
+    arabic: 'الطالب',
+    example: 'Der Student lernt Deutsch an der Universität.',
+    exampleAr: 'الطالب يتعلم الألمانية في الجامعة.'
+  },
+  {
+    id: 'v-extra-1004',
+    type: 'noun',
+    word: 'Tag',
+    article: 'der',
+    plural: 'Tage',
+    arabic: 'اليوم',
+    example: 'Heute ist ein schöner Tag.',
+    exampleAr: 'اليوم يوم جميل.'
+  },
+  {
+    id: 'v-extra-1005',
+    type: 'noun',
+    word: 'Woche',
+    article: 'die',
+    plural: 'Wochen',
+    arabic: 'الأسبوع',
+    example: 'Nächste Woche habe ich Urlaub.',
+    exampleAr: 'الأسبوع القادم لدي إجازة.'
   }
 ];
