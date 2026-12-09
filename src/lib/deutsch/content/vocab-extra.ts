@@ -4575,4 +4575,305 @@ export const vocabExtra = [
     example: 'Nächste Woche habe ich Urlaub.',
     exampleAr: 'الأسبوع القادم لدي إجازة.'
   }
+,
+{
+    id: 'v-extra-1006',
+    type: 'verb',
+    infinitive: 'fragen',
+    arabic: 'يسأل',
+    conjugation: {
+      ich: 'frage',
+      du: 'fragst',
+      er: 'fragt',
+      wir: 'fragen',
+      ihr: 'fragt',
+      sie_pl: 'fragen',
+      präteritum: 'fragte',
+      perfekt: 'hat gefragt',
+      aux: 'haben'
+    },
+    example: 'Ich frage den Lehrer.',
+    exampleAr: 'أسأل المعلم.'
+  },
+  {
+    id: 'v-extra-1007',
+    type: 'verb',
+    infinitive: 'antworten',
+    arabic: 'يجيب',
+    conjugation: {
+      ich: 'antworte',
+      du: 'antwortest',
+      er: 'antwortet',
+      wir: 'antworten',
+      ihr: 'antwortet',
+      sie_pl: 'antworten',
+      präteritum: 'antwortete',
+      perfekt: 'hat geantwortet',
+      aux: 'haben'
+    },
+    example: 'Sie antwortet auf die Frage.',
+    exampleAr: 'هي تجيب على السؤال.'
+  },
+  {
+    id: 'v-extra-1008',
+    type: 'verb',
+    infinitive: 'sagen',
+    arabic: 'يقول',
+    conjugation: {
+      ich: 'sage',
+      du: 'sagst',
+      er: 'sagt',
+      wir: 'sagen',
+      ihr: 'sagt',
+      sie_pl: 'sagen',
+      präteritum: 'sagte',
+      perfekt: 'hat gesagt',
+      aux: 'haben'
+    },
+    example: 'Was sagst du dazu?',
+    exampleAr: 'ماذا تقول عن ذلك؟'
+  },
+  {
+    id: 'v-extra-1009',
+    type: 'verb',
+    infinitive: 'geben',
+    arabic: 'يعطي',
+    conjugation: {
+      ich: 'gebe',
+      du: 'gibst',
+      er: 'gibt',
+      wir: 'geben',
+      ihr: 'gebt',
+      sie_pl: 'geben',
+      präteritum: 'gab',
+      perfekt: 'hat gegeben',
+      aux: 'haben'
+    },
+    example: 'Er gibt mir das Buch.',
+    exampleAr: 'هو يعطيني الكتاب.'
+  },
+  {
+    id: 'v-extra-1010',
+    type: 'verb',
+    infinitive: 'nehmen',
+    arabic: 'يأخذ',
+    conjugation: {
+      ich: 'nehme',
+      du: 'nimmst',
+      er: 'nimmt',
+      wir: 'nehmen',
+      ihr: 'nehmt',
+      sie_pl: 'nehmen',
+      präteritum: 'nahm',
+      perfekt: 'hat genommen',
+      aux: 'haben'
+    },
+    example: 'Wir nehmen den Bus.',
+    exampleAr: 'نحن نأخذ الحافلة.'
+  },
+  {
+    id: 'v-extra-1011',
+    type: 'verb',
+    infinitive: 'finden',
+    arabic: 'يجد',
+    conjugation: {
+      ich: 'finde',
+      du: 'findest',
+      er: 'findet',
+      wir: 'finden',
+      ihr: 'findet',
+      sie_pl: 'finden',
+      präteritum: 'fand',
+      perfekt: 'hat gefunden',
+      aux: 'haben'
+    },
+    example: 'Ich finde meinen Schlüssel nicht.',
+    exampleAr: 'لا أجد مفتاحي.'
+  },
+  {
+    id: 'v-extra-1012',
+    type: 'verb',
+    infinitive: 'denken',
+    arabic: 'يفكر',
+    conjugation: {
+      ich: 'denke',
+      du: 'denkst',
+      er: 'denkt',
+      wir: 'denken',
+      ihr: 'denkt',
+      sie_pl: 'denken',
+      präteritum: 'dachte',
+      perfekt: 'hat gedacht',
+      aux: 'haben'
+    },
+    example: 'Was denkst du über das?',
+    exampleAr: 'ماذا تفكر في ذلك؟'
+  },
+  {
+    id: 'v-extra-1013',
+    type: 'verb',
+    infinitive: 'wissen',
+    arabic: 'يعرف',
+    conjugation: {
+      ich: 'weiß',
+      du: 'weißt',
+      er: 'weiß',
+      wir: 'wissen',
+      ihr: 'wisst',
+      sie_pl: 'wissen',
+      präteritum: 'wusste',
+      perfekt: 'hat gewusst',
+      aux: 'haben'
+    },
+    example: 'Ich weiß die Antwort nicht.',
+    exampleAr: 'لا أعرف الإجابة.'
+  },
+  {
+    id: 'v-extra-1014',
+    type: 'verb',
+    infinitive: 'können',
+    arabic: 'يستطيع',
+    conjugation: {
+      ich: 'kann',
+      du: 'kannst',
+      er: 'kann',
+      wir: 'können',
+      ihr: 'könnt',
+      sie_pl: 'können',
+      präteritum: 'konnte',
+      perfekt: 'hat gekonnt',
+      aux: 'haben'
+    },
+    example: 'Kannst du Deutsch sprechen?',
+    exampleAr: 'هل تستطيع التحدث بالألمانية؟'
+  },
+  {
+    id: 'v-extra-1015',
+    type: 'verb',
+    infinitive: 'müssen',
+    arabic: 'يجب',
+    conjugation: {
+      ich: 'muss',
+      du: 'musst',
+      er: 'muss',
+      wir: 'müssen',
+      ihr: 'müsst',
+      sie_pl: 'müssen',
+      präteritum: 'musste',
+      perfekt: 'hat gemusst',
+      aux: 'haben'
+    },
+    example: 'Ich muss heute arbeiten.',
+    exampleAr: 'يجب أن أعمل اليوم.'
+  },
+  {
+    id: 'v-extra-1016',
+    type: 'noun',
+    word: 'Apfel',
+    article: 'der',
+    plural: 'Äpfel',
+    arabic: 'التفاحة',
+    example: 'Der Apfel ist rot und süß.',
+    exampleAr: 'التفاحة حمراء وحلوة.'
+  },
+  {
+    id: 'v-extra-1017',
+    type: 'noun',
+    word: 'Brot',
+    article: 'das',
+    plural: 'Brote',
+    arabic: 'الخبز',
+    example: 'Ich esse jeden Morgen Brot.',
+    exampleAr: 'آكل الخبز كل صباح.'
+  },
+  {
+    id: 'v-extra-1018',
+    type: 'noun',
+    word: 'Milch',
+    article: 'die',
+    plural: 'Milche',
+    arabic: 'الحليب',
+    example: 'Die Milch ist kalt.',
+    exampleAr: 'الحليب بارد.'
+  },
+  {
+    id: 'v-extra-1019',
+    type: 'noun',
+    word: 'Hund',
+    article: 'der',
+    plural: 'Hunde',
+    arabic: 'الكلب',
+    example: 'Der Hund bellt laut.',
+    exampleAr: 'الكلب ينبح بصوت عالٍ.'
+  },
+  {
+    id: 'v-extra-1020',
+    type: 'noun',
+    word: 'Katze',
+    article: 'die',
+    plural: 'Katzen',
+    arabic: 'القطة',
+    example: 'Die Katze schläft auf dem Sofa.',
+    exampleAr: 'القطة تنام على الأريكة.'
+  },
+  {
+    id: 'v-extra-1021',
+    type: 'noun',
+    word: 'Zug',
+    article: 'der',
+    plural: 'Züge',
+    arabic: 'القطار',
+    example: 'Der Zug kommt pünktlich.',
+    exampleAr: 'القطار يصل في الوقت المحدد.'
+  },
+  {
+    id: 'v-extra-1022',
+    type: 'noun',
+    word: 'Bus',
+    article: 'der',
+    plural: 'Busse',
+    arabic: 'الحافلة',
+    example: 'Wir fahren mit dem Bus zur Arbeit.',
+    exampleAr: 'نحن نذهب بالحافلة إلى العمل.'
+  },
+  {
+    id: 'v-extra-1023',
+    type: 'noun',
+    word: 'Stadt',
+    article: 'die',
+    plural: 'Städte',
+    arabic: 'المدينة',
+    example: 'Berlin ist eine große Stadt.',
+    exampleAr: 'برلين مدينة كبيرة.'
+  },
+  {
+    id: 'v-extra-1024',
+    type: 'noun',
+    word: 'Land',
+    article: 'das',
+    plural: 'Länder',
+    arabic: 'البلد',
+    example: 'Deutschland ist ein schönes Land.',
+    exampleAr: 'ألمانيا بلد جميل.'
+  },
+  {
+    id: 'v-extra-1025',
+    type: 'noun',
+    word: 'Mann',
+    article: 'der',
+    plural: 'Männer',
+    arabic: 'الرجل',
+    example: 'Der Mann liest eine Zeitung.',
+    exampleAr: 'الرجل يقرأ صحيفة.'
+  },
+  {
+    id: 'v-extra-1026',
+    type: 'noun',
+    word: 'Frau',
+    article: 'die',
+    plural: 'Frauen',
+    arabic: 'المرأة',
+    example: 'Die Frau kauft Obst auf dem Markt.',
+    exampleAr: 'المرأة تشتري الفاكهة في السوق.'
+  }
 ];
