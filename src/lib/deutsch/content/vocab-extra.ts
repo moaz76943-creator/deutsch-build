@@ -4875,5 +4875,295 @@ export const vocabExtra = [
     arabic: 'المرأة',
     example: 'Die Frau kauft Obst auf dem Markt.',
     exampleAr: 'المرأة تشتري الفاكهة في السوق.'
+  },
+  {
+    id: 'v-extra-1027',
+    type: 'verb',
+    infinitive: 'backen',
+    arabic: 'يخبز',
+    conjugation: {
+      ich: 'backe',
+      du: 'bäckst',
+      er: 'bäckt',
+      wir: 'backen',
+      ihr: 'backt',
+      sie_pl: 'backen',
+      präteritum: 'backte',
+      perfekt: 'hat gebacken',
+      aux: 'haben'
+    },
+    example: 'Ich backe einen Kuchen.',
+    exampleAr: 'أنا أخبز كعكة.'
+  },
+  {
+    id: 'v-extra-1028',
+    type: 'verb',
+    infinitive: 'braten',
+    arabic: 'يقلي',
+    conjugation: {
+      ich: 'brate',
+      du: 'brätst',
+      er: 'brät',
+      wir: 'braten',
+      ihr: 'bratet',
+      sie_pl: 'braten',
+      präteritum: 'briet',
+      perfekt: 'hat gebraten',
+      aux: 'haben'
+    },
+    example: 'Er brät das Fleisch.',
+    exampleAr: 'هو يقلي اللحم.'
+  },
+  {
+    id: 'v-extra-1029',
+    type: 'verb',
+    infinitive: 'putzen',
+    arabic: 'ينظف',
+    conjugation: {
+      ich: 'putze',
+      du: 'putzt',
+      er: 'putzt',
+      wir: 'putzen',
+      ihr: 'putzt',
+      sie_pl: 'putzen',
+      präteritum: 'putzte',
+      perfekt: 'hat geputzt',
+      aux: 'haben'
+    },
+    example: 'Wir putzen das Haus.',
+    exampleAr: 'نحن ننظف المنزل.'
+  },
+  {
+    id: 'v-extra-1030',
+    type: 'verb',
+    infinitive: 'aufräumen',
+    arabic: 'يرتب',
+    conjugation: {
+      ich: 'räume auf',
+      du: 'räumst auf',
+      er: 'räumt auf',
+      wir: 'räumen auf',
+      ihr: 'räumt auf',
+      sie_pl: 'räumen auf',
+      präteritum: 'räumte auf',
+      perfekt: 'hat aufgeräumt',
+      aux: 'haben'
+    },
+    example: 'Sie räumt das Zimmer auf.',
+    exampleAr: 'هي ترتب الغرفة.'
+  },
+  {
+    id: 'v-extra-1031',
+    type: 'verb',
+    infinitive: 'einkaufen',
+    arabic: 'يتسوق',
+    conjugation: {
+      ich: 'kaufe ein',
+      du: 'kaufst ein',
+      er: 'kauft ein',
+      wir: 'kaufen ein',
+      ihr: 'kauft ein',
+      sie_pl: 'kaufen ein',
+      präteritum: 'kaufte ein',
+      perfekt: 'hat eingekauft',
+      aux: 'haben'
+    },
+    example: 'Ich kaufe im Supermarkt ein.',
+    exampleAr: 'أنا أتسوق في السوبرماركت.'
+  },
+  {
+    id: 'v-extra-1032',
+    type: 'verb',
+    infinitive: 'telefonieren',
+    arabic: 'يتصل بالهاتف',
+    conjugation: {
+      ich: 'telefoniere',
+      du: 'telefonierst',
+      er: 'telefoniert',
+      wir: 'telefonieren',
+      ihr: 'telefoniert',
+      sie_pl: 'telefonieren',
+      präteritum: 'telefonierte',
+      perfekt: 'hat telefoniert',
+      aux: 'haben'
+    },
+    example: 'Er telefoniert mit seiner Mutter.',
+    exampleAr: 'هو يتصل بأمه.'
+  },
+  {
+    id: 'v-extra-1033',
+    type: 'verb',
+    infinitive: 'reisen',
+    arabic: 'يسافر',
+    conjugation: {
+      ich: 'reise',
+      du: 'reist',
+      er: 'reist',
+      wir: 'reisen',
+      ihr: 'reist',
+      sie_pl: 'reisen',
+      präteritum: 'reiste',
+      perfekt: 'ist gereist',
+      aux: 'sein'
+    },
+    example: 'Wir reisen nach Berlin.',
+    exampleAr: 'نحن نسافر إلى برلين.'
+  },
+  {
+    id: 'v-extra-1034',
+    type: 'verb',
+    infinitive: 'anfangen',
+    arabic: 'يبدأ',
+    conjugation: {
+      ich: 'fange an',
+      du: 'fängst an',
+      er: 'fängt an',
+      wir: 'fangen an',
+      ihr: 'fangt an',
+      sie_pl: 'fangen an',
+      präteritum: 'fing an',
+      perfekt: 'hat angefangen',
+      aux: 'haben'
+    },
+    example: 'Die Schule fängt um acht Uhr an.',
+    exampleAr: 'المدرسة تبدأ في الساعة الثامنة.'
+  },
+  {
+    id: 'v-extra-1035',
+    type: 'verb',
+    infinitive: 'aufhören',
+    arabic: 'يتوقف',
+    conjugation: {
+      ich: 'höre auf',
+      du: 'hörst auf',
+      er: 'hört auf',
+      wir: 'hören auf',
+      ihr: 'hört auf',
+      sie_pl: 'hören auf',
+      präteritum: 'hörte auf',
+      perfekt: 'hat aufgehört',
+      aux: 'haben'
+    },
+    example: 'Hör auf zu sprechen!',
+    exampleAr: 'توقف عن الكلام!'
+  },
+  {
+    id: 'v-extra-1036',
+    type: 'verb',
+    infinitive: 'mitkommen',
+    arabic: 'يأتي مع',
+    conjugation: {
+      ich: 'komme mit',
+      du: 'kommst mit',
+      er: 'kommt mit',
+      wir: 'kommen mit',
+      ihr: 'kommt mit',
+      sie_pl: 'kommen mit',
+      präteritum: 'kam mit',
+      perfekt: 'ist mitgekommen',
+      aux: 'sein'
+    },
+    example: 'Kommst du mit ins Kino?',
+    exampleAr: 'هل تأتي معي إلى السينما؟'
+  },
+  {
+    id: 'v-extra-1037',
+    type: 'noun',
+    word: 'Kuchen',
+    article: 'der',
+    plural: 'Kuchen',
+    arabic: 'الكعكة',
+    example: 'Der Kuchen schmeckt lecker.',
+    exampleAr: 'الكعكة طعمها لذيذ.'
+  },
+  {
+    id: 'v-extra-1038',
+    type: 'noun',
+    word: 'Suppe',
+    article: 'die',
+    plural: 'Suppen',
+    arabic: 'الحساء',
+    example: 'Die Suppe ist heiß.',
+    exampleAr: 'الحساء ساخن.'
+  },
+  {
+    id: 'v-extra-1039',
+    type: 'noun',
+    word: 'Salat',
+    article: 'der',
+    plural: 'Salate',
+    arabic: 'السلطة',
+    example: 'Ich esse gerne Salat.',
+    exampleAr: 'أنا أحب أكل السلطة.'
+  },
+  {
+    id: 'v-extra-1040',
+    type: 'noun',
+    word: 'Restaurant',
+    article: 'das',
+    plural: 'Restaurants',
+    arabic: 'المطعم',
+    example: 'Wir essen im Restaurant.',
+    exampleAr: 'نحن نأكل في المطعم.'
+  },
+  {
+    id: 'v-extra-1041',
+    type: 'noun',
+    word: 'Hotel',
+    article: 'das',
+    plural: 'Hotels',
+    arabic: 'الفندق',
+    example: 'Das Hotel ist teuer.',
+    exampleAr: 'الفندق غالي.'
+  },
+  {
+    id: 'v-extra-1042',
+    type: 'noun',
+    word: 'Flughafen',
+    article: 'der',
+    plural: 'Flughäfen',
+    arabic: 'المطار',
+    example: 'Der Flughafen ist weit weg.',
+    exampleAr: 'المطار بعيد.'
+  },
+  {
+    id: 'v-extra-1043',
+    type: 'noun',
+    word: 'Bahnhof',
+    article: 'der',
+    plural: 'Bahnhöfe',
+    arabic: 'محطة القطار',
+    example: 'Wir treffen uns am Bahnhof.',
+    exampleAr: 'نلتقي في محطة القطار.'
+  },
+  {
+    id: 'v-extra-1044',
+    type: 'noun',
+    word: 'Ticket',
+    article: 'das',
+    plural: 'Tickets',
+    arabic: 'التذكرة',
+    example: 'Ich kaufe ein Ticket.',
+    exampleAr: 'أنا أشتري تذكرة.'
+  },
+  {
+    id: 'v-extra-1045',
+    type: 'noun',
+    word: 'Pass',
+    article: 'der',
+    plural: 'Pässe',
+    arabic: 'جواز السفر',
+    example: 'Mein Pass ist abgelaufen.',
+    exampleAr: 'جواز سفري منتهي الصلاحية.'
+  },
+  {
+    id: 'v-extra-1046',
+    type: 'noun',
+    word: 'Geld',
+    article: 'das',
+    plural: 'Gelder',
+    arabic: 'المال',
+    example: 'Ich habe kein Geld.',
+    exampleAr: 'ليس لدي مال.'
   }
 ];
