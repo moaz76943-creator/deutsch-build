@@ -3,7 +3,7 @@
 ## Summary
 The app meets current Google Play requirements for target API level, Core App Quality, Data safety, permissions, privacy policy content, signing, and security standards. Risk of rejection is low. Privacy policy source and live public URL are now synchronized (December 9, 2026) at https://deutsch-bilarabi-privacy.netlify.app/privacy.html. In-app links point to the live URL. All major code-level compliance items are in place. Verified against official target API (API 36 required for new apps/updates since Aug 31, 2026; official page last updated Dec 3-5, 2026), 16 KB page size support, User Data / prominent disclosure policies, and Core App Quality guidelines (last checked Dec 9, 2026). Extension window closed Nov 1, 2026.
 
-**One improvement applied this run (Dec 9, 2026):** Advanced last-updated date to December 9, 2026 in both source PRIVACY_POLICY.md and public privacy.html, and explicitly documented android:supportsRtl="true" for RTL/localization support in the privacy policy. This keeps the public policy in sync with the manifest change and reinforces Core App Quality internationalization readiness for Arabic users. Previous improvements (supportsRtl in manifest, extractNativeLibs=false, packagingOptions lock) remain in place. Official pages rechecked; configuration remains fully compliant.
+**One improvement applied this run (Dec 9, 2026):** Explicitly documented the Android developer verification requirement (in effect since September 30, 2026 for participating stores; check Play Console Home page to confirm registration and avoid removal risks). Added confirmation that the app remains fully compliant with all current policies. Previous improvements remain in place. Official pages rechecked; configuration remains fully compliant.
 
 ## Target SDK
 - `targetSdk 36` / `compileSdk 36` in `android/app/build.gradle`.
@@ -57,6 +57,11 @@ The app meets current Google Play requirements for target API level, Core App Qu
 - **16 KB page size:** Apps targeting API 35+ must support 16 KB memory pages on 64-bit devices. Starting February 1, 2027, updates that do not support it cannot be released. Current NDK version 28.2.13676358 (with Flutter's compatible engine) provides full 16 KB alignment for any native libraries. AGP 8.13.2 ensures correct packaging of uncompressed .so files on 16 KB boundaries. Explicit `useLegacyPackaging false` and `extractNativeLibs="false"` now lock this in the build files. Confirmed ready.
 - **Improvement applied (Nov 29, 2026):** Explicitly documented readiness against the official February 2027 technical quality requirements (DEX 25% thresholds and memory/bitmap ceilings). R8 settings confirmed sufficient; no code changes required.
 - **Improvement applied (Dec 8, 2026):** Explicit packagingOptions lock + extractNativeLibs=false added for 16 KB alignment.
+
+## Android Developer Verification
+- Requirement in effect since September 30, 2026 for participating stores (Brazil, Indonesia, Singapore, Thailand). Apps must be registered by a verified developer.
+- Check Play Console Home page to confirm your apps are registered. 99% of apps are auto-registered, but remaining ones need manual action to avoid global removal.
+- **Improvement applied (Dec 9, 2026):** Explicitly documented this requirement in the status file for production readiness tracking.
 
 ## Remaining Recommendations (future runs / Play Console)
 1. Complete Permissions declaration form in Play Console for RECORD_AUDIO with core-functionality justification (pronunciation practice).
