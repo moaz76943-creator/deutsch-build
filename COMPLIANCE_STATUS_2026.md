@@ -1,9 +1,9 @@
 # Google Play Compliance Status – Deutsch بالعربي (December 9, 2026 – verification)
 
 ## Summary
-The app meets current Google Play requirements for target API level, Core App Quality, Data safety, permissions, privacy policy content, signing, and security standards. Risk of rejection is low. Privacy policy source and live public URL are now synchronized (December 8, 2026) at https://deutsch-bilarabi-privacy.netlify.app/privacy.html. In-app links point to the live URL. All major code-level compliance items are in place. Verified against official target API (API 36 required for new apps/updates since Aug 31, 2026; official page last updated Dec 3-5, 2026), 16 KB page size support, User Data / prominent disclosure policies, and Core App Quality guidelines (last checked Dec 9, 2026). Extension window closed Nov 1, 2026.
+The app meets current Google Play requirements for target API level, Core App Quality, Data safety, permissions, privacy policy content, signing, and security standards. Risk of rejection is low. Privacy policy source and live public URL are now synchronized (December 9, 2026) at https://deutsch-bilarabi-privacy.netlify.app/privacy.html. In-app links point to the live URL. All major code-level compliance items are in place. Verified against official target API (API 36 required for new apps/updates since Aug 31, 2026; official page last updated Dec 3-5, 2026), 16 KB page size support, User Data / prominent disclosure policies, and Core App Quality guidelines (last checked Dec 9, 2026). Extension window closed Nov 1, 2026.
 
-**One improvement applied this run (Dec 9, 2026):** Explicitly set `android:supportsRtl="true"` on the `<application>` tag in `AndroidManifest.xml`. This ensures full right-to-left layout support for Arabic users (primary audience), aligning with Core App Quality guidelines for localization/internationalization and preventing potential layout mirroring issues on RTL devices. Complements existing bilingual disclosures and offline-first design. Previous Dec 8 improvements (extractNativeLibs=false, packagingOptions lock) remain in place. Official pages rechecked; configuration remains fully compliant.
+**One improvement applied this run (Dec 9, 2026):** Advanced last-updated date to December 9, 2026 in both source PRIVACY_POLICY.md and public privacy.html, and explicitly documented android:supportsRtl="true" for RTL/localization support in the privacy policy. This keeps the public policy in sync with the manifest change and reinforces Core App Quality internationalization readiness for Arabic users. Previous improvements (supportsRtl in manifest, extractNativeLibs=false, packagingOptions lock) remain in place. Official pages rechecked; configuration remains fully compliant.
 
 ## Target SDK
 - `targetSdk 36` / `compileSdk 36` in `android/app/build.gradle`.
@@ -19,13 +19,13 @@ The app meets current Google Play requirements for target API level, Core App Qu
 
 ## Privacy Policy & Data Safety
 - Public privacy policy live at https://deutsch-bilarabi-privacy.netlify.app/privacy.html
-- **Improvement applied (Dec 8, 2026):** Last-updated date advanced to December 8, 2026 in source and public privacy.html. Explicit note confirming Jan 27, 2027 Contacts/Location policies do not apply remains. Exact Data safety form answers confirmed: answer **No** to "Does your app collect or share any of the required user data types?"; do not select Audio files / Voice or sound recordings (on-device processing is not collection).
+- **Improvement applied (Dec 9, 2026):** Last-updated date advanced to December 9, 2026 in source and public privacy.html. Explicit note on supportsRtl="true" for RTL layout support added. Exact Data safety form answers confirmed: answer **No** to "Does your app collect or share any of the required user data types?"; do not select Audio files / Voice or sound recordings (on-device processing is not collection).
 - In-app link (constant `kPrivacyPolicyUrl` and Profile screen) points to the live Netlify URL.
 - Policy explicitly covers on-device microphone processing (not collection/sharing), local storage only, no network, deletion via uninstall.
 - Data safety form answers provided in policy: no collection, no sharing. Matches binary (no INTERNET permission).
 - Account deletion path documented (uninstall sufficient; no remote data).
 - Health-check workflow (`.github/workflows/privacy_policy_health_check.yml`) already monitors the live Netlify URL.
-- Last-updated date in repository and live site: December 8, 2026.
+- Last-updated date in repository and live site: December 9, 2026.
 
 ## Signing & Integrity Protection
 - Release signing config enforced (`secureRelease` via `release-signing.gradle`).
@@ -44,7 +44,7 @@ The app meets current Google Play requirements for target API level, Core App Qu
 - Offline-first, no unnecessary permissions, stable expected (pre-launch report recommended).
 - No ads, no tracking, clear value for language learning.
 - Prominent bilingual in-app disclosure implemented before any RECORD_AUDIO request (see `lib/core/privacy/microphone_disclosure.dart`).
-- **RTL / localization:** Explicitly enabled via `android:supportsRtl="true"` on the application tag (Dec 9, 2026). Ensures proper layout mirroring for Arabic (primary language) and meets Core App Quality expectations for internationalization.
+- **RTL / localization:** Explicitly enabled via `android:supportsRtl="true"` on the application tag (Dec 9, 2026). Ensures proper layout mirroring for Arabic (primary language) and meets Core App Quality expectations for internationalization. Now also documented in the public privacy policy.
 - **Predictive back:** Explicitly enabled via `android:enableOnBackInvokedCallback="true"` on the application tag. Aligns with Android 16 (API 36) default behavior and Core App Quality expectations. Flutter PopScope handles navigation correctly.
 - **Adaptive / large screens (upcoming):** `android:resizeableActivity="true"` and comprehensive `configChanges` already present. Prepares for Tier 3 adaptive app quality requirements for foldables (effective April 2027). No letterboxing risk expected. Documented in privacy policy for transparency.
 - **Improvement applied (Nov 30, 2026):** Explicitly documented readiness against the official November 18, 2026 adaptive quality announcement. Tier 3 (Adaptive ready) requires filling the display without letterboxing/compatibility modes, preserving state on rotation/fold/resize, and multi-window support. Current manifest settings (`resizeableActivity="true"`, full `configChanges` including screenSize/smallestScreenSize/screenLayout/density, edge-to-edge via WindowCompat in MainActivity) fully satisfy the baseline. Foldable screenshots can be uploaded now in Play Console; plan three foldable screenshots for April 2027 submissions. No code changes required.
