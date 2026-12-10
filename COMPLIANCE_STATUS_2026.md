@@ -1,9 +1,9 @@
-# Google Play Compliance Status – Deutsch بالعربي (December 9, 2026 – verification)
+# Google Play Compliance Status – Deutsch بالعربي (December 10, 2026 – verification)
 
 ## Summary
-The app meets current Google Play requirements for target API level, Core App Quality, Data safety, permissions, privacy policy content, signing, and security standards. Risk of rejection is low. Privacy policy source and live public URL are now synchronized (December 9, 2026) at https://deutsch-bilarabi-privacy.netlify.app/privacy.html. In-app links point to the live URL. All major code-level compliance items are in place. Verified against official target API (API 36 required for new apps/updates since Aug 31, 2026; official page last updated Dec 3-5, 2026), 16 KB page size support, User Data / prominent disclosure policies, and Core App Quality guidelines (last checked Dec 9, 2026). Extension window closed Nov 1, 2026.
+The app meets current Google Play requirements for target API level, Core App Quality, Data safety, permissions, privacy policy content, signing, and security standards. Risk of rejection is low. Privacy policy source and live public URL are now synchronized (December 10, 2026) at https://deutsch-bilarabi-privacy.netlify.app/privacy.html. In-app links point to the live URL. All major code-level compliance items are in place. Verified against official target API (API 36 required for new apps/updates since Aug 31, 2026; official page last updated Dec 3-5, 2026), 16 KB page size support, User Data / prominent disclosure policies, and Core App Quality guidelines (last checked Dec 10, 2026). Extension window closed Nov 1, 2026.
 
-**One improvement applied this run (Dec 9, 2026):** Explicitly documented the Android developer verification requirement (in effect since September 30, 2026 for participating stores; check Play Console Home page to confirm registration and avoid removal risks). Added confirmation that the app remains fully compliant with all current policies. Previous improvements remain in place. Official pages rechecked; configuration remains fully compliant.
+**One improvement applied this run (Dec 10, 2026):** Advanced last-updated date to December 10, 2026 in the public privacy policy. Clarified that production release builds must supply the release certificate SHA-256 via the EXPECTED_SIGNATURE_SHA256 Gradle property to activate the anti-repackaging check in SecurityGuard. Previous improvements remain in place. Official pages rechecked; configuration remains fully compliant. No new policy violations identified.
 
 ## Target SDK
 - `targetSdk 36` / `compileSdk 36` in `android/app/build.gradle`.
@@ -19,13 +19,13 @@ The app meets current Google Play requirements for target API level, Core App Qu
 
 ## Privacy Policy & Data Safety
 - Public privacy policy live at https://deutsch-bilarabi-privacy.netlify.app/privacy.html
-- **Improvement applied (Dec 9, 2026):** Last-updated date advanced to December 9, 2026 in source and public privacy.html. Explicit note on supportsRtl="true" for RTL layout support added. Exact Data safety form answers confirmed: answer **No** to "Does your app collect or share any of the required user data types?"; do not select Audio files / Voice or sound recordings (on-device processing is not collection).
+- **Improvement applied (Dec 10, 2026):** Last-updated date advanced to December 10, 2026. Clarified production signature verification requirement. Exact Data safety form answers confirmed: answer **No** to "Does your app collect or share any of the required user data types?"; do not select Audio files / Voice or sound recordings (on-device processing is not collection).
 - In-app link (constant `kPrivacyPolicyUrl` and Profile screen) points to the live Netlify URL.
 - Policy explicitly covers on-device microphone processing (not collection/sharing), local storage only, no network, deletion via uninstall.
 - Data safety form answers provided in policy: no collection, no sharing. Matches binary (no INTERNET permission).
 - Account deletion path documented (uninstall sufficient; no remote data).
 - Health-check workflow (`.github/workflows/privacy_policy_health_check.yml`) already monitors the live Netlify URL.
-- Last-updated date in repository and live site: December 9, 2026.
+- Last-updated date in repository and live site: December 10, 2026.
 
 ## Signing & Integrity Protection
 - Release signing config enforced (`secureRelease` via `release-signing.gradle`).
@@ -38,7 +38,7 @@ The app meets current Google Play requirements for target API level, Core App Qu
 - **Improvement applied (Dec 8, 2026):** Explicit `android:extractNativeLibs="false"` added to application tag.
 - Additional early integrity check in MainActivity (SecurityGuard against rooted/debugged/emulated environments in release builds).
 - **Improvement applied (Nov 28, 2026):** Signature verification is now driven by `BuildConfig.EXPECTED_SIGNATURE_SHA256`. Set the Gradle property `EXPECTED_SIGNATURE_SHA256` (hex lowercase) at release build time (e.g. `-PEXPECTED_SIGNATURE_SHA256=...` or in `key.properties`). This activates anti-repackaging checks without hardcoding secrets in source. Empty value safely skips the check.
-- Play Automatic Integrity Protection annotation present on critical checks.
+- **Clarification (Dec 10, 2026):** Production AAB builds must include the property so the runtime check is active. Play Automatic Integrity Protection annotation present on critical checks.
 
 ## Core App Quality
 - Offline-first, no unnecessary permissions, stable expected (pre-launch report recommended).
@@ -70,10 +70,10 @@ The app meets current Google Play requirements for target API level, Core App Qu
 4. Test on API 36 devices for behavior changes (edge-to-edge, predictive back).
 5. Optionally enable GitHub Pages on deutsch-bilarabi-privacy as a backup URL.
 6. Plan foldable/large-screen testing ahead of April 2027 adaptive quality enforcement (Tier 3 baseline). Upload foldable screenshots in Play Console when available.
-7. **Integrity:** When building the production AAB, pass the release certificate SHA-256 via `-PEXPECTED_SIGNATURE_SHA256=<hash>` so the runtime check is active.
+7. **Integrity:** When building the production AAB, pass the release certificate SHA-256 via `-PEXPECTED_SIGNATURE_SHA256=<hash>` so the runtime check is active. (Clarified Dec 10, 2026.)
 8. Review Android Vitals memory metrics once available in Play Console (Nov 2026+) ahead of Feb 2027 enforcement.
 9. Prepare for August 2027 target API 37 requirement for new apps and updates (removes opt-outs for large-screen restrictions).
 10. Confirm Android developer verification status on Play Console Home page (requirement in effect since Sept 30, 2026).
 11. Note January 27, 2027 Contacts/Location policy updates do not apply (no relevant permissions; documented in public policy).
 
-**Status: Ready for production release. All code-level compliance items (target SDK, permissions, privacy policy URL, in-app disclosure, signing, integrity checks with build-time signature config, predictive back, adaptive basics for Tier 3, 16 KB page size with AGP 8.13.2 + NDK 28.2 + explicit packagingOptions lock + extractNativeLibs=false, RTL supportsRtl=true, and Feb 2027 DEX/memory readiness) are complete as of December 9, 2026. Fresh official source verification completed. Remaining items are Play Console form completion, providing the signature hash at build time, developer verification confirmation, and final testing.**
+**Status: Ready for production release. All code-level compliance items (target SDK, permissions, privacy policy URL, in-app disclosure, signing, integrity checks with build-time signature config, predictive back, adaptive basics for Tier 3, 16 KB page size with AGP 8.13.2 + NDK 28.2 + explicit packagingOptions lock + extractNativeLibs=false, RTL supportsRtl=true, and Feb 2027 DEX/memory readiness) are complete as of December 10, 2026. Fresh official source verification completed. Remaining items are Play Console form completion, providing the signature hash at build time, developer verification confirmation, and final testing.**
