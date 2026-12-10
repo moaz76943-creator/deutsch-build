@@ -5165,5 +5165,333 @@ export const vocabExtra = [
     arabic: 'المال',
     example: 'Ich habe kein Geld.',
     exampleAr: 'ليس لدي مال.'
+  },
+{
+    id: 'v-extra-1047',
+    type: 'verb',
+    infinitive: 'lernen',
+    arabic: 'يتعلم',
+    conjugation: {
+      ich: 'lerne',
+      du: 'lernst',
+      er: 'lernt',
+      wir: 'lernen',
+      ihr: 'lernt',
+      sie_pl: 'lernen',
+      präteritum: 'lernte',
+      perfekt: 'hat gelernt',
+      aux: 'haben'
+    },
+    example: 'Ich lerne jeden Tag Deutsch.',
+    exampleAr: 'أتعلم الألمانية كل يوم.'
+  },
+  {
+    id: 'v-extra-1048',
+    type: 'verb',
+    infinitive: 'arbeiten',
+    arabic: 'يعمل',
+    conjugation: {
+      ich: 'arbeite',
+      du: 'arbeitest',
+      er: 'arbeitet',
+      wir: 'arbeiten',
+      ihr: 'arbeitet',
+      sie_pl: 'arbeiten',
+      präteritum: 'arbeitete',
+      perfekt: 'hat gearbeitet',
+      aux: 'haben'
+    },
+    example: 'Mein Vater arbeitet im Büro.',
+    exampleAr: 'أبي يعمل في المكتب.'
+  },
+  {
+    id: 'v-extra-1049',
+    type: 'verb',
+    infinitive: 'schlafen',
+    arabic: 'ينام',
+    conjugation: {
+      ich: 'schlafe',
+      du: 'schläfst',
+      er: 'schläft',
+      wir: 'schlafen',
+      ihr: 'schlaft',
+      sie_pl: 'schlafen',
+      präteritum: 'schlief',
+      perfekt: 'hat geschlafen',
+      aux: 'haben'
+    },
+    example: 'Das Kind schläft schon.',
+    exampleAr: 'الطفل ينام بالفعل.'
+  },
+  {
+    id: 'v-extra-1050',
+    type: 'verb',
+    infinitive: 'trinken',
+    arabic: 'يشرب',
+    conjugation: {
+      ich: 'trinke',
+      du: 'trinkst',
+      er: 'trinkt',
+      wir: 'trinken',
+      ihr: 'trinkt',
+      sie_pl: 'trinken',
+      präteritum: 'trank',
+      perfekt: 'hat getrunken',
+      aux: 'haben'
+    },
+    example: 'Ich trinke gerne Kaffee.',
+    exampleAr: 'أحب شرب القهوة.'
+  },
+  {
+    id: 'v-extra-1051',
+    type: 'verb',
+    infinitive: 'kaufen',
+    arabic: 'يشتري',
+    conjugation: {
+      ich: 'kaufe',
+      du: 'kaufst',
+      er: 'kauft',
+      wir: 'kaufen',
+      ihr: 'kauft',
+      sie_pl: 'kaufen',
+      präteritum: 'kaufte',
+      perfekt: 'hat gekauft',
+      aux: 'haben'
+    },
+    example: 'Wir kaufen Obst auf dem Markt.',
+    exampleAr: 'نشتري الفاكهة في السوق.'
+  },
+  {
+    id: 'v-extra-1052',
+    type: 'verb',
+    infinitive: 'sprechen',
+    arabic: 'يتحدث',
+    conjugation: {
+      ich: 'spreche',
+      du: 'sprichst',
+      er: 'spricht',
+      wir: 'sprechen',
+      ihr: 'sprecht',
+      sie_pl: 'sprechen',
+      präteritum: 'sprach',
+      perfekt: 'hat gesprochen',
+      aux: 'haben'
+    },
+    example: 'Er spricht drei Sprachen.',
+    exampleAr: 'هو يتحدث ثلاث لغات.'
+  },
+  {
+    id: 'v-extra-1053',
+    type: 'verb',
+    infinitive: 'hören',
+    arabic: 'يسمع',
+    conjugation: {
+      ich: 'höre',
+      du: 'hörst',
+      er: 'hört',
+      wir: 'hören',
+      ihr: 'hört',
+      sie_pl: 'hören',
+      präteritum: 'hörte',
+      perfekt: 'hat gehört',
+      aux: 'haben'
+    },
+    example: 'Ich höre Musik im Auto.',
+    exampleAr: 'أستمع إلى الموسيقى في السيارة.'
+  },
+  {
+    id: 'v-extra-1054',
+    type: 'verb',
+    infinitive: 'schreiben',
+    arabic: 'يكتب',
+    conjugation: {
+      ich: 'schreibe',
+      du: 'schreibst',
+      er: 'schreibt',
+      wir: 'schreiben',
+      ihr: 'schreibt',
+      sie_pl: 'schreiben',
+      präteritum: 'schrieb',
+      perfekt: 'hat geschrieben',
+      aux: 'haben'
+    },
+    example: 'Sie schreibt einen Brief.',
+    exampleAr: 'هي تكتب رسالة.'
+  },
+  {
+    id: 'v-extra-1055',
+    type: 'verb',
+    infinitive: 'lesen',
+    arabic: 'يقرأ',
+    conjugation: {
+      ich: 'lese',
+      du: 'liest',
+      er: 'liest',
+      wir: 'lesen',
+      ihr: 'lest',
+      sie_pl: 'lesen',
+      präteritum: 'las',
+      perfekt: 'hat gelesen',
+      aux: 'haben'
+    },
+    example: 'Wir lesen das Buch zusammen.',
+    exampleAr: 'نقرأ الكتاب معاً.'
+  },
+  {
+    id: 'v-extra-1056',
+    type: 'verb',
+    infinitive: 'spielen',
+    arabic: 'يلعب',
+    conjugation: {
+      ich: 'spiele',
+      du: 'spielst',
+      er: 'spielt',
+      wir: 'spielen',
+      ihr: 'spielt',
+      sie_pl: 'spielen',
+      präteritum: 'spielte',
+      perfekt: 'hat gespielt',
+      aux: 'haben'
+    },
+    example: 'Die Kinder spielen im Park.',
+    exampleAr: 'الأطفال يلعبون في الحديقة.'
+  },
+  {
+    id: 'v-extra-1057',
+    type: 'verb',
+    infinitive: 'wohnen',
+    arabic: 'يسكن',
+    conjugation: {
+      ich: 'wohne',
+      du: 'wohnst',
+      er: 'wohnt',
+      wir: 'wohnen',
+      ihr: 'wohnt',
+      sie_pl: 'wohnen',
+      präteritum: 'wohnte',
+      perfekt: 'hat gewohnt',
+      aux: 'haben'
+    },
+    example: 'Ich wohne in Berlin.',
+    exampleAr: 'أسكن في برلين.'
+  },
+  {
+    id: 'v-extra-1058',
+    type: 'verb',
+    infinitive: 'fahren',
+    arabic: 'يقود / يسافر',
+    conjugation: {
+      ich: 'fahre',
+      du: 'fährst',
+      er: 'fährt',
+      wir: 'fahren',
+      ihr: 'fahrt',
+      sie_pl: 'fahren',
+      präteritum: 'fuhr',
+      perfekt: 'ist gefahren',
+      aux: 'sein'
+    },
+    example: 'Wir fahren mit dem Zug.',
+    exampleAr: 'نسافر بالقطار.'
+  },
+  {
+    id: 'v-extra-1059',
+    type: 'noun',
+    word: 'Schule',
+    article: 'die',
+    plural: 'Schulen',
+    arabic: 'المدرسة',
+    example: 'Die Schule beginnt um acht Uhr.',
+    exampleAr: 'المدرسة تبدأ في الساعة الثامنة.'
+  },
+  {
+    id: 'v-extra-1060',
+    type: 'noun',
+    word: 'Buch',
+    article: 'das',
+    plural: 'Bücher',
+    arabic: 'الكتاب',
+    example: 'Das Buch ist interessant.',
+    exampleAr: 'الكتاب مثير للاهتمام.'
+  },
+  {
+    id: 'v-extra-1061',
+    type: 'noun',
+    word: 'Tisch',
+    article: 'der',
+    plural: 'Tische',
+    arabic: 'الطاولة',
+    example: 'Der Tisch ist aus Holz.',
+    exampleAr: 'الطاولة مصنوعة من الخشب.'
+  },
+  {
+    id: 'v-extra-1062',
+    type: 'noun',
+    word: 'Stuhl',
+    article: 'der',
+    plural: 'Stühle',
+    arabic: 'الكرسي',
+    example: 'Der Stuhl steht neben dem Tisch.',
+    exampleAr: 'الكرسي بجانب الطاولة.'
+  },
+  {
+    id: 'v-extra-1063',
+    type: 'noun',
+    word: 'Fenster',
+    article: 'das',
+    plural: 'Fenster',
+    arabic: 'النافذة',
+    example: 'Das Fenster ist offen.',
+    exampleAr: 'النافذة مفتوحة.'
+  },
+  {
+    id: 'v-extra-1064',
+    type: 'noun',
+    word: 'Tür',
+    article: 'die',
+    plural: 'Türen',
+    arabic: 'الباب',
+    example: 'Die Tür ist geschlossen.',
+    exampleAr: 'الباب مغلق.'
+  },
+  {
+    id: 'v-extra-1065',
+    type: 'noun',
+    word: 'Auto',
+    article: 'das',
+    plural: 'Autos',
+    arabic: 'السيارة',
+    example: 'Das Auto ist neu.',
+    exampleAr: 'السيارة جديدة.'
+  },
+  {
+    id: 'v-extra-1066',
+    type: 'noun',
+    word: 'Bus',
+    article: 'der',
+    plural: 'Busse',
+    arabic: 'الحافلة',
+    example: 'Der Bus kommt gleich.',
+    exampleAr: 'الحافلة قادمة قريباً.'
+  },
+  {
+    id: 'v-extra-1067',
+    type: 'noun',
+    word: 'Zug',
+    article: 'der',
+    plural: 'Züge',
+    arabic: 'القطار',
+    example: 'Der Zug fährt nach München.',
+    exampleAr: 'القطار يذهب إلى ميونخ.'
+  },
+  {
+    id: 'v-extra-1068',
+    type: 'noun',
+    word: 'Stadt',
+    article: 'die',
+    plural: 'Städte',
+    arabic: 'المدينة',
+    example: 'Die Stadt ist sehr groß.',
+    exampleAr: 'المدينة كبيرة جداً.'
   }
 ];
