@@ -3,7 +3,7 @@
 ## Summary
 The app meets current Google Play requirements for target API level, Core App Quality, Data safety, permissions, privacy policy content, signing, and security standards. Risk of rejection is low. Privacy policy source and live public URL are now synchronized (December 10, 2026) at https://deutsch-bilarabi-privacy.netlify.app/privacy.html. In-app links point to the live URL. All major code-level compliance items are in place. Verified against official target API (API 36 required for new apps/updates since Aug 31, 2026; official page last updated Dec 3-5, 2026), 16 KB page size support, User Data / prominent disclosure policies, and Core App Quality guidelines (last checked Dec 10, 2026). Extension window closed Nov 1, 2026.
 
-**One improvement applied this run (Dec 10, 2026):** Redeployed the live Netlify privacy policy site from the updated GitHub source so the public URL at https://deutsch-bilarabi-privacy.netlify.app/privacy.html now shows Last updated: December 10, 2026 (previously lagged at December 7). Also synchronized the repository PRIVACY_POLICY.md date. This ensures the policy linked from Play Console and the app is current and accurate. Previous improvements remain in place. Official pages rechecked; configuration remains fully compliant. No new policy violations identified.
+**One improvement applied this run (Dec 10, 2026 – second pass):** Documented the closed testing requirement for new personal Google Play developer accounts (created after November 13, 2023). This account (GitHub created Oct 2026) falls under the rule: at least 12 testers opted in for 14 consecutive days before applying for production access. Plan the closed test track accordingly. Official sources rechecked; no new policy violations. Previous improvements remain in place.
 
 ## Target SDK
 - `targetSdk 36` / `compileSdk 36` in `android/app/build.gradle`.
@@ -63,6 +63,12 @@ The app meets current Google Play requirements for target API level, Core App Qu
 - Check Play Console Home page to confirm your apps are registered. 99% of apps are auto-registered, but remaining ones need manual action to avoid global removal.
 - **Improvement applied (Dec 9, 2026):** Explicitly documented this requirement in the status file for production readiness tracking.
 
+## Closed Testing (new personal accounts)
+- Personal Google Play developer accounts created after November 13, 2023 must complete a closed test with at least 12 testers opted in for 14 consecutive days before applying for production access.
+- At least 12 testers must remain opted in on the day of the production access application.
+- Google typically reviews the application in 7 days or less.
+- **Improvement applied (Dec 10, 2026):** Documented this requirement. The developer account associated with this project (created ~Oct 2026) is subject to it. Plan and run the closed test track before production submission.
+
 ## Remaining Recommendations (future runs / Play Console)
 1. Complete Permissions declaration form in Play Console for RECORD_AUDIO with core-functionality justification (pronunciation practice).
 2. Ensure Data safety form is filled exactly as documented (answer No; do not declare Audio files).
@@ -75,5 +81,6 @@ The app meets current Google Play requirements for target API level, Core App Qu
 9. Prepare for August 2027 target API 37 requirement for new apps and updates (removes opt-outs for large-screen restrictions).
 10. Confirm Android developer verification status on Play Console Home page (requirement in effect since Sept 30, 2026).
 11. Note January 27, 2027 Contacts/Location policy updates do not apply (no relevant permissions; documented in public policy).
+12. Complete the 12-tester / 14-day closed test if not already done (required for new personal accounts).
 
-**Status: Ready for production release. All code-level compliance items (target SDK, permissions, privacy policy URL, in-app disclosure, signing, integrity checks with build-time signature config, predictive back, adaptive basics for Tier 3, 16 KB page size with AGP 8.13.2 + NDK 28.2 + explicit packagingOptions lock + extractNativeLibs=false, RTL supportsRtl=true, and Feb 2027 DEX/memory readiness) are complete as of December 10, 2026. Fresh official source verification completed. Remaining items are Play Console form completion, providing the signature hash at build time, developer verification confirmation, and final testing.**
+**Status: Ready for production release (after closed testing if applicable). All code-level compliance items (target SDK, permissions, privacy policy URL, in-app disclosure, signing, integrity checks with build-time signature config, predictive back, adaptive basics for Tier 3, 16 KB page size with AGP 8.13.2 + NDK 28.2 + explicit packagingOptions lock + extractNativeLibs=false, RTL supportsRtl=true, and Feb 2027 DEX/memory readiness) are complete as of December 10, 2026. Fresh official source verification completed. Remaining items are Play Console form completion, providing the signature hash at build time, developer verification confirmation, closed testing, and final testing.**
