@@ -3,7 +3,7 @@
 ## Summary
 The app meets current Google Play requirements for target API level, Core App Quality, Data safety, permissions, privacy policy content, signing, and security standards. Risk of rejection is low. Privacy policy source and live public URL are now synchronized (December 10, 2026) at https://deutsch-bilarabi-privacy.netlify.app/privacy.html. In-app links point to the live URL. All major code-level compliance items are in place. Verified against official target API (API 36 required for new apps/updates since Aug 31, 2026; official page last updated Dec 3-5, 2026), 16 KB page size support, User Data / prominent disclosure policies, and Core App Quality guidelines (last checked Dec 10, 2026). Extension window closed Nov 1, 2026.
 
-**One improvement applied this run (Dec 10, 2026):** Advanced last-updated date to December 10, 2026 in the public privacy policy. Clarified that production release builds must supply the release certificate SHA-256 via the EXPECTED_SIGNATURE_SHA256 Gradle property to activate the anti-repackaging check in SecurityGuard. Previous improvements remain in place. Official pages rechecked; configuration remains fully compliant. No new policy violations identified.
+**One improvement applied this run (Dec 10, 2026):** Redeployed the live Netlify privacy policy site from the updated GitHub source so the public URL at https://deutsch-bilarabi-privacy.netlify.app/privacy.html now shows Last updated: December 10, 2026 (previously lagged at December 7). Also synchronized the repository PRIVACY_POLICY.md date. This ensures the policy linked from Play Console and the app is current and accurate. Previous improvements remain in place. Official pages rechecked; configuration remains fully compliant. No new policy violations identified.
 
 ## Target SDK
 - `targetSdk 36` / `compileSdk 36` in `android/app/build.gradle`.
@@ -19,7 +19,7 @@ The app meets current Google Play requirements for target API level, Core App Qu
 
 ## Privacy Policy & Data Safety
 - Public privacy policy live at https://deutsch-bilarabi-privacy.netlify.app/privacy.html
-- **Improvement applied (Dec 10, 2026):** Last-updated date advanced to December 10, 2026. Clarified production signature verification requirement. Exact Data safety form answers confirmed: answer **No** to "Does your app collect or share any of the required user data types?"; do not select Audio files / Voice or sound recordings (on-device processing is not collection).
+- **Improvement applied (Dec 10, 2026):** Redeployed live site so Last-updated date is December 10, 2026. Clarified production signature verification requirement. Exact Data safety form answers confirmed: answer **No** to "Does your app collect or share any of the required user data types?"; do not select Audio files / Voice or sound recordings (on-device processing is not collection).
 - In-app link (constant `kPrivacyPolicyUrl` and Profile screen) points to the live Netlify URL.
 - Policy explicitly covers on-device microphone processing (not collection/sharing), local storage only, no network, deletion via uninstall.
 - Data safety form answers provided in policy: no collection, no sharing. Matches binary (no INTERNET permission).
