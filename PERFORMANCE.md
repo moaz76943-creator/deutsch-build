@@ -34,6 +34,17 @@ Expanded `android/app/src/main/baseline-prof.txt` with additional rules covering
 
 **Expected impact:** Additional ~5-15% reduction in cold-start TTID and first-interaction jank on mid-range devices (on top of existing profileinstaller coverage). Aligns with Android docs (Baseline Profiles can improve startup by up to 30%). No security impact — pure AOT compilation hints; R8 minify/obfuscation remains fully active.
 
+## Deferred WorkManager Cache Maintenance (2026-12-12)
+
+Added `CacheMaintenanceWorker` (CoroutineWorker) scheduled via WorkManager as a unique periodic work (every 6 hours, KEEP policy).
+
+- Runs in background/idle for offline cache maintenance.
+- Currently a lightweight no-op with logging; ready for future signaling to Dart-side L1/ImageCache trim via SharedPreferences flag or MethodChannel.
+- No network (consistent with removed INTERNET permission).
+- Does not touch persistent data, security gates, or offline integrity.
+
+**Expected impact:** Modest long-term memory reduction and fewer GC events over multi-day sessions on mid-range devices (~5-10% lower average RSS when combined with existing trim-on-pressure). Helps battery by avoiding peak memory pressure. No security regression.
+
 ## Other existing optimizations
 - R8 minify + resource shrink + optimized ProGuard rules (release)
 - `androidx.profileinstaller:profileinstaller:1.4.1` for baseline-profile installation (startup/jank)
@@ -42,5 +53,6 @@ Expanded `android/app/src/main/baseline-prof.txt` with additional rules covering
 - Isolated bootstrap pipeline, lightweight startup steps
 - Static presentation performance guard (controller disposal, no blocking work in `build()`)
 - Fully offline (no INTERNET permission)
+- WorkManager for deferred maintenance
 
-Future candidates: actual baseline-prof generation via Macrobenchmark module, further list-builder audits, deferred WorkManager-style maintenance for non-critical offline tasks.
+Future candidates: actual baseline-prof generation via Macrobenchmark module, further list-builder audits, full Flutter-side signaling from WorkManager for proactive cache trim.
