@@ -4791,7 +4791,7 @@ export const vocabExtra = [
     type: 'noun',
     word: 'Milch',
     article: 'die',
-    plural: 'Milche',
+    plural: 'Milch',
     arabic: 'الحليب',
     example: 'Die Milch ist kalt.',
     exampleAr: 'الحليب بارد.'
@@ -5493,5 +5493,353 @@ export const vocabExtra = [
     arabic: 'المدينة',
     example: 'Die Stadt ist sehr groß.',
     exampleAr: 'المدينة كبيرة جداً.'
+  },
+{
+    id: 'v-extra-1069',
+    type: 'verb',
+    infinitive: 'heißen',
+    arabic: 'يُسمى / اسمه',
+    conjugation: {
+      ich: 'heiße',
+      du: 'heißt',
+      er: 'heißt',
+      wir: 'heißen',
+      ihr: 'heißt',
+      sie_pl: 'heißen',
+      präteritum: 'hieß',
+      perfekt: 'hat geheißen',
+      aux: 'haben'
+    },
+    example: 'Ich heiße Ahmed. Wie heißt du?',
+    exampleAr: 'اسمي أحمد. ما اسمك؟'
+  },
+  {
+    id: 'v-extra-1070',
+    type: 'verb',
+    infinitive: 'werden',
+    arabic: 'يصبح',
+    conjugation: {
+      ich: 'werde',
+      du: 'wirst',
+      er: 'wird',
+      wir: 'werden',
+      ihr: 'werdet',
+      sie_pl: 'werden',
+      präteritum: 'wurde',
+      perfekt: 'ist geworden',
+      aux: 'sein'
+    },
+    example: 'Es wird kalt. Ich werde Arzt.',
+    exampleAr: 'يصبح الجو بارداً. سأصبح طبيباً.'
+  },
+  {
+    id: 'v-extra-1071',
+    type: 'verb',
+    infinitive: 'wohnen',
+    arabic: 'يسكن / يعيش',
+    conjugation: {
+      ich: 'wohne',
+      du: 'wohnst',
+      er: 'wohnt',
+      wir: 'wohnen',
+      ihr: 'wohnt',
+      sie_pl: 'wohnen',
+      präteritum: 'wohnte',
+      perfekt: 'hat gewohnt',
+      aux: 'haben'
+    },
+    example: 'Wir wohnen in Berlin.',
+    exampleAr: 'نحن نسكن في برلين.'
+  },
+  {
+    id: 'v-extra-1072',
+    type: 'verb',
+    infinitive: 'finden',
+    arabic: 'يجد',
+    conjugation: {
+      ich: 'finde',
+      du: 'findest',
+      er: 'findet',
+      wir: 'finden',
+      ihr: 'findet',
+      sie_pl: 'finden',
+      präteritum: 'fand',
+      perfekt: 'hat gefunden',
+      aux: 'haben'
+    },
+    example: 'Ich finde das Buch nicht.',
+    exampleAr: 'لا أجد الكتاب.'
+  },
+  {
+    id: 'v-extra-1073',
+    type: 'verb',
+    infinitive: 'geben',
+    arabic: 'يعطي',
+    conjugation: {
+      ich: 'gebe',
+      du: 'gibst',
+      er: 'gibt',
+      wir: 'geben',
+      ihr: 'gebt',
+      sie_pl: 'geben',
+      präteritum: 'gab',
+      perfekt: 'hat gegeben',
+      aux: 'haben'
+    },
+    example: 'Der Lehrer gibt mir das Heft.',
+    exampleAr: 'المعلم يعطيني الدفتر.'
+  },
+  {
+    id: 'v-extra-1074',
+    type: 'verb',
+    infinitive: 'nehmen',
+    arabic: 'يأخذ',
+    conjugation: {
+      ich: 'nehme',
+      du: 'nimmst',
+      er: 'nimmt',
+      wir: 'nehmen',
+      ihr: 'nehmt',
+      sie_pl: 'nehmen',
+      präteritum: 'nahm',
+      perfekt: 'hat genommen',
+      aux: 'haben'
+    },
+    example: 'Ich nehme den Bus zur Arbeit.',
+    exampleAr: 'آخذ الحافلة إلى العمل.'
+  },
+  {
+    id: 'v-extra-1075',
+    type: 'verb',
+    infinitive: 'bleiben',
+    arabic: 'يبقى',
+    conjugation: {
+      ich: 'bleibe',
+      du: 'bleibst',
+      er: 'bleibt',
+      wir: 'bleiben',
+      ihr: 'bleibt',
+      sie_pl: 'bleiben',
+      präteritum: 'blieb',
+      perfekt: 'ist geblieben',
+      aux: 'sein'
+    },
+    example: 'Ich bleibe zu Hause.',
+    exampleAr: 'أبقى في البيت.'
+  },
+  {
+    id: 'v-extra-1076',
+    type: 'verb',
+    infinitive: 'wissen',
+    arabic: 'يعرف (معلومة)',
+    conjugation: {
+      ich: 'weiß',
+      du: 'weißt',
+      er: 'weiß',
+      wir: 'wissen',
+      ihr: 'wisst',
+      sie_pl: 'wissen',
+      präteritum: 'wusste',
+      perfekt: 'hat gewusst',
+      aux: 'haben'
+    },
+    example: 'Weißt du die Antwort?',
+    exampleAr: 'هل تعرف الإجابة؟'
+  },
+  {
+    id: 'v-extra-1077',
+    type: 'verb',
+    infinitive: 'können',
+    arabic: 'يستطيع / يمكنه',
+    conjugation: {
+      ich: 'kann',
+      du: 'kannst',
+      er: 'kann',
+      wir: 'können',
+      ihr: 'könnt',
+      sie_pl: 'können',
+      präteritum: 'konnte',
+      perfekt: 'hat gekonnt',
+      aux: 'haben'
+    },
+    example: 'Ich kann Deutsch sprechen.',
+    exampleAr: 'أستطيع التحدث بالألمانية.'
+  },
+  {
+    id: 'v-extra-1078',
+    type: 'verb',
+    infinitive: 'müssen',
+    arabic: 'يجب عليه',
+    conjugation: {
+      ich: 'muss',
+      du: 'musst',
+      er: 'muss',
+      wir: 'müssen',
+      ihr: 'müsst',
+      sie_pl: 'müssen',
+      präteritum: 'musste',
+      perfekt: 'hat gemusst',
+      aux: 'haben'
+    },
+    example: 'Ich muss heute lernen.',
+    exampleAr: 'يجب أن أتعلم اليوم.'
+  },
+  {
+    id: 'v-extra-1079',
+    type: 'verb',
+    infinitive: 'helfen',
+    arabic: 'يساعد',
+    conjugation: {
+      ich: 'helfe',
+      du: 'hilfst',
+      er: 'hilft',
+      wir: 'helfen',
+      ihr: 'helft',
+      sie_pl: 'helfen',
+      präteritum: 'half',
+      perfekt: 'hat geholfen',
+      aux: 'haben'
+    },
+    example: 'Kannst du mir helfen?',
+    exampleAr: 'هل تستطيع مساعدتي؟'
+  },
+  {
+    id: 'v-extra-1080',
+    type: 'verb',
+    infinitive: 'bringen',
+    arabic: 'يحضر / يجلب',
+    conjugation: {
+      ich: 'bringe',
+      du: 'bringst',
+      er: 'bringt',
+      wir: 'bringen',
+      ihr: 'bringt',
+      sie_pl: 'bringen',
+      präteritum: 'brachte',
+      perfekt: 'hat gebracht',
+      aux: 'haben'
+    },
+    example: 'Ich bringe das Essen.',
+    exampleAr: 'أحضر الطعام.'
+  },
+  {
+    id: 'v-extra-1081',
+    type: 'noun',
+    word: 'Apfel',
+    article: 'der',
+    plural: 'Äpfel',
+    arabic: 'التفاحة',
+    example: 'Der Apfel ist rot und süß.',
+    exampleAr: 'التفاحة حمراء وحلوة.'
+  },
+  {
+    id: 'v-extra-1082',
+    type: 'noun',
+    word: 'Milch',
+    article: 'die',
+    plural: 'Milch',
+    arabic: 'الحليب',
+    example: 'Die Milch ist kalt.',
+    exampleAr: 'الحليب بارد.'
+  },
+  {
+    id: 'v-extra-1083',
+    type: 'noun',
+    word: 'Kaffee',
+    article: 'der',
+    plural: 'Kaffees',
+    arabic: 'القهوة',
+    example: 'Ich trinke Kaffee am Morgen.',
+    exampleAr: 'أشرب القهوة في الصباح.'
+  },
+  {
+    id: 'v-extra-1084',
+    type: 'noun',
+    word: 'Tee',
+    article: 'der',
+    plural: 'Tees',
+    arabic: 'الشاي',
+    example: 'Möchtest du Tee oder Kaffee?',
+    exampleAr: 'هل تريد شاياً أم قهوة؟'
+  },
+  {
+    id: 'v-extra-1085',
+    type: 'noun',
+    word: 'Brot',
+    article: 'das',
+    plural: 'Brote',
+    arabic: 'الخبز',
+    example: 'Wir essen frisches Brot.',
+    exampleAr: 'نأكل خبزاً طازجاً.'
+  },
+  {
+    id: 'v-extra-1086',
+    type: 'noun',
+    word: 'Käse',
+    article: 'der',
+    plural: 'Käse',
+    arabic: 'الجبن',
+    example: 'Der Käse schmeckt gut.',
+    exampleAr: 'الجبن طعمه جيد.'
+  },
+  {
+    id: 'v-extra-1087',
+    type: 'noun',
+    word: 'Wasser',
+    article: 'das',
+    plural: 'Wasser',
+    arabic: 'الماء',
+    example: 'Trinkst du Wasser?',
+    exampleAr: 'هل تشرب الماء؟'
+  },
+  {
+    id: 'v-extra-1088',
+    type: 'noun',
+    word: 'Freund',
+    article: 'der',
+    plural: 'Freunde',
+    arabic: 'الصديق',
+    example: 'Mein Freund kommt heute.',
+    exampleAr: 'صديقي يأتي اليوم.'
+  },
+  {
+    id: 'v-extra-1089',
+    type: 'noun',
+    word: 'Freundin',
+    article: 'die',
+    plural: 'Freundinnen',
+    arabic: 'الصديقة',
+    example: 'Meine Freundin lernt Deutsch.',
+    exampleAr: 'صديقتي تتعلم الألمانية.'
+  },
+  {
+    id: 'v-extra-1090',
+    type: 'noun',
+    word: 'Familie',
+    article: 'die',
+    plural: 'Familien',
+    arabic: 'العائلة',
+    example: 'Die Familie isst zusammen.',
+    exampleAr: 'العائلة تأكل معاً.'
+  },
+  {
+    id: 'v-extra-1091',
+    type: 'noun',
+    word: 'Arbeit',
+    article: 'die',
+    plural: 'Arbeiten',
+    arabic: 'العمل',
+    example: 'Die Arbeit beginnt um neun Uhr.',
+    exampleAr: 'العمل يبدأ الساعة التاسعة.'
+  },
+  {
+    id: 'v-extra-1092',
+    type: 'noun',
+    word: 'Schule',
+    article: 'die',
+    plural: 'Schulen',
+    arabic: 'المدرسة',
+    example: 'Die Kinder gehen zur Schule.',
+    exampleAr: 'الأطفال يذهبون إلى المدرسة.'
   }
 ];
