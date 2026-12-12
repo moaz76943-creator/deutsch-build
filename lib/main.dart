@@ -29,6 +29,8 @@ class SafeModeRecoveryGate extends StatelessWidget {
       themeMode: ThemeMode.system,
       theme: AppTheme.lightTheme,
       darkTheme: AppTheme.darkTheme,
+      highContrastTheme: AppTheme.highContrastLightTheme,
+      highContrastDarkTheme: AppTheme.highContrastDarkTheme,
       home: Scaffold(
         backgroundColor: const Color(0xFF0F172A),
         body: SafeArea(
@@ -192,6 +194,8 @@ class DeutschApp extends StatelessWidget {
         themeMode: ThemeMode.system,
         theme: light,
         darkTheme: dark,
+        highContrastTheme: AppTheme.highContrastLightTheme,
+        highContrastDarkTheme: AppTheme.highContrastDarkTheme,
         localizationsDelegates: const [
           GlobalMaterialLocalizations.delegate,
           GlobalWidgetsLocalizations.delegate,
@@ -321,6 +325,8 @@ class _ResilientAppRootState extends State<ResilientAppRoot> with WidgetsBinding
           themeMode: ThemeMode.system,
           theme: light,
           darkTheme: dark,
+          highContrastTheme: AppTheme.highContrastLightTheme,
+          highContrastDarkTheme: AppTheme.highContrastDarkTheme,
           localizationsDelegates: const [
             GlobalMaterialLocalizations.delegate,
             GlobalWidgetsLocalizations.delegate,
