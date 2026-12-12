@@ -127,4 +127,6 @@ dependencies {
     // Baseline Profiles for faster startup and reduced jank (ART optimization)
     // Upgraded to 1.4.1 for multi-process support and API 35+ profile installation
     implementation 'androidx.profileinstaller:profileinstaller:1.4.1'
+    // WorkManager for deferred offline maintenance (cache trim, no network)
+    implementation 'androidx.work:work-runtime-ktx:2.9.1'
 }
