@@ -20,13 +20,14 @@ class AppTheme {
         ColorScheme.fromSeed(
           seedColor: isDark ? AppColors.primaryDark : AppColors.primary,
           brightness: brightness,
+          contrastLevel: highContrast ? 1.0 : 0.0,
           primary: isDark ? AppColors.primaryDark : AppColors.primary,
           secondary: isDark ? AppColors.secondaryDark : AppColors.secondary,
           tertiary: isDark ? AppColors.tertiaryDark : AppColors.tertiary,
           surface: isDark ? const Color(0xFF12151A) : AppColors.lightSurface,
           surfaceContainer: isDark ? const Color(0xFF1B1F25) : const Color(0xFFF8FAFC),
-          surfaceContainerHighest: isDark ? const Color(0xFF252A33) : const Color(0xFFE2E8F0),
-          surfaceContainerHigh: isDark ? const Color(0xFF1E232B) : const Color(0xFFF1F5F9),
+          surfaceContainerHighest: isDark ? const Color(0xFF2A303A) : const Color(0xFFE2E8F0),
+          surfaceContainerHigh: isDark ? const Color(0xFF222830) : const Color(0xFFF1F5F9),
           surfaceContainerLow: isDark ? const Color(0xFF181C22) : const Color(0xFFFCFDFE),
           surfaceContainerLowest: isDark ? const Color(0xFF0F1216) : Colors.white,
           background: isDark ? const Color(0xFF0A0E14) : const Color(0xFFF8FAFC),
@@ -36,16 +37,14 @@ class AppTheme {
     final adjustedScheme = baseScheme.copyWith(
       onSurface: isDark ? const Color(0xFFF8FAFC) : const Color(0xFF0F172A),
       onSurfaceVariant: isDark ? const Color(0xFFE2E8F0) : const Color(0xFF334155),
-      surfaceContainerHighest: isDark ? const Color(0xFF252A33) : const Color(0xFFE2E8F0),
-      surfaceContainerHigh: isDark ? const Color(0xFF1E232B) : const Color(0xFFF1F5F9),
+      surfaceContainerHighest: isDark ? const Color(0xFF2A303A) : const Color(0xFFE2E8F0),
+      surfaceContainerHigh: isDark ? const Color(0xFF222830) : const Color(0xFFF1F5F9),
       outline: isDark ? const Color(0xFFCBD5E1) : const Color(0xFF64748B),
       outlineVariant: isDark ? const Color(0xFF475569) : const Color(0xFF94A3B8),
       primary: isDark ? const Color(0xFFAFC6FF) : AppColors.primary,
       onPrimary: isDark ? const Color(0xFF0A1628) : Colors.white,
-      // High contrast boosts
-      onPrimaryContainer: highContrast
-          ? (isDark ? Colors.black : Colors.white)
-          : null,
+      onPrimaryContainer: highContrast ? (isDark ? Colors.black : Colors.white) : baseScheme.onPrimaryContainer,
+      primaryContainer: highContrast ? (isDark ? const Color(0xFFAFC6FF) : AppColors.primary) : baseScheme.primaryContainer,
     );
 
     return ThemeData(
@@ -166,6 +165,9 @@ class AppTheme {
 
   static ThemeData get lightTheme => build(brightness: Brightness.light);
   static ThemeData get darkTheme => build(brightness: Brightness.dark);
+
+  static ThemeData get highContrastLightTheme => build(brightness: Brightness.light, highContrast: true);
+  static ThemeData get highContrastDarkTheme => build(brightness: Brightness.dark, highContrast: true);
 
   /// Convenience wrapper that automatically picks dynamic colors when supported.
   static Widget withDynamicColor({
