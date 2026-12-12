@@ -7,9 +7,13 @@ import android.os.Looper
 import android.speech.tts.TextToSpeech
 import android.view.WindowManager
 import androidx.core.view.WindowCompat
+import androidx.work.ExistingPeriodicWorkPolicy
+import androidx.work.PeriodicWorkRequestBuilder
+import androidx.work.WorkManager
 import io.flutter.embedding.android.FlutterActivity
 import io.flutter.embedding.engine.FlutterEngine
 import io.flutter.plugin.common.MethodChannel
+import java.util.concurrent.TimeUnit
 
 class MainActivity : FlutterActivity() {
     private lateinit var pronunciationSignalProbe: AndroidPronunciationSignalProbe
@@ -98,6 +102,20 @@ class MainActivity : FlutterActivity() {
             window.clearFlags(WindowManager.LayoutParams.FLAG_SECURE)
         }
         captureProcessText(intent)
+
+        // Schedule deferred offline cache maintenance (no network, no security impact)
+        scheduleCacheMaintenance()
+    }
+
+    private fun scheduleCacheMaintenance() {
+        val request = PeriodicWorkRequestBuilder<CacheMaintenanceWorker>(
+            6, TimeUnit.HOURS // Conservative interval for mid-range devices
+        ).build()
+        WorkManager.getInstance(this).enqueueUniquePeriodicWork(
+            "cache_maintenance",
+            ExistingPeriodicWorkPolicy.KEEP,
+            request
+        )
     }
 
     override fun onNewIntent(intent: Intent) {
