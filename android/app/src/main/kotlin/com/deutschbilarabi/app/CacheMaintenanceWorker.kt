@@ -13,7 +13,7 @@ import android.content.SharedPreferences
  * Does not touch persistent data, security gates, or offline integrity.
  * No network access (app is offline-first; INTERNET permission removed).
  *
- * Now signals the Dart side via a SharedPreferences flag so that on next resume
+ * Now signals the Dart side via a SharedPreferences boolean flag so that on next resume
  * L1VocabularyCache.trimMemoryPressure() and ImageCache.clear() can run proactively.
  */
 class CacheMaintenanceWorker(
@@ -23,18 +23,18 @@ class CacheMaintenanceWorker(
 
     override suspend fun doWork(): Result {
         return try {
-            // Write a flag that the Flutter side checks on resume to trim caches.
-            // This enables proactive trim even without OS memory pressure callbacks.
+            // Write a boolean flag that the Flutter SharedPreferences plugin can read.
+            // Key is prefixed with "flutter." to match the plugin's storage convention.
             // Expected: additional ~5-10% lower average RSS over multi-day sessions on mid-range devices.
             val prefs: SharedPreferences = applicationContext.getSharedPreferences(
                 "FlutterSharedPreferences",
                 Context.MODE_PRIVATE
             )
             prefs.edit()
-                .putLong("flutter.cache_trim_requested_ms", System.currentTimeMillis())
+                .putBoolean("flutter.cache_trim_requested", true)
                 .apply()
 
-            Log.d("CacheMaintenance", "Periodic offline cache maintenance: signaled Dart-side trim via SharedPreferences")
+            Log.d("CacheMaintenance", "Periodic offline cache maintenance: signaled Dart-side trim via SharedPreferences boolean")
             Result.success()
         } catch (e: Exception) {
             Log.e("CacheMaintenance", "Maintenance failed", e)
