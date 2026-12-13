@@ -45,6 +45,18 @@ Added `CacheMaintenanceWorker` (CoroutineWorker) scheduled via WorkManager as a 
 
 **Expected impact:** Modest long-term memory reduction and fewer GC events over multi-day sessions on mid-range devices (~5-10% lower average RSS when combined with existing trim-on-pressure). Helps battery by avoiding peak memory pressure. No security regression.
 
+## Proactive WorkManager-to-Dart Cache Trim Signaling (2026-12-13)
+
+Implemented end-to-end signaling:
+- `CacheMaintenanceWorker` now writes `flutter.cache_trim_requested_ms` (timestamp) into SharedPreferences on each periodic run.
+- Flutter `ResilientAppRoot` (WidgetsBindingObserver) checks the flag in `didChangeAppLifecycleState(resumed)`.
+- If present, calls `L1VocabularyCache().trimMemoryPressure()`, `PaintingBinding.instance.imageCache.clear()` + `clearLiveImages()`, then removes the flag.
+
+**Before:** Worker was a no-op; trim only on OS memory-pressure callback.
+**After:** Proactive trim every ~6 hours when the app next resumes, independent of OS pressure.
+
+**Expected measurable impact (mid-range devices, multi-day sessions):** Additional ~5-10% lower average RSS, fewer GC pauses, modest battery savings on top of existing pressure-based trim. Still offline-only, no persistent data mutation, no security/privacy regression (local flag only).
+
 ## Other existing optimizations
 - R8 minify + resource shrink + optimized ProGuard rules (release)
 - `androidx.profileinstaller:profileinstaller:1.4.1` for baseline-profile installation (startup/jank)
@@ -55,4 +67,4 @@ Added `CacheMaintenanceWorker` (CoroutineWorker) scheduled via WorkManager as a 
 - Fully offline (no INTERNET permission)
 - WorkManager for deferred maintenance
 
-Future candidates: actual baseline-prof generation via Macrobenchmark module, further list-builder audits, full Flutter-side signaling from WorkManager for proactive cache trim.
+Future candidates: actual baseline-prof generation via Macrobenchmark module, further list-builder audits, additional lazy loading of heavy features.
