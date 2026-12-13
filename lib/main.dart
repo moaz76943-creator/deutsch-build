@@ -248,15 +248,15 @@ class _ResilientAppRootState extends State<ResilientAppRoot> with WidgetsBinding
   Future<void> _checkAndApplyDeferredTrim() async {
     try {
       final prefs = await SharedPreferences.getInstance();
-      final trimRequestedMs = prefs.getInt('cache_trim_requested_ms') ?? prefs.getInt('flutter.cache_trim_requested_ms') ?? 0;
-      if (trimRequestedMs > 0) {
+      // Check boolean flag set by CacheMaintenanceWorker (native key "flutter.cache_trim_requested")
+      final trimRequested = prefs.getBool('cache_trim_requested') == true;
+      if (trimRequested) {
         // Proactive trim requested by CacheMaintenanceWorker.
         // Expected additional ~5-10% lower average RSS over multi-day sessions.
         L1VocabularyCache().trimMemoryPressure();
         PaintingBinding.instance.imageCache.clear();
         PaintingBinding.instance.imageCache.clearLiveImages();
-        await prefs.remove('cache_trim_requested_ms');
-        await prefs.remove('flutter.cache_trim_requested_ms');
+        await prefs.remove('cache_trim_requested');
         debugPrint('[DBA][MEMORY] Applied deferred trim from WorkManager signal');
       }
     } catch (e) {
