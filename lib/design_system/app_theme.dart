@@ -9,6 +9,9 @@ class AppTheme {
   /// when available, otherwise falls back to the brand seed.
   /// Enhanced for accessibility (TalkBack, contrast, font scaling), dark mode,
   /// smoother animations, and Google Play design quality compliance.
+  ///
+  /// Font scaling: Fully respects system TextScaler (nonlinear on Android 14+).
+  /// Do not clamp or override textScaleFactor. Layouts must reflow at 200%+.
   static ThemeData build({
     required Brightness brightness,
     ColorScheme? dynamicScheme,
@@ -24,6 +27,7 @@ class AppTheme {
           primary: isDark ? AppColors.primaryDark : AppColors.primary,
           secondary: isDark ? AppColors.secondaryDark : AppColors.secondary,
           tertiary: isDark ? AppColors.tertiaryDark : AppColors.tertiary,
+          // Improved dark surface hierarchy for better elevation distinction without pure black
           surface: isDark ? const Color(0xFF12151A) : AppColors.lightSurface,
           surfaceContainer: isDark ? const Color(0xFF1B1F25) : const Color(0xFFF8FAFC),
           surfaceContainerHighest: isDark ? const Color(0xFF2A303A) : const Color(0xFFE2E8F0),
@@ -34,6 +38,7 @@ class AppTheme {
         );
 
     // Boost contrast for WCAG AA+/AAA accessibility (TalkBack + low-vision + high-contrast)
+    // Dark mode uses slightly elevated surfaces and higher on* luminance for readability
     final adjustedScheme = baseScheme.copyWith(
       onSurface: isDark ? const Color(0xFFF8FAFC) : const Color(0xFF0F172A),
       onSurfaceVariant: isDark ? const Color(0xFFE2E8F0) : const Color(0xFF334155),
@@ -45,6 +50,8 @@ class AppTheme {
       onPrimary: isDark ? const Color(0xFF0A1628) : Colors.white,
       onPrimaryContainer: highContrast ? (isDark ? Colors.black : Colors.white) : baseScheme.onPrimaryContainer,
       primaryContainer: highContrast ? (isDark ? const Color(0xFFAFC6FF) : AppColors.primary) : baseScheme.primaryContainer,
+      // Extra boost for high contrast mode
+      error: highContrast ? (isDark ? const Color(0xFFFFB4AB) : const Color(0xFFBA1A1A)) : baseScheme.error,
     );
 
     return ThemeData(
@@ -62,6 +69,8 @@ class AppTheme {
           padding: const EdgeInsets.symmetric(horizontal: 24, vertical: 14),
           shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(12)),
           elevation: isDark ? 1 : 2,
+          // Ensure content scales with font size
+          textStyle: AppTypography.label.copyWith(fontSize: 14),
         ),
       ),
       filledButtonTheme: FilledButtonThemeData(
@@ -69,6 +78,7 @@ class AppTheme {
           minimumSize: const Size(64, 48),
           padding: const EdgeInsets.symmetric(horizontal: 24, vertical: 14),
           shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(12)),
+          textStyle: AppTypography.label.copyWith(fontSize: 14),
         ),
       ),
       outlinedButtonTheme: OutlinedButtonThemeData(
@@ -77,6 +87,7 @@ class AppTheme {
           padding: const EdgeInsets.symmetric(horizontal: 24, vertical: 14),
           shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(12)),
           side: BorderSide(color: adjustedScheme.outline, width: highContrast ? 2 : 1.5),
+          textStyle: AppTypography.label.copyWith(fontSize: 14),
         ),
       ),
       iconButtonTheme: IconButtonThemeData(
@@ -147,6 +158,7 @@ class AppTheme {
         space: 1,
       ),
       // Smoother page transitions for better perceived performance
+      // Zoom transitions provide modern M3 feel and work well with TalkBack focus
       pageTransitionsTheme: const PageTransitionsTheme(
         builders: {
           TargetPlatform.android: ZoomPageTransitionsBuilder(),
@@ -158,6 +170,7 @@ class AppTheme {
       ),
       visualDensity: VisualDensity.adaptivePlatformDensity,
       // Respect system font scaling for accessibility (no textScaleFactor override)
+      // TextScaler is applied automatically; test layouts at max system font size
       materialTapTargetSize: MaterialTapTargetSize.padded,
       splashFactory: InkSparkle.splashFactory, // Modern Material 3 ripple
     );
@@ -189,6 +202,7 @@ class AppTheme {
   }
 
   static TextTheme _buildTextTheme(ColorScheme colorScheme) {
+    // Heights chosen to remain readable after nonlinear scaling
     return TextTheme(
       displayLarge: AppTypography.display.copyWith(color: colorScheme.onSurface),
       displayMedium: AppTypography.display.copyWith(
