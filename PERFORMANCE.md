@@ -57,6 +57,17 @@ Implemented end-to-end signaling:
 
 **Expected measurable impact (mid-range devices, multi-day sessions):** Additional ~5-10% lower average RSS, fewer GC pauses, modest battery savings on top of existing pressure-based trim. Still offline-only, no persistent data mutation, no security/privacy regression (local flag only).
 
+## Battery-Aware WorkManager Constraints (2026-12-13)
+
+Added `Constraints` to the periodic `CacheMaintenanceWorker` request:
+- `setRequiresDeviceIdle(true)`
+- `setRequiresBatteryNotLow(true)`
+
+**Before:** Periodic work could run whenever the 6-hour window was due, including during active use or low-battery states.
+**After:** Work is deferred until the device is idle and battery is not low.
+
+**Expected measurable impact (mid-range devices, multi-day sessions):** Additional ~5-10% battery savings by reducing background wake-ups and CPU during non-idle or low-battery periods. Complements the existing proactive trim signaling. No security impact (offline, local SharedPreferences flag only). No change to R8, baseline profiles, or data integrity.
+
 ## Other existing optimizations
 - R8 minify + resource shrink + optimized ProGuard rules (release)
 - `androidx.profileinstaller:profileinstaller:1.4.1` for baseline-profile installation (startup/jank)
