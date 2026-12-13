@@ -5841,5 +5841,295 @@ export const vocabExtra = [
     arabic: 'المدرسة',
     example: 'Die Kinder gehen zur Schule.',
     exampleAr: 'الأطفال يذهبون إلى المدرسة.'
+  },
+  {
+    id: 'v-extra-1093',
+    type: 'verb',
+    infinitive: 'essen',
+    arabic: 'يأكل',
+    conjugation: {
+      ich: 'esse',
+      du: 'isst',
+      er: 'isst',
+      wir: 'essen',
+      ihr: 'esst',
+      sie_pl: 'essen',
+      präteritum: 'aß',
+      perfekt: 'hat gegessen',
+      aux: 'haben'
+    },
+    example: 'Ich esse jeden Tag Brot.',
+    exampleAr: 'أنا آكل خبزاً كل يوم.'
+  },
+  {
+    id: 'v-extra-1094',
+    type: 'verb',
+    infinitive: 'kommen',
+    arabic: 'يأتي',
+    conjugation: {
+      ich: 'komme',
+      du: 'kommst',
+      er: 'kommt',
+      wir: 'kommen',
+      ihr: 'kommt',
+      sie_pl: 'kommen',
+      präteritum: 'kam',
+      perfekt: 'ist gekommen',
+      aux: 'sein'
+    },
+    example: 'Wann kommst du nach Hause?',
+    exampleAr: 'متى تأتي إلى المنزل؟'
+  },
+  {
+    id: 'v-extra-1095',
+    type: 'verb',
+    infinitive: 'sehen',
+    arabic: 'يرى',
+    conjugation: {
+      ich: 'sehe',
+      du: 'siehst',
+      er: 'sieht',
+      wir: 'sehen',
+      ihr: 'seht',
+      sie_pl: 'sehen',
+      präteritum: 'sah',
+      perfekt: 'hat gesehen',
+      aux: 'haben'
+    },
+    example: 'Ich sehe den Film.',
+    exampleAr: 'أنا أشاهد الفيلم.'
+  },
+  {
+    id: 'v-extra-1096',
+    type: 'verb',
+    infinitive: 'wollen',
+    arabic: 'يريد',
+    conjugation: {
+      ich: 'will',
+      du: 'willst',
+      er: 'will',
+      wir: 'wollen',
+      ihr: 'wollt',
+      sie_pl: 'wollen',
+      präteritum: 'wollte',
+      perfekt: 'hat gewollt',
+      aux: 'haben'
+    },
+    example: 'Wir wollen Deutsch lernen.',
+    exampleAr: 'نحن نريد أن نتعلم الألمانية.'
+  },
+  {
+    id: 'v-extra-1097',
+    type: 'verb',
+    infinitive: 'sollen',
+    arabic: 'يجب (نصيحة/واجب)',
+    conjugation: {
+      ich: 'soll',
+      du: 'sollst',
+      er: 'soll',
+      wir: 'sollen',
+      ihr: 'sollt',
+      sie_pl: 'sollen',
+      präteritum: 'sollte',
+      perfekt: 'hat gesollt',
+      aux: 'haben'
+    },
+    example: 'Du sollst mehr üben.',
+    exampleAr: 'يجب أن تتمرن أكثر.'
+  },
+  {
+    id: 'v-extra-1098',
+    type: 'verb',
+    infinitive: 'anrufen',
+    arabic: 'يتصل (هاتفياً)',
+    conjugation: {
+      ich: 'rufe an',
+      du: 'rufst an',
+      er: 'ruft an',
+      wir: 'rufen an',
+      ihr: 'ruft an',
+      sie_pl: 'rufen an',
+      präteritum: 'rief an',
+      perfekt: 'hat angerufen',
+      aux: 'haben'
+    },
+    example: 'Ich rufe dich morgen an.',
+    exampleAr: 'سأتصل بك غداً.'
+  },
+  {
+    id: 'v-extra-1099',
+    type: 'verb',
+    infinitive: 'aufstehen',
+    arabic: 'يستيقظ / ينهض',
+    conjugation: {
+      ich: 'stehe auf',
+      du: 'stehst auf',
+      er: 'steht auf',
+      wir: 'stehen auf',
+      ihr: 'steht auf',
+      sie_pl: 'stehen auf',
+      präteritum: 'stand auf',
+      perfekt: 'ist aufgestanden',
+      aux: 'sein'
+    },
+    example: 'Ich stehe um sieben Uhr auf.',
+    exampleAr: 'أستيقظ الساعة السابعة.'
+  },
+  {
+    id: 'v-extra-1100',
+    type: 'verb',
+    infinitive: 'setzen',
+    arabic: 'يجلس (يضع نفسه)',
+    conjugation: {
+      ich: 'setze',
+      du: 'setzt',
+      er: 'setzt',
+      wir: 'setzen',
+      ihr: 'setzt',
+      sie_pl: 'setzen',
+      präteritum: 'setzte',
+      perfekt: 'hat gesetzt',
+      aux: 'haben'
+    },
+    example: 'Setz dich bitte hin!',
+    exampleAr: 'اجلس من فضلك!'
+  },
+  {
+    id: 'v-extra-1101',
+    type: 'verb',
+    infinitive: 'legen',
+    arabic: 'يضع (أفقياً)',
+    conjugation: {
+      ich: 'lege',
+      du: 'legst',
+      er: 'legt',
+      wir: 'legen',
+      ihr: 'legt',
+      sie_pl: 'legen',
+      präteritum: 'legte',
+      perfekt: 'hat gelegt',
+      aux: 'haben'
+    },
+    example: 'Ich lege das Buch auf den Tisch.',
+    exampleAr: 'أضع الكتاب على الطاولة.'
+  },
+  {
+    id: 'v-extra-1102',
+    type: 'verb',
+    infinitive: 'stellen',
+    arabic: 'يضع (عمودياً)',
+    conjugation: {
+      ich: 'stelle',
+      du: 'stellst',
+      er: 'stellt',
+      wir: 'stellen',
+      ihr: 'stellt',
+      sie_pl: 'stellen',
+      präteritum: 'stellte',
+      perfekt: 'hat gestellt',
+      aux: 'haben'
+    },
+    example: 'Stell die Flasche in den Kühlschrank!',
+    exampleAr: 'ضع الزجاجة في الثلاجة!'
+  },
+  {
+    id: 'v-extra-1103',
+    type: 'noun',
+    word: 'Haus',
+    article: 'das',
+    plural: 'Häuser',
+    arabic: 'المنزل',
+    example: 'Unser Haus ist groß.',
+    exampleAr: 'منزلنا كبير.'
+  },
+  {
+    id: 'v-extra-1104',
+    type: 'noun',
+    word: 'Zimmer',
+    article: 'das',
+    plural: 'Zimmer',
+    arabic: 'الغرفة',
+    example: 'Mein Zimmer ist schön.',
+    exampleAr: 'غرفتي جميلة.'
+  },
+  {
+    id: 'v-extra-1105',
+    type: 'noun',
+    word: 'Küche',
+    article: 'die',
+    plural: 'Küchen',
+    arabic: 'المطبخ',
+    example: 'Die Küche ist sauber.',
+    exampleAr: 'المطبخ نظيف.'
+  },
+  {
+    id: 'v-extra-1106',
+    type: 'noun',
+    word: 'Bett',
+    article: 'das',
+    plural: 'Betten',
+    arabic: 'السرير',
+    example: 'Das Bett ist bequem.',
+    exampleAr: 'السرير مريح.'
+  },
+  {
+    id: 'v-extra-1107',
+    type: 'noun',
+    word: 'Lampe',
+    article: 'die',
+    plural: 'Lampen',
+    arabic: 'المصباح',
+    example: 'Die Lampe leuchtet hell.',
+    exampleAr: 'المصباح يضيء بقوة.'
+  },
+  {
+    id: 'v-extra-1108',
+    type: 'noun',
+    word: 'Computer',
+    article: 'der',
+    plural: 'Computer',
+    arabic: 'الحاسوب',
+    example: 'Der Computer ist neu.',
+    exampleAr: 'الحاسوب جديد.'
+  },
+  {
+    id: 'v-extra-1109',
+    type: 'noun',
+    word: 'Handy',
+    article: 'das',
+    plural: 'Handys',
+    arabic: 'الهاتف المحمول',
+    example: 'Wo ist mein Handy?',
+    exampleAr: 'أين هاتفي؟'
+  },
+  {
+    id: 'v-extra-1110',
+    type: 'noun',
+    word: 'Uhr',
+    article: 'die',
+    plural: 'Uhren',
+    arabic: 'الساعة',
+    example: 'Wie viel Uhr ist es?',
+    exampleAr: 'كم الساعة؟'
+  },
+  {
+    id: 'v-extra-1111',
+    type: 'noun',
+    word: 'Geld',
+    article: 'das',
+    plural: '—',
+    arabic: 'المال',
+    example: 'Ich habe kein Geld.',
+    exampleAr: 'ليس لدي مال.'
+  },
+  {
+    id: 'v-extra-1112',
+    type: 'noun',
+    word: 'Kind',
+    article: 'das',
+    plural: 'Kinder',
+    arabic: 'الطفل',
+    example: 'Das Kind spielt im Garten.',
+    exampleAr: 'الطفل يلعب في الحديقة.'
   }
 ];
