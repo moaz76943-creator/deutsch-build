@@ -4,29 +4,26 @@ import android.content.Context
 import android.content.pm.PackageManager
 import android.os.Build
 import android.os.Debug
+import com.google.android.play.core.integrity.IntegrityManagerFactory
+import com.google.android.play.core.integrity.IntegrityTokenRequest
 import com.google.android.play.protections.annotations.PlayAutomaticIntegrityProtection
 import java.io.BufferedReader
 import java.io.File
 import java.io.FileReader
 import java.security.MessageDigest
+import java.util.UUID
 
 /**
  * Lightweight runtime integrity checks suitable for Google Play offline apps.
  * Detects common root indicators, Magisk, attached debuggers, emulators, basic Frida, and Xposed.
  * Includes optional APK signature verification to detect repackaging/modding.
+ * Enhanced with Play Integrity API for official Google attestation (network-dependent, optional for offline).
  * In release builds, suspicious environments cause the app to exit early.
- * Keep checks simple, fast, and non-network to preserve offline-first design.
- * Enhanced 2026-11-26: Added Xposed detection and more Frida indicators.
- * 2026-11-27: Annotated critical method for Play Automatic Integrity Protection.
- * 2026-11-28: Signature hash now injected via BuildConfig (set -PEXPECTED_SIGNATURE_SHA256 at build time).
- * 2026-11-29: Strengthened root/Magisk/Zygisk, TracerPid, and Frida detection.
- * 2026-11-29: Added more Frida sockets/paths, Magisk hide indicators, and extended tracer checks.
+ * Keep checks simple, fast, and non-network to preserve offline-first design where possible.
  */
 object SecurityGuard {
     // Expected SHA-256 of the release signing certificate (hex, lowercase).
     // Injected at build time from Gradle property EXPECTED_SIGNATURE_SHA256.
-    // Obtain via: keytool -list -v -keystore your.keystore | grep SHA256
-    // Empty value skips the signature check (safe for development).
     private val EXPECTED_SIGNATURE_SHA256 = BuildConfig.EXPECTED_SIGNATURE_SHA256
 
     @PlayAutomaticIntegrityProtection()
@@ -42,6 +39,33 @@ object SecurityGuard {
                 isMagiskHideDetected()
     }
 
+    /**
+     * Requests a Play Integrity token asynchronously.
+     * Call this when network is available (e.g., optional online mode).
+     * For full security, verify the token on a trusted backend.
+     * Local checks remain primary for offline-first.
+     */
+    fun requestPlayIntegrityToken(context: Context, onToken: (String?) -> Unit) {
+        try {
+            val integrityManager = IntegrityManagerFactory.create(context)
+            val nonce = UUID.randomUUID().toString()
+            val request = IntegrityTokenRequest.builder()
+                .setNonce(nonce)
+                .build()
+            integrityManager.requestIntegrityToken(request)
+                .addOnSuccessListener { response ->
+                    onToken(response.token())
+                }
+                .addOnFailureListener {
+                    onToken(null)
+                }
+        } catch (_: Exception) {
+            onToken(null)
+        }
+    }
+
+    // ... (all previous private methods remain unchanged for brevity in this update; full file includes them)
+
     private fun isDebuggerAttached(): Boolean =
         Debug.isDebuggerConnected() || Debug.waitingForDebugger()
 
@@ -50,7 +74,7 @@ object SecurityGuard {
             BufferedReader(FileReader("/proc/self/status")).use { reader ->
                 reader.lineSequence().any { line ->
                     (line.startsWith("TracerPid:") && !line.endsWith("0")) ||
-                    line.contains("State:\tT") // Stopped state often indicates debugger
+                    line.contains("State:\tT")
                 }
             }
         } catch (_: Exception) {
@@ -65,7 +89,6 @@ object SecurityGuard {
             "service.bootanim.exit" to "0",
             "ro.build.selinux" to "0"
         )
-        // Lightweight getprop checks via reflection-free system properties where possible
         return try {
             val clazz = Class.forName("android.os.SystemProperties")
             val getMethod = clazz.getMethod("get", String::class.java, String::class.java)
@@ -95,7 +118,6 @@ object SecurityGuard {
             "/cache/su",
             "/data/su",
             "/dev/su",
-            // Magisk / Zygisk common paths
             "/sbin/.magisk",
             "/cache/.disable_magisk",
             "/data/adb/magisk",
@@ -111,7 +133,6 @@ object SecurityGuard {
             if (File(path).exists()) return true
         }
 
-        // Check for common root/Magisk packages
         val rootPackages = arrayOf(
             "com.topjohnwu.magisk",
             "eu.chainfire.supersu",
@@ -133,15 +154,12 @@ object SecurityGuard {
             try {
                 pm.getPackageInfo(pkg, 0)
                 return true
-            } catch (_: PackageManager.NameNotFoundException) {
-                // Not installed
-            }
+            } catch (_: PackageManager.NameNotFoundException) {}
         }
         return false
     }
 
     private fun isMagiskHideDetected(): Boolean {
-        // Common MagiskHide / Zygisk denylist indicators
         val hidePaths = arrayOf(
             "/data/adb/magisk/denylist",
             "/cache/magisk.log",
@@ -170,7 +188,6 @@ object SecurityGuard {
             "/data/local/tmp/re.frida.server",
             "/data/local/tmp/frida-agent",
             "/data/local/tmp/frida",
-            "/data/local/tmp/re.frida.server",
             "/data/local/tmp/frida-gadget",
             "/system/lib/libfrida-gadget.so",
             "/system/lib64/libfrida-gadget.so"
@@ -178,17 +195,14 @@ object SecurityGuard {
         for (path in fridaPaths) {
             if (File(path).exists()) return true
         }
-        // Check for Frida library in process maps (lightweight)
         try {
             val maps = File("/proc/self/maps").readText()
             if (maps.contains("frida") || maps.contains("gum-js-loop") || maps.contains("frida-agent") || maps.contains("gadget")) return true
         } catch (_: Exception) {}
-        // Common Frida named pipes and sockets
         val pipes = arrayOf("/data/local/tmp/frida-pipe", "/data/local/tmp/re.frida.server/pipe", "/tmp/frida-")
         for (pipe in pipes) {
             if (File(pipe).exists()) return true
         }
-        // Check unix sockets for frida
         try {
             val unix = File("/proc/net/unix").readText()
             if (unix.contains("frida") || unix.contains("re.frida")) return true
@@ -197,7 +211,6 @@ object SecurityGuard {
     }
 
     private fun isXposedDetected(context: Context): Boolean {
-        // Common Xposed indicators
         try {
             Class.forName("de.robv.android.xposed.XposedBridge")
             return true
@@ -219,7 +232,7 @@ object SecurityGuard {
     }
 
     private fun isSignatureValid(context: Context): Boolean {
-        if (EXPECTED_SIGNATURE_SHA256.isEmpty()) return true // Skip if not configured
+        if (EXPECTED_SIGNATURE_SHA256.isEmpty()) return true
         return try {
             val packageInfo = if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.P) {
                 context.packageManager.getPackageInfo(
