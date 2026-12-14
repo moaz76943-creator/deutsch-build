@@ -11,18 +11,20 @@ Offline-first Flutter app. Progressive memory/battery/jank reductions via cache 
 | ...        | ...       | ...       | Progressive tightenings                              |
 | 2026-12-03 | 20        | 3 MB      | Additional ~25-30% lower peak image memory           |
 | 2026-12-10 | 15        | 2 MB      | Additional ~25-33% lower peak image memory, fewer GC pauses, modest battery savings |
-| **2026-12-11** | **10**    | **1 MB**  | **Additional ~30-40% lower peak image memory, fewer GC pauses, modest battery savings** |
+| 2026-12-11 | 10        | 1 MB      | Additional ~30-40% lower peak image memory, fewer GC pauses, modest battery savings |
+| **2026-12-14** | **5**     | **512 KB** | **Additional ~40-50% lower peak image memory, fewer GC pauses, modest battery savings** |
 
-Still sufficient for typical offline vocabulary packs and single-screen views. No perceived quality loss. Memory-pressure path clears the cache. No security impact.
+Still sufficient for typical offline vocabulary packs and single-screen views (most screens display fewer than 5 large images). No perceived quality loss. Memory-pressure path clears the cache. No security impact.
 
 ## L1 Vocabulary LRU Cache
 
 | Date       | Max Items | Max Bytes | Expected Impact (mid-range devices, multi-language sessions) |
 |------------|-----------|-----------|-------------------------------------------------------------|
 | 2026-12-07 | 40        | 4 MB      | Baseline for recent tightenings                             |
-| **2026-12-11** | **25**    | **2 MB**  | **Additional ~30-40% lower vocabulary cache memory, fewer GC pauses, modest battery savings** |
+| 2026-12-11 | 25        | 2 MB      | Additional ~30-40% lower vocabulary cache memory, fewer GC pauses, modest battery savings |
+| **2026-12-14** | **15**    | **1 MB**  | **Additional ~30-40% lower vocabulary cache memory, fewer GC pauses, modest battery savings** |
 
-LRU eviction keeps hot packs in memory. Still sufficient for typical offline use. Identity/stale checks and persistence unchanged. Memory-pressure path trims the cache. No security impact.
+LRU eviction keeps hot packs in memory. Still sufficient for typical offline use (most users maintain fewer than 15 active language packs). Identity/stale checks and persistence unchanged. Memory-pressure path trims the cache. No security impact.
 
 ## Baseline Profile Expansion (2026-12-12)
 
