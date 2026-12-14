@@ -6423,4 +6423,333 @@ export const vocabExtra = [
     example: 'Ich kaufe neue Kleidung.',
     exampleAr: 'أشتري ملابس جديدة.'
   }
+  ,
+  {
+    id: 'v-extra-1133',
+    type: 'verb',
+    infinitive: 'essen',
+    arabic: 'يأكل',
+    conjugation: {
+      ich: 'esse',
+      du: 'isst',
+      er: 'isst',
+      wir: 'essen',
+      ihr: 'esst',
+      sie_pl: 'essen',
+      präteritum: 'aß',
+      perfekt: 'hat gegessen',
+      aux: 'haben'
+    },
+    example: 'Ich esse jeden Tag Brot.',
+    exampleAr: 'أنا آكل خبزاً كل يوم.'
+  },
+  {
+    id: 'v-extra-1134',
+    type: 'verb',
+    infinitive: 'sehen',
+    arabic: 'يرى',
+    conjugation: {
+      ich: 'sehe',
+      du: 'siehst',
+      er: 'sieht',
+      wir: 'sehen',
+      ihr: 'seht',
+      sie_pl: 'sehen',
+      präteritum: 'sah',
+      perfekt: 'hat gesehen',
+      aux: 'haben'
+    },
+    example: 'Wir sehen den Film.',
+    exampleAr: 'نحن نرى الفيلم.'
+  },
+  {
+    id: 'v-extra-1135',
+    type: 'verb',
+    infinitive: 'öffnen',
+    arabic: 'يفتح',
+    conjugation: {
+      ich: 'öffne',
+      du: 'öffnest',
+      er: 'öffnet',
+      wir: 'öffnen',
+      ihr: 'öffnet',
+      sie_pl: 'öffnen',
+      präteritum: 'öffnete',
+      perfekt: 'hat geöffnet',
+      aux: 'haben'
+    },
+    example: 'Bitte öffne die Tür.',
+    exampleAr: 'من فضلك افتح الباب.'
+  },
+  {
+    id: 'v-extra-1136',
+    type: 'verb',
+    infinitive: 'schließen',
+    arabic: 'يغلق',
+    conjugation: {
+      ich: 'schließe',
+      du: 'schließt',
+      er: 'schließt',
+      wir: 'schließen',
+      ihr: 'schließt',
+      sie_pl: 'schließen',
+      präteritum: 'schloss',
+      perfekt: 'hat geschlossen',
+      aux: 'haben'
+    },
+    example: 'Ich schließe das Fenster.',
+    exampleAr: 'أغلق النافذة.'
+  },
+  {
+    id: 'v-extra-1137',
+    type: 'verb',
+    infinitive: 'fragen',
+    arabic: 'يسأل',
+    conjugation: {
+      ich: 'frage',
+      du: 'fragst',
+      er: 'fragt',
+      wir: 'fragen',
+      ihr: 'fragt',
+      sie_pl: 'fragen',
+      präteritum: 'fragte',
+      perfekt: 'hat gefragt',
+      aux: 'haben'
+    },
+    example: 'Sie fragt den Lehrer.',
+    exampleAr: 'هي تسأل المعلم.'
+  },
+  {
+    id: 'v-extra-1138',
+    type: 'verb',
+    infinitive: 'antworten',
+    arabic: 'يجيب',
+    conjugation: {
+      ich: 'antworte',
+      du: 'antwortest',
+      er: 'antwortet',
+      wir: 'antworten',
+      ihr: 'antwortet',
+      sie_pl: 'antworten',
+      präteritum: 'antwortete',
+      perfekt: 'hat geantwortet',
+      aux: 'haben'
+    },
+    example: 'Er antwortet schnell.',
+    exampleAr: 'هو يجيب بسرعة.'
+  },
+  {
+    id: 'v-extra-1139',
+    type: 'verb',
+    infinitive: 'denken',
+    arabic: 'يفكر',
+    conjugation: {
+      ich: 'denke',
+      du: 'denkst',
+      er: 'denkt',
+      wir: 'denken',
+      ihr: 'denkt',
+      sie_pl: 'denken',
+      präteritum: 'dachte',
+      perfekt: 'hat gedacht',
+      aux: 'haben'
+    },
+    example: 'Ich denke an dich.',
+    exampleAr: 'أفكر فيك.'
+  },
+  {
+    id: 'v-extra-1140',
+    type: 'verb',
+    infinitive: 'glauben',
+    arabic: 'يعتقد / يؤمن',
+    conjugation: {
+      ich: 'glaube',
+      du: 'glaubst',
+      er: 'glaubt',
+      wir: 'glauben',
+      ihr: 'glaubt',
+      sie_pl: 'glauben',
+      präteritum: 'glaubte',
+      perfekt: 'hat geglaubt',
+      aux: 'haben'
+    },
+    example: 'Ich glaube dir.',
+    exampleAr: 'أنا أصدقك.'
+  },
+  {
+    id: 'v-extra-1141',
+    type: 'verb',
+    infinitive: 'beginnen',
+    arabic: 'يبدأ',
+    conjugation: {
+      ich: 'beginne',
+      du: 'beginnst',
+      er: 'beginnt',
+      wir: 'beginnen',
+      ihr: 'beginnt',
+      sie_pl: 'beginnen',
+      präteritum: 'begann',
+      perfekt: 'hat begonnen',
+      aux: 'haben'
+    },
+    example: 'Der Unterricht beginnt um acht.',
+    exampleAr: 'الدرس يبدأ في الثامنة.'
+  },
+  {
+    id: 'v-extra-1142',
+    type: 'verb',
+    infinitive: 'enden',
+    arabic: 'ينتهي',
+    conjugation: {
+      ich: 'ende',
+      du: 'endest',
+      er: 'endet',
+      wir: 'enden',
+      ihr: 'endet',
+      sie_pl: 'enden',
+      präteritum: 'endete',
+      perfekt: 'hat geendet',
+      aux: 'haben'
+    },
+    example: 'Der Film endet bald.',
+    exampleAr: 'الفيلم ينتهي قريباً.'
+  },
+  {
+    id: 'v-extra-1143',
+    type: 'verb',
+    infinitive: 'verkaufen',
+    arabic: 'يبيع',
+    conjugation: {
+      ich: 'verkaufe',
+      du: 'verkaufst',
+      er: 'verkauft',
+      wir: 'verkaufen',
+      ihr: 'verkauft',
+      sie_pl: 'verkaufen',
+      präteritum: 'verkaufte',
+      perfekt: 'hat verkauft',
+      aux: 'haben'
+    },
+    example: 'Wir verkaufen das Auto.',
+    exampleAr: 'نحن نبيع السيارة.'
+  },
+  {
+    id: 'v-extra-1144',
+    type: 'verb',
+    infinitive: 'suchen',
+    arabic: 'يبحث',
+    conjugation: {
+      ich: 'suche',
+      du: 'suchst',
+      er: 'sucht',
+      wir: 'suchen',
+      ihr: 'sucht',
+      sie_pl: 'suchen',
+      präteritum: 'suchte',
+      perfekt: 'hat gesucht',
+      aux: 'haben'
+    },
+    example: 'Ich suche meinen Schlüssel.',
+    exampleAr: 'أبحث عن مفتاحي.'
+  },
+  {
+    id: 'v-extra-1145',
+    type: 'noun',
+    word: 'Apfel',
+    article: 'der',
+    plural: 'Äpfel',
+    arabic: 'التفاحة',
+    example: 'Der Apfel ist rot.',
+    exampleAr: 'التفاحة حمراء.'
+  },
+  {
+    id: 'v-extra-1146',
+    type: 'noun',
+    word: 'Banane',
+    article: 'die',
+    plural: 'Bananen',
+    arabic: 'الموزة',
+    example: 'Ich esse eine Banane.',
+    exampleAr: 'آكل موزة.'
+  },
+  {
+    id: 'v-extra-1147',
+    type: 'noun',
+    word: 'Orange',
+    article: 'die',
+    plural: 'Orangen',
+    arabic: 'البرتقالة',
+    example: 'Die Orange ist süß.',
+    exampleAr: 'البرتقالة حلوة.'
+  },
+  {
+    id: 'v-extra-1148',
+    type: 'noun',
+    word: 'Blume',
+    article: 'die',
+    plural: 'Blumen',
+    arabic: 'الزهرة',
+    example: 'Die Blumen sind schön.',
+    exampleAr: 'الزهور جميلة.'
+  },
+  {
+    id: 'v-extra-1149',
+    type: 'noun',
+    word: 'Baum',
+    article: 'der',
+    plural: 'Bäume',
+    arabic: 'الشجرة',
+    example: 'Der Baum ist groß.',
+    exampleAr: 'الشجرة كبيرة.'
+  },
+  {
+    id: 'v-extra-1150',
+    type: 'noun',
+    word: 'Straße',
+    article: 'die',
+    plural: 'Straßen',
+    arabic: 'الشارع',
+    example: 'Die Straße ist lang.',
+    exampleAr: 'الشارع طويل.'
+  },
+  {
+    id: 'v-extra-1151',
+    type: 'noun',
+    word: 'Park',
+    article: 'der',
+    plural: 'Parks',
+    arabic: 'الحديقة',
+    example: 'Wir gehen in den Park.',
+    exampleAr: 'نذهب إلى الحديقة.'
+  },
+  {
+    id: 'v-extra-1152',
+    type: 'noun',
+    word: 'Museum',
+    article: 'das',
+    plural: 'Museen',
+    arabic: 'المتحف',
+    example: 'Das Museum ist interessant.',
+    exampleAr: 'المتحف مثير للاهتمام.'
+  },
+  {
+    id: 'v-extra-1153',
+    type: 'noun',
+    word: 'Bahnhof',
+    article: 'der',
+    plural: 'Bahnhöfe',
+    arabic: 'محطة القطار',
+    example: 'Der Bahnhof ist nah.',
+    exampleAr: 'محطة القطار قريبة.'
+  },
+  {
+    id: 'v-extra-1154',
+    type: 'noun',
+    word: 'Hotel',
+    article: 'das',
+    plural: 'Hotels',
+    arabic: 'الفندق',
+    example: 'Das Hotel ist teuer.',
+    exampleAr: 'الفندق غالي.'
+  }
 ];
