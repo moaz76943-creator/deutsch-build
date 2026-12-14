@@ -6132,4 +6132,295 @@ export const vocabExtra = [
     example: 'Das Kind spielt im Garten.',
     exampleAr: 'الطفل يلعب في الحديقة.'
   }
+,
+{
+    id: 'v-extra-1113',
+    type: 'verb',
+    infinitive: 'fragen',
+    arabic: 'يسأل',
+    conjugation: {
+      ich: 'frage',
+      du: 'fragst',
+      er: 'fragt',
+      wir: 'fragen',
+      ihr: 'fragt',
+      sie_pl: 'fragen',
+      präteritum: 'fragte',
+      perfekt: 'hat gefragt',
+      aux: 'haben'
+    },
+    example: 'Ich frage den Lehrer.',
+    exampleAr: 'أسأل المعلم.'
+  },
+  {
+    id: 'v-extra-1114',
+    type: 'verb',
+    infinitive: 'antworten',
+    arabic: 'يجيب',
+    conjugation: {
+      ich: 'antworte',
+      du: 'antwortest',
+      er: 'antwortet',
+      wir: 'antworten',
+      ihr: 'antwortet',
+      sie_pl: 'antworten',
+      präteritum: 'antwortete',
+      perfekt: 'hat geantwortet',
+      aux: 'haben'
+    },
+    example: 'Du antwortest richtig.',
+    exampleAr: 'أنت تجيب بشكل صحيح.'
+  },
+  {
+    id: 'v-extra-1115',
+    type: 'verb',
+    infinitive: 'verstehen',
+    arabic: 'يفهم',
+    conjugation: {
+      ich: 'verstehe',
+      du: 'verstehst',
+      er: 'versteht',
+      wir: 'verstehen',
+      ihr: 'versteht',
+      sie_pl: 'verstehen',
+      präteritum: 'verstand',
+      perfekt: 'hat verstanden',
+      aux: 'haben'
+    },
+    example: 'Ich verstehe das nicht.',
+    exampleAr: 'لا أفهم ذلك.'
+  },
+  {
+    id: 'v-extra-1116',
+    type: 'verb',
+    infinitive: 'brauchen',
+    arabic: 'يحتاج',
+    conjugation: {
+      ich: 'brauche',
+      du: 'brauchst',
+      er: 'braucht',
+      wir: 'brauchen',
+      ihr: 'braucht',
+      sie_pl: 'brauchen',
+      präteritum: 'brauchte',
+      perfekt: 'hat gebraucht',
+      aux: 'haben'
+    },
+    example: 'Wir brauchen mehr Zeit.',
+    exampleAr: 'نحن نحتاج إلى مزيد من الوقت.'
+  },
+  {
+    id: 'v-extra-1117',
+    type: 'verb',
+    infinitive: 'warten',
+    arabic: 'ينتظر',
+    conjugation: {
+      ich: 'warte',
+      du: 'wartest',
+      er: 'wartet',
+      wir: 'warten',
+      ihr: 'wartet',
+      sie_pl: 'warten',
+      präteritum: 'wartete',
+      perfekt: 'hat gewartet',
+      aux: 'haben'
+    },
+    example: 'Ich warte auf den Bus.',
+    exampleAr: 'أنتظر الحافلة.'
+  },
+  {
+    id: 'v-extra-1118',
+    type: 'verb',
+    infinitive: 'suchen',
+    arabic: 'يبحث عن',
+    conjugation: {
+      ich: 'suche',
+      du: 'suchst',
+      er: 'sucht',
+      wir: 'suchen',
+      ihr: 'sucht',
+      sie_pl: 'suchen',
+      präteritum: 'suchte',
+      perfekt: 'hat gesucht',
+      aux: 'haben'
+    },
+    example: 'Sie sucht ihren Schlüssel.',
+    exampleAr: 'هي تبحث عن مفتاحها.'
+  },
+  {
+    id: 'v-extra-1119',
+    type: 'verb',
+    infinitive: 'öffnen',
+    arabic: 'يفتح',
+    conjugation: {
+      ich: 'öffne',
+      du: 'öffnest',
+      er: 'öffnet',
+      wir: 'öffnen',
+      ihr: 'öffnet',
+      sie_pl: 'öffnen',
+      präteritum: 'öffnete',
+      perfekt: 'hat geöffnet',
+      aux: 'haben'
+    },
+    example: 'Öffne bitte das Fenster.',
+    exampleAr: 'افتح النافذة من فضلك.'
+  },
+  {
+    id: 'v-extra-1120',
+    type: 'verb',
+    infinitive: 'schließen',
+    arabic: 'يغلق',
+    conjugation: {
+      ich: 'schließe',
+      du: 'schließt',
+      er: 'schließt',
+      wir: 'schließen',
+      ihr: 'schließt',
+      sie_pl: 'schließen',
+      präteritum: 'schloss',
+      perfekt: 'hat geschlossen',
+      aux: 'haben'
+    },
+    example: 'Er schließt die Tür.',
+    exampleAr: 'هو يغلق الباب.'
+  },
+  {
+    id: 'v-extra-1121',
+    type: 'verb',
+    infinitive: 'beginnen',
+    arabic: 'يبدأ',
+    conjugation: {
+      ich: 'beginne',
+      du: 'beginnst',
+      er: 'beginnt',
+      wir: 'beginnen',
+      ihr: 'beginnt',
+      sie_pl: 'beginnen',
+      präteritum: 'begann',
+      perfekt: 'hat begonnen',
+      aux: 'haben'
+    },
+    example: 'Der Unterricht beginnt um acht.',
+    exampleAr: 'الدرس يبدأ في الثامنة.'
+  },
+  {
+    id: 'v-extra-1122',
+    type: 'verb',
+    infinitive: 'bezahlen',
+    arabic: 'يدفع',
+    conjugation: {
+      ich: 'bezahle',
+      du: 'bezahlst',
+      er: 'bezahlt',
+      wir: 'bezahlen',
+      ihr: 'bezahlt',
+      sie_pl: 'bezahlen',
+      präteritum: 'bezahlte',
+      perfekt: 'hat bezahlt',
+      aux: 'haben'
+    },
+    example: 'Ich bezahle mit Karte.',
+    exampleAr: 'أدفع بالبطاقة.'
+  },
+  {
+    id: 'v-extra-1123',
+    type: 'noun',
+    word: 'Apotheke',
+    article: 'die',
+    plural: 'Apotheken',
+    arabic: 'الصيدلية',
+    example: 'Die Apotheke ist um die Ecke.',
+    exampleAr: 'الصيدلية عند الزاوية.'
+  },
+  {
+    id: 'v-extra-1124',
+    type: 'noun',
+    word: 'Bahnhof',
+    article: 'der',
+    plural: 'Bahnhöfe',
+    arabic: 'المحطة',
+    example: 'Der Bahnhof ist groß.',
+    exampleAr: 'المحطة كبيرة.'
+  },
+  {
+    id: 'v-extra-1125',
+    type: 'noun',
+    word: 'Supermarkt',
+    article: 'der',
+    plural: 'Supermärkte',
+    arabic: 'السوبرماركت',
+    example: 'Ich gehe zum Supermarkt.',
+    exampleAr: 'أذهب إلى السوبرماركت.'
+  },
+  {
+    id: 'v-extra-1126',
+    type: 'noun',
+    word: 'Bäckerei',
+    article: 'die',
+    plural: 'Bäckereien',
+    arabic: 'المخبز',
+    example: 'In der Bäckerei gibt es frisches Brot.',
+    exampleAr: 'في المخبز يوجد خبز طازج.'
+  },
+  {
+    id: 'v-extra-1127',
+    type: 'noun',
+    word: 'Arzt',
+    article: 'der',
+    plural: 'Ärzte',
+    arabic: 'الطبيب',
+    example: 'Der Arzt ist freundlich.',
+    exampleAr: 'الطبيب لطيف.'
+  },
+  {
+    id: 'v-extra-1128',
+    type: 'noun',
+    word: 'Krankenhaus',
+    article: 'das',
+    plural: 'Krankenhäuser',
+    arabic: 'المستشفى',
+    example: 'Das Krankenhaus ist nah.',
+    exampleAr: 'المستشفى قريب.'
+  },
+  {
+    id: 'v-extra-1129',
+    type: 'noun',
+    word: 'Schlüssel',
+    article: 'der',
+    plural: 'Schlüssel',
+    arabic: 'المفتاح',
+    example: 'Ich habe den Schlüssel verloren.',
+    exampleAr: 'لقد فقدت المفتاح.'
+  },
+  {
+    id: 'v-extra-1130',
+    type: 'noun',
+    word: 'Tasche',
+    article: 'die',
+    plural: 'Taschen',
+    arabic: 'الحقيبة',
+    example: 'Die Tasche ist schwer.',
+    exampleAr: 'الحقيبة ثقيلة.'
+  },
+  {
+    id: 'v-extra-1131',
+    type: 'noun',
+    word: 'Schuh',
+    article: 'der',
+    plural: 'Schuhe',
+    arabic: 'الحذاء',
+    example: 'Die Schuhe sind neu.',
+    exampleAr: 'الأحذية جديدة.'
+  },
+  {
+    id: 'v-extra-1132',
+    type: 'noun',
+    word: 'Kleidung',
+    article: 'die',
+    plural: '—',
+    arabic: 'الملابس',
+    example: 'Ich kaufe neue Kleidung.',
+    exampleAr: 'أشتري ملابس جديدة.'
+  }
 ];
