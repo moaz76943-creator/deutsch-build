@@ -77,8 +77,6 @@ android {
 
     signingConfigs {
         secureRelease {
-            // Configure signing only when the mandatory, complete signing set is
-            // present; a partial configuration must never reach an artifact.
             if (hasReleaseSigning) {
                 def releaseSigning = project.ext.resolveReleaseSigning()
                 storeFile file(releaseSigning.releaseStoreFile)
@@ -102,11 +100,6 @@ android {
         }
     }
 
-    // Explicit 16 KB page size packaging configuration.
-    // AGP 8.5.1+ (current 8.13.2) + NDK r28+ automatically aligns uncompressed
-    // native libraries to 16 KB boundaries. Setting useLegacyPackaging = false
-    // locks this recommended behavior and documents readiness for the
-    // February 1, 2027 full enforcement on updates targeting API 35+.
     packagingOptions {
         jniLibs {
             useLegacyPackaging false
@@ -124,9 +117,8 @@ flutter {
 
 dependencies {
     implementation 'androidx.multidex:multidex:2.0.1'
-    // Baseline Profiles for faster startup and reduced jank (ART optimization)
-    // Upgraded to 1.4.1 for multi-process support and API 35+ profile installation
     implementation 'androidx.profileinstaller:profileinstaller:1.4.1'
-    // WorkManager for deferred offline maintenance (cache trim, no network)
     implementation 'androidx.work:work-runtime-ktx:2.9.1'
+    // Play Integrity API for official Google runtime app integrity attestation
+    implementation 'com.google.android.play:integrity:1.4.0'
 }
