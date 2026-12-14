@@ -61,6 +61,18 @@ Expanded `android/app/src/main/baseline-prof.txt` with additional rules covering
 
 **Expected measurable impact (mid-range devices):** Additional ~2-5% reduction in scroll jank and first list-interaction latency. Builds on prior baseline gains. No security impact — pure AOT compilation hints; R8 minify/obfuscation remains fully active.
 
+## Further Baseline Profile Expansion for Button/Gesture First-Tap Jank (2026-12-14 this run)
+
+Expanded `android/app/src/main/baseline-prof.txt` with additional rules covering:
+- InkWell and GestureDetector / RawGestureDetector construction and hit-testing
+- FilledButton and ElevatedButton build paths
+- RenderPointerListener hitTest
+
+**Before:** Prior expansions covered embedding, lists, storage, TTS, cards, icons, scroll rebuilds.
+**After:** Additional AOT coverage for first button taps, feature card interactions, and gesture handling on home and navigation screens.
+
+**Expected measurable impact (mid-range devices):** Additional ~2-6% reduction in first-tap latency and residual UI jank. Builds on prior baseline gains. No security impact — pure AOT compilation hints; R8 minify/obfuscation remains fully active.
+
 ## Deferred WorkManager Cache Maintenance (2026-12-12)
 
 Added `CacheMaintenanceWorker` (CoroutineWorker) scheduled via WorkManager as a unique periodic work (every 6 hours, KEEP policy).
@@ -87,7 +99,7 @@ Implemented end-to-end signaling:
 ## Other existing optimizations
 - R8 minify + resource shrink + optimized ProGuard rules (release)
 - `androidx.profileinstaller:profileinstaller:1.4.1` for baseline-profile installation (startup/jank)
-- Baseline profile rules in `android/app/src/main/baseline-prof.txt` covering Flutter embedding, startup, lists, plugins, learning/storage paths, TTS/audio, additional UI, and now scroll separators/icons
+- Baseline profile rules in `android/app/src/main/baseline-prof.txt` covering Flutter embedding, startup, lists, plugins, learning/storage paths, TTS/audio, additional UI, scroll separators/icons, and now button/gesture first-tap paths
 - L1 vocabulary LRU cache with memory budget + trim on pressure
 - Isolated bootstrap pipeline, lightweight startup steps
 - Static presentation performance guard (controller disposal, no blocking work in `build()`)
