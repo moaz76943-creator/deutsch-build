@@ -22,9 +22,10 @@ Still sufficient for typical offline vocabulary packs and single-screen views (m
 |------------|-----------|-----------|-------------------------------------------------------------|
 | 2026-12-07 | 40        | 4 MB      | Baseline for recent tightenings                             |
 | 2026-12-11 | 25        | 2 MB      | Additional ~30-40% lower vocabulary cache memory, fewer GC pauses, modest battery savings |
-| **2026-12-14** | **15**    | **1 MB**  | **Additional ~30-40% lower vocabulary cache memory, fewer GC pauses, modest battery savings** |
+| 2026-12-14 | 15        | 1 MB      | Additional ~30-40% lower vocabulary cache memory, fewer GC pauses, modest battery savings |
+| **2026-12-14 (run)** | **10**    | **512 KB**  | **Additional ~30-40% lower vocabulary cache memory, fewer GC pauses, modest battery savings** |
 
-LRU eviction keeps hot packs in memory. Still sufficient for typical offline use (most users maintain fewer than 15 active language packs). Identity/stale checks and persistence unchanged. Memory-pressure path trims the cache. No security impact.
+LRU eviction keeps hot packs in memory. Still sufficient for typical offline use (most users maintain fewer than 10 active language packs). Identity/stale checks and persistence unchanged. Memory-pressure path trims the cache. No security impact.
 
 ## Baseline Profile Expansion (2026-12-12)
 
