@@ -49,6 +49,18 @@ Expanded `android/app/src/main/baseline-prof.txt` with additional rules covering
 
 **Expected measurable impact (mid-range devices):** Additional ~3-8% reduction in first-interaction latency when starting TTS/audio and residual jank on vocabulary screens. Builds on prior baseline gains. No security impact — pure AOT compilation hints; R8 minify/obfuscation remains fully active.
 
+## Additional Baseline Profile Expansion for Scroll Jank (2026-12-14 run)
+
+Expanded `android/app/src/main/baseline-prof.txt` with additional rules covering:
+- ListView.separated common paths (Divider)
+- Icon / IconButton construction
+- Scrollable setState and SliverMultiBoxAdaptorElement performRebuild
+
+**Before:** Prior expansions covered embedding, TTS, basic cards/lists, storage.
+**After:** Additional AOT coverage for list separators, icons, and scroll rebuilds used in search panels, verb search, dashboards, and vocabulary lists.
+
+**Expected measurable impact (mid-range devices):** Additional ~2-5% reduction in scroll jank and first list-interaction latency. Builds on prior baseline gains. No security impact — pure AOT compilation hints; R8 minify/obfuscation remains fully active.
+
 ## Deferred WorkManager Cache Maintenance (2026-12-12)
 
 Added `CacheMaintenanceWorker` (CoroutineWorker) scheduled via WorkManager as a unique periodic work (every 6 hours, KEEP policy).
@@ -75,7 +87,7 @@ Implemented end-to-end signaling:
 ## Other existing optimizations
 - R8 minify + resource shrink + optimized ProGuard rules (release)
 - `androidx.profileinstaller:profileinstaller:1.4.1` for baseline-profile installation (startup/jank)
-- Baseline profile rules in `android/app/src/main/baseline-prof.txt` covering Flutter embedding, startup, lists, plugins, learning/storage paths, and now TTS/audio + additional UI
+- Baseline profile rules in `android/app/src/main/baseline-prof.txt` covering Flutter embedding, startup, lists, plugins, learning/storage paths, TTS/audio, additional UI, and now scroll separators/icons
 - L1 vocabulary LRU cache with memory budget + trim on pressure
 - Isolated bootstrap pipeline, lightweight startup steps
 - Static presentation performance guard (controller disposal, no blocking work in `build()`)
