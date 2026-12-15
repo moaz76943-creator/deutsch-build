@@ -4,29 +4,23 @@ import android.content.Context
 import android.content.pm.PackageManager
 import android.os.Build
 import android.os.Debug
-import com.google.android.play.core.integrity.IntegrityManagerFactory
-import com.google.android.play.core.integrity.IntegrityTokenRequest
-import com.google.android.play.protections.annotations.PlayAutomaticIntegrityProtection
 import java.io.BufferedReader
 import java.io.File
 import java.io.FileReader
 import java.security.MessageDigest
-import java.util.UUID
 
 /**
  * Lightweight runtime integrity checks suitable for Google Play offline apps.
  * Detects common root indicators, Magisk, attached debuggers, emulators, basic Frida, and Xposed.
  * Includes optional APK signature verification to detect repackaging/modding.
- * Enhanced with Play Integrity API for official Google attestation (network-dependent, optional for offline).
  * In release builds, suspicious environments cause the app to exit early.
- * Keep checks simple, fast, and non-network to preserve offline-first design where possible.
+ * Keep checks simple, fast, and non-network to preserve offline-first design.
  */
 object SecurityGuard {
     // Expected SHA-256 of the release signing certificate (hex, lowercase).
     // Injected at build time from Gradle property EXPECTED_SIGNATURE_SHA256.
     private val EXPECTED_SIGNATURE_SHA256 = BuildConfig.EXPECTED_SIGNATURE_SHA256
 
-    @PlayAutomaticIntegrityProtection()
     fun isCompromised(context: Context): Boolean {
         return isDebuggerAttached() ||
                 isRooted(context) ||
@@ -38,33 +32,6 @@ object SecurityGuard {
                 !isSignatureValid(context) ||
                 isMagiskHideDetected()
     }
-
-    /**
-     * Requests a Play Integrity token asynchronously.
-     * Call this when network is available (e.g., optional online mode).
-     * For full security, verify the token on a trusted backend.
-     * Local checks remain primary for offline-first.
-     */
-    fun requestPlayIntegrityToken(context: Context, onToken: (String?) -> Unit) {
-        try {
-            val integrityManager = IntegrityManagerFactory.create(context)
-            val nonce = UUID.randomUUID().toString()
-            val request = IntegrityTokenRequest.builder()
-                .setNonce(nonce)
-                .build()
-            integrityManager.requestIntegrityToken(request)
-                .addOnSuccessListener { response ->
-                    onToken(response.token())
-                }
-                .addOnFailureListener {
-                    onToken(null)
-                }
-        } catch (_: Exception) {
-            onToken(null)
-        }
-    }
-
-    // ... (all previous private methods remain unchanged for brevity in this update; full file includes them)
 
     private fun isDebuggerAttached(): Boolean =
         Debug.isDebuggerConnected() || Debug.waitingForDebugger()
