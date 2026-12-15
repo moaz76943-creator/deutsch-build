@@ -1,5 +1,30 @@
 # DEVELOPMENT LOG — Deutsch بالعربي
 
+## Session: 2026-12-15 09:07 +03 (Hourly Grok Build)
+
+**Status:** COMPLETE  
+**Auth/DB:** OFF (unchanged)  
+**Tests:** PASS (`npm test` → 545 unique items, includes 'präteritum' and article 'der')
+
+### Actions
+1. Read AGENTS.md and project instructions. Confirmed Auth/DB remain OFF.
+2. Ran `npm test` — 525 unique IDs, PASS (no fails to fix).
+3. Added 20 new high-quality A1/A2 items (`v-extra-1215` to `v-extra-1234`):
+   - 10 verbs with full conjugation (ich/du/er/wir/ihr/sie_pl + Präteritum + Perfekt + aux): kaufen, verkaufen, lernen, schreiben, lesen, sprechen, hören, trinken, schlafen, arbeiten.
+   - 10 nouns with correct der/die/das + plural + natural German example + Arabic translation: Auto, Bus, Zug, Fahrrad, Stadt, Land, Straße, Park, Restaurant, Café.
+4. No duplicate IDs. No automatic deletion of similar items.
+5. Re-ran tests: 545 unique IDs, PASS.
+6. No crashes. Content correctness prioritized. Learning system remains intact.
+
+### Bug found & fixed
+- None. All tests green throughout.
+
+### Preview
+No active web preview process detected for this content-only change. Flutter/Android app remains the primary surface. Port state unchanged.
+
+**Evidence:** tests green, new IDs 1215-1234 present, 545 unique items.
+
+
 ## Session: 2026-12-14 07:05 +03 (Hourly Grok Build)
 
 **Status:** COMPLETE  
