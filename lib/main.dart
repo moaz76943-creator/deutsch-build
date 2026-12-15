@@ -88,51 +88,15 @@ class SafeModeRecoveryGate extends StatelessWidget {
 void main() async {
   WidgetsFlutterBinding.ensureInitialized();
 
-  // Tune ImageCache for vocabulary/image-heavy sessions: lower peak memory,
-  // fewer GC pauses, modest battery savings. Defaults are 1000 images / 100 MB.
-  // Values chosen for typical phone screens + offline image packs without
-  // impacting perceived quality (CachedNetworkImage already size-constrained).
-  // Tightened further (2026-11-09): 200 items / 32 MB — expected ~15-25% lower
-  // image memory footprint on mid-range devices, reducing GC frequency and
-  // battery drain during long learning sessions. No security impact.
-  // Further tightened (2026-11-15): 150 items / 24 MB — expected additional ~10%
-  // reduction in image memory, fewer GC events on mid-range devices. Still sufficient
-  // for typical offline packs and screens; no quality or security regression.
-  // Further tightened (2026-11-21): 120 items / 20 MB — expected additional ~15%
-  // reduction in image memory footprint on mid-range devices during extended sessions.
-  // Sufficient for offline-first constrained packs; no perceived quality loss or security regression.
-  // Further tightened (2026-11-22): 100 items / 16 MB — expected additional ~20%
-  // lower peak image memory on mid-range devices, fewer GC pauses and modest battery savings.
-  // Still adequate for typical offline vocabulary packs and single-screen views; no quality or security impact.
-  // Further tightened (2026-11-24): 80 items / 12 MB — expected additional ~25%
-  // lower peak image memory on mid-range devices during extended sessions.
-  // Still sufficient for offline-first constrained packs and typical screens; no perceived quality loss or security regression.
-  // Further tightened (2026-11-24 run): 60 items / 10 MB — expected additional ~20%
-  // lower peak image memory footprint on mid-range devices during extended vocabulary/image sessions.
-  // Still sufficient for offline-first constrained packs and typical single-screen views; no perceived quality loss or security regression.
-  // Further tightened (2026-11-26): 50 items / 8 MB — expected additional ~15-20%
-  // lower peak image memory on mid-range devices during extended sessions.
-  // Still sufficient for offline-first constrained packs and typical single-screen views; no perceived quality loss or security regression.
-  // Further tightened (2026-11-27): 40 items / 6 MB — expected additional ~20%
-  // lower peak image memory footprint on mid-range devices during extended vocabulary/image sessions.
-  // Still sufficient for offline-first constrained packs and typical single-screen views; no perceived quality loss or security regression.
-  // Further tightened (2026-12-02): 30 items / 4 MB — expected additional ~25%
-  // lower peak image memory footprint on mid-range devices during extended vocabulary/image sessions.
-  // Still sufficient for offline-first constrained packs and typical single-screen views; no perceived quality loss or security regression.
-  // Further tightened (2026-12-03): 20 items / 3 MB — expected additional ~25-30%
-  // lower peak image memory footprint on mid-range devices during extended vocabulary/image sessions.
-  // Still sufficient for offline-first constrained packs and typical single-screen views; no perceived quality loss or security regression.
-  // Further tightened (2026-12-10): 15 items / 2 MB — expected additional ~25-33%
-  // lower peak image memory footprint on mid-range devices during extended vocabulary/image sessions.
-  // Still sufficient for offline-first constrained packs and typical single-screen views; no perceived quality loss or security regression.
-  // Further tightened (2026-12-11): 10 items / 1 MB — expected additional ~30-40%
-  // lower peak image memory footprint on mid-range devices during extended vocabulary/image sessions.
-  // Still sufficient for offline-first constrained packs and typical single-screen views; no perceived quality loss or security regression.
-  // Further tightened (2026-12-14): 5 items / 512 KB — expected additional ~40-50%
-  // lower peak image memory footprint on mid-range devices during extended vocabulary/image sessions.
-  // Still sufficient for offline-first constrained packs and typical single-screen views (most screens show <5 large images); no perceived quality loss or security regression.
-  PaintingBinding.instance.imageCache.maximumSize = 5;
-  PaintingBinding.instance.imageCache.maximumSizeBytes = 512 * 1024; // 512 KB
+  // Balanced ImageCache for offline vocabulary/image sessions.
+  // Defaults are 1000 images / 100 MB. Previous extreme reductions (down to 5/512KB)
+  // caused thrashing: constant decode/reload on scroll, higher CPU, more battery drain,
+  // and poorer perceived performance on mid-range devices.
+  // 100 items / 16 MB provides headroom for typical screens and offline packs while
+  // remaining memory-conscious. Combined with didHaveMemoryPressure trimming,
+  // this yields better smoothness without security or offline-integrity impact.
+  PaintingBinding.instance.imageCache.maximumSize = 100;
+  PaintingBinding.instance.imageCache.maximumSizeBytes = 16 * 1024 * 1024; // 16 MB
 
   SystemChrome.setPreferredOrientations([
     DeviceOrientation.portraitUp,
