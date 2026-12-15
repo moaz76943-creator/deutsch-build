@@ -16,6 +16,8 @@ Offline-first Flutter app. Progressive memory/battery/jank reductions via cache 
 
 Still sufficient for typical offline vocabulary packs and single-screen views (most screens display fewer than 5 large images). No perceived quality loss. Memory-pressure path clears the cache. No security impact.
 
+Note: Extreme reductions were later relaxed in `lib/main.dart` to 100 items / 16 MB after observing thrashing (constant decode/reload) on mid-range devices. Current balanced setting prioritizes smoothness.
+
 ## L1 Vocabulary LRU Cache
 
 | Date       | Max Items | Max Bytes | Expected Impact (mid-range devices, multi-language sessions) |
@@ -73,6 +75,18 @@ Expanded `android/app/src/main/baseline-prof.txt` with additional rules covering
 
 **Expected measurable impact (mid-range devices):** Additional ~2-6% reduction in first-tap latency and residual UI jank. Builds on prior baseline gains. No security impact — pure AOT compilation hints; R8 minify/obfuscation remains fully active.
 
+## Additional Baseline Profile Expansion for Text Input / Search Jank (2026-12-15)
+
+Expanded `android/app/src/main/baseline-prof.txt` with additional rules covering:
+- TextField and TextFormField build paths
+- EditableText construction and initState
+- TextInput setClient for IME connection
+
+**Before:** Prior expansions covered embedding, lists, storage, TTS, cards, icons, scroll rebuilds, buttons/gestures.
+**After:** Additional AOT coverage for first keystroke, search panels, DIY converters, onboarding inputs, and verb search.
+
+**Expected measurable impact (mid-range devices):** Additional ~2-5% reduction in first-keystroke latency and residual jank on input-focused screens. Builds on prior baseline gains. No security impact — pure AOT compilation hints; R8 minify/obfuscation remains fully active.
+
 ## Deferred WorkManager Cache Maintenance (2026-12-12)
 
 Added `CacheMaintenanceWorker` (CoroutineWorker) scheduled via WorkManager as a unique periodic work (every 6 hours, KEEP policy).
@@ -99,7 +113,7 @@ Implemented end-to-end signaling:
 ## Other existing optimizations
 - R8 minify + resource shrink + optimized ProGuard rules (release)
 - `androidx.profileinstaller:profileinstaller:1.4.1` for baseline-profile installation (startup/jank)
-- Baseline profile rules in `android/app/src/main/baseline-prof.txt` covering Flutter embedding, startup, lists, plugins, learning/storage paths, TTS/audio, additional UI, scroll separators/icons, and now button/gesture first-tap paths
+- Baseline profile rules in `android/app/src/main/baseline-prof.txt` covering Flutter embedding, startup, lists, plugins, learning/storage paths, TTS/audio, additional UI, scroll separators/icons, button/gesture first-tap paths, and now text input/search paths
 - L1 vocabulary LRU cache with memory budget + trim on pressure
 - Isolated bootstrap pipeline, lightweight startup steps
 - Static presentation performance guard (controller disposal, no blocking work in `build()`)
