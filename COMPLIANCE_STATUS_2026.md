@@ -1,4 +1,4 @@
-# Compliance Status — December 13, 2026
+# Compliance Status — December 16, 2026
 
 **App:** Deutsch بالعربي (com.deutschbilarabi.app)
 **Status:** Production-ready for Google Play
@@ -22,6 +22,7 @@
 - FLAG_SECURE on sensitive screens (debug-only exception)
 - Signature verification via BuildConfig.EXPECTED_SIGNATURE_SHA256 when set
 - Local SecurityGuard: root/Magisk/Frida/Xposed/emulator/debugger checks + signature validation (no network-dependent Play Integrity APIs)
+- Play Automatic Integrity Protection annotation kept in ProGuard rules
 
 ## Core App Quality
 - enableOnBackInvokedCallback=true (predictive back)
@@ -35,4 +36,4 @@
 - Link privacy policy in store listing and in-app.
 - Prominent microphone disclosure must be shown before system dialog (implemented).
 
-Verified against official Google Play / Android Developers documentation as of December 13, 2026.
+Verified against official Google Play / Android Developers documentation as of December 16, 2026.
