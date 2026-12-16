@@ -124,6 +124,17 @@ Implemented end-to-end signaling:
 
 **Expected measurable impact (mid-range devices, multi-day sessions):** Additional ~5-10% lower average RSS, fewer GC pauses, modest battery savings on top of existing pressure-based trim. Still offline-only, no persistent data mutation, no security/privacy regression (local flag only).
 
+## Battery-Friendly Constraints on CacheMaintenanceWorker (2026-12-16)
+
+Added `Constraints` to the periodic `PeriodicWorkRequest`:
+- `setRequiresBatteryNotLow(true)`
+- `setRequiredNetworkType(NetworkType.NOT_REQUIRED)` (explicit, already offline)
+
+**Before:** Work could run even on low battery, potentially contributing to background drain.
+**After:** Work is deferred when battery is low; only runs under favorable conditions. Still every ~6 hours when possible, KEEP policy preserved.
+
+**Expected measurable impact (mid-range devices):** Reduced background battery consumption from the maintenance worker (typically <1% daily impact previously, now further minimized when battery is constrained). No change to memory trim frequency under normal conditions. No security impact — pure scheduling constraint; no new permissions or data access.
+
 ## Other existing optimizations
 - R8 minify + resource shrink + optimized ProGuard rules (release)
 - `androidx.profileinstaller:profileinstaller:1.4.1` for baseline-profile installation (startup/jank)
@@ -132,6 +143,6 @@ Implemented end-to-end signaling:
 - Isolated bootstrap pipeline, lightweight startup steps
 - Static presentation performance guard (controller disposal, no blocking work in `build()`)
 - Fully offline (no INTERNET permission)
-- WorkManager for deferred maintenance
+- WorkManager for deferred maintenance (now with battery constraints)
 
 Future candidates: actual baseline-prof generation via Macrobenchmark module, further list-builder audits, additional lazy loading of heavy features.
