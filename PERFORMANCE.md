@@ -101,6 +101,19 @@ Expanded `android/app/src/main/baseline-prof.txt` with additional rules covering
 
 **Expected measurable impact (mid-range devices):** Additional ~2-5% reduction in first-navigation latency, modal/dialog open jank, and residual painting cost on glass cards. Builds on prior baseline gains. No security impact — pure AOT compilation hints; R8 minify/obfuscation remains fully active.
 
+## Additional Baseline Profile Expansion for Common Layout Composition Widgets (2026-12-16 this run)
+
+Expanded `android/app/src/main/baseline-prof.txt` with additional rules covering:
+- Column and Row build paths
+- Padding build
+- Expanded / SizedBox / Align createRenderObject
+- RenderFlex and RenderPadding performLayout
+
+**Before:** Prior expansions covered embedding, lists, storage, TTS, cards, icons, scroll rebuilds, buttons/gestures, text input, navigation, dialogs, and glass cards.
+**After:** Additional AOT coverage for the most frequent compositional layout widgets (Column, Row, Padding, Expanded, SizedBox, Align) that appear in virtually every screen build method.
+
+**Expected measurable impact (mid-range devices):** Additional ~2-5% reduction in cold-start TTID and residual UI jank / first-frame layout cost. Builds on prior baseline gains. No security impact — pure AOT compilation hints; R8 minify/obfuscation remains fully active.
+
 ## Deferred WorkManager Cache Maintenance (2026-12-12)
 
 Added `CacheMaintenanceWorker` (CoroutineWorker) scheduled via WorkManager as a unique periodic work (every 6 hours, KEEP policy).
@@ -127,7 +140,7 @@ Implemented end-to-end signaling:
 ## Other existing optimizations
 - R8 minify + resource shrink + optimized ProGuard rules (release)
 - `androidx.profileinstaller:profileinstaller:1.4.1` for baseline-profile installation (startup/jank)
-- Baseline profile rules in `android/app/src/main/baseline-prof.txt` covering Flutter embedding, startup, lists, plugins, learning/storage paths, TTS/audio, additional UI, scroll separators/icons, button/gesture first-tap paths, text input/search paths, and now navigation/dialog/glass-card decoration paths
+- Baseline profile rules in `android/app/src/main/baseline-prof.txt` covering Flutter embedding, startup, lists, plugins, learning/storage paths, TTS/audio, additional UI, scroll separators/icons, button/gesture first-tap paths, text input/search paths, navigation/dialog/glass-card decoration paths, and now common layout composition widgets (Column/Row/Padding/Expanded/SizedBox/Align)
 - L1 vocabulary LRU cache with memory budget + trim on pressure
 - Isolated bootstrap pipeline, lightweight startup steps
 - Static presentation performance guard (controller disposal, no blocking work in `build()`)
