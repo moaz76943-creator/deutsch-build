@@ -7,7 +7,9 @@ import android.os.Looper
 import android.speech.tts.TextToSpeech
 import android.view.WindowManager
 import androidx.core.view.WindowCompat
+import androidx.work.Constraints
 import androidx.work.ExistingPeriodicWorkPolicy
+import androidx.work.NetworkType
 import androidx.work.PeriodicWorkRequestBuilder
 import androidx.work.WorkManager
 import io.flutter.embedding.android.FlutterActivity
@@ -108,9 +110,13 @@ class MainActivity : FlutterActivity() {
     }
 
     private fun scheduleCacheMaintenance() {
+        val constraints = Constraints.Builder()
+            .setRequiresBatteryNotLow(true)
+            .setRequiredNetworkType(NetworkType.NOT_REQUIRED)
+            .build()
         val request = PeriodicWorkRequestBuilder<CacheMaintenanceWorker>(
             6, TimeUnit.HOURS // Conservative interval for mid-range devices
-        ).build()
+        ).setConstraints(constraints).build()
         WorkManager.getInstance(this).enqueueUniquePeriodicWork(
             "cache_maintenance",
             ExistingPeriodicWorkPolicy.KEEP,
