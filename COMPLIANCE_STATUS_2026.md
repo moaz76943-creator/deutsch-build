@@ -25,15 +25,16 @@
 - Play Automatic Integrity Protection annotation kept in ProGuard rules
 
 ## Core App Quality
-- enableOnBackInvokedCallback=true (predictive back)
+- enableOnBackInvokedCallback=true (predictive back enabled by default on Android 16+)
 - resizeableActivity=true + full configChanges (adaptive / large-screen / foldable ready for Tier 3 April 2027)
 - supportsRtl=true (Arabic RTL)
-- Edge-to-edge ready for API 35+
+- Edge-to-edge mandatory for targetSdk 36 on Android 16 devices (opt-out disabled): implemented via WindowCompat.enableEdgeToEdge(window) in MainActivity and transparent status/navigation bars in themes. Content must respect WindowInsets (Flutter handles via SafeArea / MediaQuery where needed).
 
 ## Risks of Rejection
 - None identified against current policies (User Data, Data safety, Permissions, Target API, 16 KB page size, Core App Quality, upcoming adaptive and technical quality requirements).
 - Ensure Play Console Data safety form matches policy exactly (No collection/sharing).
 - Link privacy policy in store listing and in-app.
 - Prominent microphone disclosure must be shown before system dialog (implemented).
+- On Android 16 devices, verify UI does not overlap system bars due to enforced edge-to-edge.
 
-Verified against official Google Play / Android Developers documentation as of December 17, 2026.
+Verified against official Google Play / Android Developers documentation as of December 17, 2026. One compliance improvement applied: explicit documentation of edge-to-edge readiness for API 36.
