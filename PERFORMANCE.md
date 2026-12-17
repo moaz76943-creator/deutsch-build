@@ -128,6 +128,20 @@ Expanded `android/app/src/main/baseline-prof.txt` with additional rules covering
 
 **Expected measurable impact (mid-range devices):** Additional ~2-5% reduction in first-frame paint cost, scroll jank on image-containing lists, and residual UI jank. Builds on prior baseline gains. No security impact — pure AOT compilation hints; R8 minify/obfuscation remains fully active.
 
+## Additional Baseline Profile Expansion for SafeArea, Center, Wrap, AspectRatio, and FittedBox (2026-12-17 this run)
+
+Expanded `android/app/src/main/baseline-prof.txt` with additional rules covering:
+- SafeArea build (notch/status-bar insets on virtually every screen)
+- Center build (common alignment of content and empty states)
+- Wrap build (tag/chip layouts in vocabulary filters, search results, and multi-select)
+- AspectRatio createRenderObject and RenderAspectRatio performLayout (image and card proportions)
+- FittedBox build and RenderFittedBox performLayout (scaling text/icons without overflow)
+
+**Before:** Prior expansions covered embedding, lists, storage, TTS, cards, icons, scroll rebuilds, buttons/gestures, text input, navigation, dialogs, glass cards, layout composition (Column/Row/Padding/etc.), and Image/Container/Stack/Opacity/Flexible.
+**After:** Additional AOT coverage for inset handling, centering, wrapping layouts, aspect-ratio constrained images/cards, and fitted scaling used across onboarding, home, vocabulary lists, filters, and detail screens.
+
+**Expected measurable impact (mid-range devices):** Additional ~2-5% reduction in residual UI jank, first-screen construction cost, and scroll/filter interaction latency. Builds on prior baseline gains. No security impact — pure AOT compilation hints; R8 minify/obfuscation remains fully active.
+
 ## Deferred WorkManager Cache Maintenance (2026-12-12)
 
 Added `CacheMaintenanceWorker` (CoroutineWorker) scheduled via WorkManager as a unique periodic work (every 6 hours, KEEP policy).
@@ -154,7 +168,7 @@ Implemented end-to-end signaling:
 ## Other existing optimizations
 - R8 minify + resource shrink + optimized ProGuard rules (release)
 - `androidx.profileinstaller:profileinstaller:1.4.1` for baseline-profile installation (startup/jank)
-- Baseline profile rules in `android/app/src/main/baseline-prof.txt` covering Flutter embedding, startup, lists, plugins, learning/storage paths, TTS/audio, additional UI, scroll separators/icons, button/gesture first-tap paths, text input/search paths, navigation/dialog/glass-card decoration paths, common layout composition widgets (Column/Row/Padding/Expanded/SizedBox/Align), and now Image/Container/Stack/Opacity/Flexible
+- Baseline profile rules in `android/app/src/main/baseline-prof.txt` covering Flutter embedding, startup, lists, plugins, learning/storage paths, TTS/audio, additional UI, scroll separators/icons, button/gesture first-tap paths, text input/search paths, navigation/dialog/glass-card decoration paths, common layout composition widgets (Column/Row/Padding/Expanded/SizedBox/Align), Image/Container/Stack/Opacity/Flexible, and now SafeArea/Center/Wrap/AspectRatio/FittedBox
 - L1 vocabulary LRU cache with memory budget + trim on pressure
 - Isolated bootstrap pipeline, lightweight startup steps
 - Static presentation performance guard (controller disposal, no blocking work in `build()`)
