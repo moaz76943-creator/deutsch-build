@@ -1,4 +1,4 @@
-# Compliance Status — December 16, 2026
+# Compliance Status — December 17, 2026
 
 **App:** Deutsch بالعربي (com.deutschbilarabi.app)
 **Status:** Production-ready for Google Play
@@ -13,7 +13,7 @@
 - INTERNET, storage, media, and other sensitive permissions explicitly removed via tools:node="remove"
 - Fully offline-first; no off-device data transmission possible
 - Data safety: Declare "No" collection/sharing; pure on-device mic processing does not count as collection
-- Privacy policy: Live at https://deutsch-bilarabi-privacy.netlify.app/privacy.html and in-repo PRIVACY_POLICY.md (last updated Dec 10, 2026; verified consistent)
+- Privacy policy: Live at https://deutsch-bilarabi-privacy.netlify.app/privacy.html and in-repo PRIVACY_POLICY.md (last updated Dec 17, 2026; verified consistent)
 
 ## Security & Integrity
 - Release signing mandatory (Play App Signing recommended)
@@ -36,4 +36,4 @@
 - Link privacy policy in store listing and in-app.
 - Prominent microphone disclosure must be shown before system dialog (implemented).
 
-Verified against official Google Play / Android Developers documentation as of December 16, 2026.
+Verified against official Google Play / Android Developers documentation as of December 17, 2026.
