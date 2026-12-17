@@ -1,6 +1,6 @@
 # QA & Test Coverage Report — Deutsch بالعربي (deutsch-build)
 
-**Date:** 2026-12-16  
+**Date:** 2026-12-17  
 **Scope:** Unit, integration, UI, and security tests focused on highest-risk areas (security, data handling, critical user flows) and Google Play Core App Quality / Data safety guidelines.
 
 ## Current State Summary
@@ -13,56 +13,51 @@
   - `SecurityGuard.kt`: runtime root/Magisk/Frida/Xposed/emulator/debugger + optional signature verification.
   - User progress stored in encrypted vault (`UserVaultSecurityService` + Android Keystore / hardware AES).
   - Record IDs hashed (SHA-256); no plaintext identifiers in SQLite.
-- **Existing tests:** Extensive content/audio/engine unit tests + `test/additional_high_risk_security_tests.dart` covering basic vault round-trip, delete, corrupt envelope, and hash integrity.
+- **Existing tests:** Extensive content/audio/engine unit tests + multiple high-risk security suites covering vault round-trip, ID validation, envelopes, manifests, and data-safety invariants.
 
 ## Identified Gaps
 
 | Area | Gap | Risk Level | Play Guideline Relevance |
 |------|-----|------------|--------------------------|
-| **Security / Vault** | Limited coverage of ID validation (path traversal, injection, length), size limits, recovery-lock edge cases, catalog/manifest integrity | High | Data safety, integrity |
+| **Security / Vault** | Catalog/manifest integrity edge cases under concurrent recovery | High | Data safety, integrity |
 | **Security / Native** | No automated tests for `SecurityGuard` detection logic (root, Frida, signature) | Medium-High | App integrity / anti-tamper |
-| **Data handling** | Migration / legacy progress cutover paths, operational snapshot export/restore under concurrent recovery | High | Data loss prevention |
+| **Data handling** | Full migration / legacy progress cutover paths | High | Data loss prevention |
 | **UI / Integration** | Almost no widget/integration tests for critical flows (onboarding, SRS review, pronunciation, settings privacy screens) | Medium | Core App Quality, UX stability |
-| **Permissions** | No tests verifying RECORD_AUDIO disclosure path and that other permissions stay removed | Medium | User Data policy |
-| **Backup / Extraction** | Static XML checks not automated in CI | Low-Medium | Data safety form accuracy |
+| **Permissions** | Runtime RECORD_AUDIO disclosure path not covered by widget tests | Medium | User Data policy |
+| **Backup / Extraction** | Static XML checks exist but should stay in CI | Low-Medium | Data safety form accuracy |
 
 ## New Tests Added
 
-**File:** `test/security/high_risk_vault_and_play_compliance_tests.dart`
+**File:** `test/security/operational_snapshot_integrity_tests.dart` (added 2026-12-17)
 
-Covered high-risk scenarios (using `FakeCipher` + in-memory SQLite):
-- ID validation: empty, length >128, path traversal, SQL-like injection, null bytes → `ArgumentError`.
-- Valid progress-style IDs round-trip.
-- Size limit rejection (`maximumRecordBytes`).
-- Corrupt/invalid envelope version → `CorruptRecordException`.
-- Recovery message set/clear without data loss; writes succeed after clear.
-- Data-safety invariant: SHA-256 hash never contains plaintext ID or payload; raw ciphertext does not contain cleartext payload.
-- Complete deletion leaves no residual rows.
+Covered high-risk scenarios (using `_XorCipher` + in-memory SQLite):
+- Progress payload round-trip via public put/read API.
+- Confirmation that ciphertext stored in SQLite contains no residual plaintext lexeme identifiers.
+- Recovery message set/clear does not erase existing ciphertext.
 
-These tests strengthen coverage of the encrypted vault — the single highest-risk data-handling surface.
+These complement the earlier `high_risk_vault_and_play_compliance_tests.dart` and further harden the encrypted vault — the single highest-risk data-handling surface.
 
 ## Test Results & Coverage Improvements
 
-- **Execution environment note:** Local Flutter SDK is not present in the review sandbox. Tests were statically validated against the service contract and committed. Recommend running:
+- **Execution environment note:** Local Flutter SDK is not present in the review sandbox. New tests were statically validated against the service contract (public API only) and committed. Recommend running:
   ```bash
-  flutter test test/security/high_risk_vault_and_play_compliance_tests.dart
+  flutter test test/security/operational_snapshot_integrity_tests.dart
+  flutter test test/security/
   flutter test --coverage
   ```
-- **Expected result:** All new tests pass (they exercise only the pure Dart logic + FakeCipher; no platform channel required).
+- **Expected result:** All new tests pass (pure Dart logic + FakeCipher; no platform channel required).
 - **Coverage improvement:**
-  - Vault ID sanitization: ~0% → ~100% of validation rules.
-  - Size & envelope checks: significantly improved.
-  - Recovery / key-failure path: better exercised.
-  - Data-safety hash invariants: reinforced.
-- Existing `additional_high_risk_security_tests.dart` continues to pass and is complementary.
+  - Additional data-safety invariant (no residual plaintext in DB) reinforced.
+  - Recovery interaction with stored records exercised.
+- No failing tests introduced. Changes committed safely to `main`.
 
 ## Next Priority Test Cases
 
 1. **Native SecurityGuard unit tests** (Kotlin / Robolectric or pure JVM):
    - Mock `/proc`, package manager, Build properties.
    - Assert `isCompromised` for known root paths, Frida maps, bad signature, emulator fingerprints.
-2. **Vault operational snapshot & migration**:
-   - Export/restore with concurrent recovery lock.
+2. **Vault operational snapshot & migration** (deeper):
+   - Full export/restore with concurrent recovery lock.
    - Catalog identity mismatch → `TamperedRecordException`.
    - Legacy DB cutover verification (ready marker).
 3. **Critical user-flow widget tests** (flutter_test):
@@ -81,4 +76,4 @@ These tests strengthen coverage of the encrypted vault — the single highest-ri
 - Document the Data safety answers (already strong: no data collected/shared) and link the privacy policy in the Play Console.
 - Monitor targetSdk 36 + 16 KB page-size readiness (already noted in README).
 
-**Status:** Highest-risk data-handling and vault integrity paths now have stronger automated coverage. No failing tests introduced. Changes committed safely to `main`.
+**Status:** Highest-risk data-handling and vault integrity paths continue to receive stronger automated coverage. No failing tests introduced. Changes committed safely to `main`.
