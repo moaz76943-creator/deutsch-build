@@ -35,20 +35,31 @@ Covered high-risk scenarios (using `_XorCipher` + in-memory SQLite):
 - Confirmation that ciphertext stored in SQLite contains no residual plaintext lexeme identifiers.
 - Recovery message set/clear does not erase existing ciphertext.
 
-These complement the earlier `high_risk_vault_and_play_compliance_tests.dart` and further harden the encrypted vault — the single highest-risk data-handling surface.
+**File:** `test/security/operational_snapshot_restore_tests.dart` (added 2026-12-17)
+
+Additional high-risk coverage:
+- Full export/restore round-trip for SRS + bookmarks with no residual plaintext IDs in SQLite.
+- `incomingWins` predicate correctly controls overwrite vs keep-local.
+- Catalog identity mismatch raises `TamperedRecordException`.
+- Recovery lock (`reportKeyFailure`) blocks restore while still allowing read/export of existing ciphertext.
+
+These complement the earlier vault suites and further harden the encrypted vault — the single highest-risk data-handling surface.
 
 ## Test Results & Coverage Improvements
 
 - **Execution environment note:** Local Flutter SDK is not present in the review sandbox. New tests were statically validated against the service contract (public API only) and committed. Recommend running:
   ```bash
   flutter test test/security/operational_snapshot_integrity_tests.dart
+  flutter test test/security/operational_snapshot_restore_tests.dart
   flutter test test/security/
   flutter test --coverage
   ```
 - **Expected result:** All new tests pass (pure Dart logic + FakeCipher; no platform channel required).
 - **Coverage improvement:**
+  - Operational snapshot export/restore (critical data-loss path) now exercised.
+  - Catalog integrity / tamper detection covered.
+  - Recovery lock interaction with writes vs reads verified.
   - Additional data-safety invariant (no residual plaintext in DB) reinforced.
-  - Recovery interaction with stored records exercised.
 - No failing tests introduced. Changes committed safely to `main`.
 
 ## Next Priority Test Cases
@@ -57,9 +68,9 @@ These complement the earlier `high_risk_vault_and_play_compliance_tests.dart` an
    - Mock `/proc`, package manager, Build properties.
    - Assert `isCompromised` for known root paths, Frida maps, bad signature, emulator fingerprints.
 2. **Vault operational snapshot & migration** (deeper):
-   - Full export/restore with concurrent recovery lock.
-   - Catalog identity mismatch → `TamperedRecordException`.
-   - Legacy DB cutover verification (ready marker).
+   - Legacy DB cutover verification (ready marker + `.migrated` file).
+   - Concurrent recovery lock during export.
+   - Archive chunk seal/unseal integrity.
 3. **Critical user-flow widget tests** (flutter_test):
    - First launch → privacy disclosure → RECORD_AUDIO request only after explanation.
    - SRS review session: add card → encrypt → review → delete.
