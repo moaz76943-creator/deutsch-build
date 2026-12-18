@@ -7913,5 +7913,295 @@ export const vocabExtra = [
     arabic: 'المقهى',
     example: 'Im Café trinken wir Kaffee.',
     exampleAr: 'في المقهى نشرب القهوة.'
+  },
+{
+    id: 'v-extra-1235',
+    type: 'verb',
+    infinitive: 'fahren',
+    arabic: 'يقود / يسافر',
+    conjugation: {
+      ich: 'fahre',
+      du: 'fährst',
+      er: 'fährt',
+      wir: 'fahren',
+      ihr: 'fahrt',
+      sie_pl: 'fahren',
+      präteritum: 'fuhr',
+      perfekt: 'ist gefahren',
+      aux: 'sein'
+    },
+    example: 'Wir fahren mit dem Zug nach Berlin.',
+    exampleAr: 'نحن نسافر بالقطار إلى برلين.'
+  },
+  {
+    id: 'v-extra-1236',
+    type: 'verb',
+    infinitive: 'bleiben',
+    arabic: 'يبقى',
+    conjugation: {
+      ich: 'bleibe',
+      du: 'bleibst',
+      er: 'bleibt',
+      wir: 'bleiben',
+      ihr: 'bleibt',
+      sie_pl: 'bleiben',
+      präteritum: 'blieb',
+      perfekt: 'ist geblieben',
+      aux: 'sein'
+    },
+    example: 'Ich bleibe zu Hause.',
+    exampleAr: 'أبقى في المنزل.'
+  },
+  {
+    id: 'v-extra-1237',
+    type: 'verb',
+    infinitive: 'stehen',
+    arabic: 'يقف',
+    conjugation: {
+      ich: 'stehe',
+      du: 'stehst',
+      er: 'steht',
+      wir: 'stehen',
+      ihr: 'steht',
+      sie_pl: 'stehen',
+      präteritum: 'stand',
+      perfekt: 'hat gestanden',
+      aux: 'haben'
+    },
+    example: 'Der Bus steht an der Haltestelle.',
+    exampleAr: 'الحافلة تقف عند المحطة.'
+  },
+  {
+    id: 'v-extra-1238',
+    type: 'verb',
+    infinitive: 'sitzen',
+    arabic: 'يجلس',
+    conjugation: {
+      ich: 'sitze',
+      du: 'sitzt',
+      er: 'sitzt',
+      wir: 'sitzen',
+      ihr: 'sitzt',
+      sie_pl: 'sitzen',
+      präteritum: 'saß',
+      perfekt: 'hat gesessen',
+      aux: 'haben'
+    },
+    example: 'Wir sitzen im Café.',
+    exampleAr: 'نحن نجلس في المقهى.'
+  },
+  {
+    id: 'v-extra-1239',
+    type: 'verb',
+    infinitive: 'laufen',
+    arabic: 'يركض / يمشي',
+    conjugation: {
+      ich: 'laufe',
+      du: 'läufst',
+      er: 'läuft',
+      wir: 'laufen',
+      ihr: 'lauft',
+      sie_pl: 'laufen',
+      präteritum: 'lief',
+      perfekt: 'ist gelaufen',
+      aux: 'sein'
+    },
+    example: 'Die Kinder laufen im Park.',
+    exampleAr: 'الأطفال يركضون في الحديقة.'
+  },
+  {
+    id: 'v-extra-1240',
+    type: 'verb',
+    infinitive: 'schwimmen',
+    arabic: 'يسبح',
+    conjugation: {
+      ich: 'schwimme',
+      du: 'schwimmst',
+      er: 'schwimmt',
+      wir: 'schwimmen',
+      ihr: 'schwimmt',
+      sie_pl: 'schwimmen',
+      präteritum: 'schwamm',
+      perfekt: 'ist geschwommen',
+      aux: 'sein'
+    },
+    example: 'Im Sommer schwimmen wir im See.',
+    exampleAr: 'في الصيف نسبح في البحيرة.'
+  },
+  {
+    id: 'v-extra-1241',
+    type: 'verb',
+    infinitive: 'kochen',
+    arabic: 'يطبخ',
+    conjugation: {
+      ich: 'koche',
+      du: 'kochst',
+      er: 'kocht',
+      wir: 'kochen',
+      ihr: 'kocht',
+      sie_pl: 'kochen',
+      präteritum: 'kochte',
+      perfekt: 'hat gekocht',
+      aux: 'haben'
+    },
+    example: 'Meine Mutter kocht leckeres Essen.',
+    exampleAr: 'أمي تطبخ طعاماً لذيذاً.'
+  },
+  {
+    id: 'v-extra-1242',
+    type: 'verb',
+    infinitive: 'waschen',
+    arabic: 'يغسل',
+    conjugation: {
+      ich: 'wasche',
+      du: 'wäschst',
+      er: 'wäscht',
+      wir: 'waschen',
+      ihr: 'wascht',
+      sie_pl: 'waschen',
+      präteritum: 'wusch',
+      perfekt: 'hat gewaschen',
+      aux: 'haben'
+    },
+    example: 'Ich wasche die Wäsche.',
+    exampleAr: 'أغسل الغسيل.'
+  },
+  {
+    id: 'v-extra-1243',
+    type: 'verb',
+    infinitive: 'singen',
+    arabic: 'يغني',
+    conjugation: {
+      ich: 'singe',
+      du: 'singst',
+      er: 'singt',
+      wir: 'singen',
+      ihr: 'singt',
+      sie_pl: 'singen',
+      präteritum: 'sang',
+      perfekt: 'hat gesungen',
+      aux: 'haben'
+    },
+    example: 'Sie singt ein schönes Lied.',
+    exampleAr: 'هي تغني أغنية جميلة.'
+  },
+  {
+    id: 'v-extra-1244',
+    type: 'verb',
+    infinitive: 'tanzen',
+    arabic: 'يرقص',
+    conjugation: {
+      ich: 'tanze',
+      du: 'tanzt',
+      er: 'tanzt',
+      wir: 'tanzen',
+      ihr: 'tanzt',
+      sie_pl: 'tanzen',
+      präteritum: 'tanzte',
+      perfekt: 'hat getanzt',
+      aux: 'haben'
+    },
+    example: 'Wir tanzen auf der Party.',
+    exampleAr: 'نحن نرقص في الحفلة.'
+  },
+  {
+    id: 'v-extra-1245',
+    type: 'noun',
+    word: 'Apfel',
+    article: 'der',
+    plural: 'Äpfel',
+    arabic: 'التفاحة',
+    example: 'Der Apfel ist rot und süß.',
+    exampleAr: 'التفاحة حمراء وحلوة.'
+  },
+  {
+    id: 'v-extra-1246',
+    type: 'noun',
+    word: 'Buch',
+    article: 'das',
+    plural: 'Bücher',
+    arabic: 'الكتاب',
+    example: 'Ich lese ein interessantes Buch.',
+    exampleAr: 'أقرأ كتاباً مثيراً للاهتمام.'
+  },
+  {
+    id: 'v-extra-1247',
+    type: 'noun',
+    word: 'Schule',
+    article: 'die',
+    plural: 'Schulen',
+    arabic: 'المدرسة',
+    example: 'Die Schule beginnt um acht Uhr.',
+    exampleAr: 'المدرسة تبدأ في الساعة الثامنة.'
+  },
+  {
+    id: 'v-extra-1248',
+    type: 'noun',
+    word: 'Freund',
+    article: 'der',
+    plural: 'Freunde',
+    arabic: 'الصديق',
+    example: 'Mein Freund kommt aus Syrien.',
+    exampleAr: 'صديقي يأتي من سوريا.'
+  },
+  {
+    id: 'v-extra-1249',
+    type: 'noun',
+    word: 'Freundin',
+    article: 'die',
+    plural: 'Freundinnen',
+    arabic: 'الصديقة',
+    example: 'Meine Freundin spricht gut Deutsch.',
+    exampleAr: 'صديقتي تتحدث الألمانية جيداً.'
+  },
+  {
+    id: 'v-extra-1250',
+    type: 'noun',
+    word: 'Kind',
+    article: 'das',
+    plural: 'Kinder',
+    arabic: 'الطفل',
+    example: 'Das Kind spielt im Garten.',
+    exampleAr: 'الطفل يلعب في الحديقة.'
+  },
+  {
+    id: 'v-extra-1251',
+    type: 'noun',
+    word: 'Mann',
+    article: 'der',
+    plural: 'Männer',
+    arabic: 'الرجل',
+    example: 'Der Mann arbeitet im Büro.',
+    exampleAr: 'الرجل يعمل في المكتب.'
+  },
+  {
+    id: 'v-extra-1252',
+    type: 'noun',
+    word: 'Frau',
+    article: 'die',
+    plural: 'Frauen',
+    arabic: 'المرأة',
+    example: 'Die Frau kauft Brot im Supermarkt.',
+    exampleAr: 'المرأة تشتري الخبز في السوبرماركت.'
+  },
+  {
+    id: 'v-extra-1253',
+    type: 'noun',
+    word: 'Hund',
+    article: 'der',
+    plural: 'Hunde',
+    arabic: 'الكلب',
+    example: 'Der Hund bellt laut.',
+    exampleAr: 'الكلب ينبح بصوت عالٍ.'
+  },
+  {
+    id: 'v-extra-1254',
+    type: 'noun',
+    word: 'Katze',
+    article: 'die',
+    plural: 'Katzen',
+    arabic: 'القطة',
+    example: 'Die Katze schläft auf dem Sofa.',
+    exampleAr: 'القطة تنام على الأريكة.'
   }
 ];
