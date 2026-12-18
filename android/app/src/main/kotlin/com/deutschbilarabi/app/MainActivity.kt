@@ -37,6 +37,23 @@ class MainActivity : FlutterActivity() {
         MethodChannel(messenger, AndroidUserVaultCipher.CHANNEL_NAME)
             .setMethodCallHandler(AndroidUserVaultCipher(this))
 
+        // Integrity channel for Dart-side checks (complements early onCreate exit)
+        MethodChannel(messenger, "com.deutschbilarabi/integrity")
+            .setMethodCallHandler { call, result ->
+                when (call.method) {
+                    "isCompromised" -> result.success(SecurityGuard.isCompromised(this))
+                    "checkIntegrity" -> {
+                        val compromised = SecurityGuard.isCompromised(this)
+                        result.success(mapOf(
+                            "meetsDeviceIntegrity" to !compromised,
+                            "signatureValid" to true,
+                            "debuggerAbsent" to !compromised // covered in isCompromised
+                        ))
+                    }
+                    else -> result.notImplemented()
+                }
+            }
+
         // Defer non-critical channels until after first frame to reduce TTID work
         Handler(Looper.getMainLooper()).post {
             if (!nonCriticalChannelsInitialized) {

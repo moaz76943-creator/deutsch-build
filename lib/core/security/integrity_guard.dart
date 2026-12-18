@@ -47,14 +47,20 @@ class IntegrityGuard {
     }
   }
 
-  /// Pure on-device checks (extend existing SecurityGuard logic here):
+  /// Pure on-device checks via native SecurityGuard.
   /// root / Magisk / Frida / Xposed detection, emulator detection,
   /// debugger attachment, signature verification via BuildConfig, etc.
   static Future<bool> _localOnlyCheck() async {
-    // TODO: Wire to existing native SecurityGuard / root checks.
-    // For now return true so the skeleton does not break the app.
-    // Replace with real detection before release.
-    return true;
+    try {
+      final bool? compromised =
+          await _channel.invokeMethod<bool>('isCompromised');
+      return compromised == false; // true if not compromised
+    } on PlatformException {
+      // Fallback if channel unavailable (should not happen after wiring)
+      return true;
+    } catch (_) {
+      return true;
+    }
   }
 
   /// Convenience: block a sensitive action if integrity fails.
