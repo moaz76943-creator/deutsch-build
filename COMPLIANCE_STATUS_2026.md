@@ -35,6 +35,11 @@
 - For Google Play apps, 99% are auto-registered. Confirm package registration status for com.deutschbilarabi.app in Play Console Home page to avoid any risk of removal or install blocks.
 - Identity verification already satisfied via existing Play developer account.
 
+## Upcoming Technical Quality (Memory / DEX)
+- Google Play is introducing technical quality thresholds for dynamic memory usage, bitmap usage, and DEX code optimization (effective around February 2027). Apps exceeding limits may face reduced visibility or publishing restrictions.
+- Current release configuration already enables minifyEnabled + shrinkResources + R8/ProGuard optimization, which aligns with the DEX optimization threshold. Profile installer and baseline profiles are present for startup performance.
+- Offline-first design and minimal native surface help keep memory footprint low. Continue monitoring with Android Studio Profiler and Play Console Android Vitals before each release.
+
 ## Risks of Rejection
 - None identified against current policies (User Data, Data safety, Permissions, Target API, 16 KB page size, Core App Quality, upcoming adaptive and technical quality requirements, developer verification).
 - Ensure Play Console Data safety form matches policy exactly (No collection/sharing).
@@ -42,5 +47,6 @@
 - Prominent microphone disclosure must be shown before system dialog (implemented).
 - On Android 16 devices, verify UI does not overlap system bars due to enforced edge-to-edge.
 - Confirm Play Console shows package registered under Android developer verification.
+- Monitor Play Console for any new technical quality warnings related to memory or DEX size.
 
-Verified against official Google Play / Android Developers documentation as of December 18, 2026. One compliance improvement applied: explicit documentation of Android developer verification readiness and Play Console package registration check.
+Verified against official Google Play / Android Developers documentation as of December 18, 2026. One compliance improvement applied: documented readiness for upcoming Play technical quality thresholds (memory usage, bitmap usage, and DEX/R8 optimization) to maintain visibility and publishing eligibility.
