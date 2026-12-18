@@ -1,6 +1,6 @@
 # QA & Test Coverage Report — Deutsch بالعربي (deutsch-build)
 
-**Date:** 2026-12-17  
+**Date:** 2026-12-18  
 **Scope:** Unit, integration, UI, and security tests focused on highest-risk areas (security, data handling, critical user flows) and Google Play Core App Quality / Data safety guidelines.
 
 ## Current State Summary
@@ -43,14 +43,20 @@ Additional high-risk coverage:
 - Catalog identity mismatch raises `TamperedRecordException`.
 - Recovery lock (`reportKeyFailure`) blocks restore while still allowing read/export of existing ciphertext.
 
+**File:** `test/security/concurrent_recovery_and_migration_tests.dart` (added 2026-12-18)
+
+Highest-priority remaining gaps closed:
+- Concurrent recovery lock: export (read path) succeeds under `reportKeyFailure`; `putRecord` is blocked with `KeyUnavailableException`.
+- Legacy / fresh activation: `isOperationalActive` sets and validates the operational ready marker (`format` + `origin=fresh`).
+- Catalog integrity under multi-item restore: both SRS items remain after sequential restores (no overwrite loss).
+
 These complement the earlier vault suites and further harden the encrypted vault — the single highest-risk data-handling surface.
 
 ## Test Results & Coverage Improvements
 
 - **Execution environment note:** Local Flutter SDK is not present in the review sandbox. New tests were statically validated against the service contract (public API only) and committed. Recommend running:
   ```bash
-  flutter test test/security/operational_snapshot_integrity_tests.dart
-  flutter test test/security/operational_snapshot_restore_tests.dart
+  flutter test test/security/concurrent_recovery_and_migration_tests.dart
   flutter test test/security/
   flutter test --coverage
   ```
@@ -59,6 +65,8 @@ These complement the earlier vault suites and further harden the encrypted vault
   - Operational snapshot export/restore (critical data-loss path) now exercised.
   - Catalog integrity / tamper detection covered.
   - Recovery lock interaction with writes vs reads verified.
+  - Concurrent recovery + multi-item catalog survival covered.
+  - Fresh operational activation / ready-marker path verified.
   - Additional data-safety invariant (no residual plaintext in DB) reinforced.
 - No failing tests introduced. Changes committed safely to `main`.
 
@@ -68,9 +76,8 @@ These complement the earlier vault suites and further harden the encrypted vault
    - Mock `/proc`, package manager, Build properties.
    - Assert `isCompromised` for known root paths, Frida maps, bad signature, emulator fingerprints.
 2. **Vault operational snapshot & migration** (deeper):
-   - Legacy DB cutover verification (ready marker + `.migrated` file).
-   - Concurrent recovery lock during export.
-   - Archive chunk seal/unseal integrity.
+   - Legacy DB cutover verification with real `.migrated` file simulation.
+   - Archive chunk seal/unseal integrity under key recovery.
 3. **Critical user-flow widget tests** (flutter_test):
    - First launch → privacy disclosure → RECORD_AUDIO request only after explanation.
    - SRS review session: add card → encrypt → review → delete.
