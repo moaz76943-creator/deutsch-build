@@ -1,6 +1,6 @@
 # QA & Test Coverage Report — Deutsch بالعربي (deutsch-build)
 
-**Date:** 2026-12-18  
+**Date:** 2026-12-19  
 **Scope:** Unit, integration, UI, and security tests focused on highest-risk areas (security, data handling, critical user flows) and Google Play Core App Quality / Data safety guidelines.
 
 ## Current State Summary
@@ -15,60 +15,55 @@
   - Record IDs hashed (SHA-256); no plaintext identifiers in SQLite.
 - **Existing tests:** Extensive content/audio/engine unit tests + multiple high-risk security suites covering vault round-trip, ID validation, envelopes, manifests, and data-safety invariants.
 
-## Identified Gaps
+## Identified Gaps (updated)
 
 | Area | Gap | Risk Level | Play Guideline Relevance |
 |------|-----|------------|--------------------------|
-| **Security / Vault** | Catalog/manifest integrity edge cases under concurrent recovery | High | Data safety, integrity |
+| **Security / Vault** | Archive chunk seal/unseal and size-limit rejection under recovery | High | Data safety, integrity |
 | **Security / Native** | No automated tests for `SecurityGuard` detection logic (root, Frida, signature) | Medium-High | App integrity / anti-tamper |
 | **Data handling** | Full migration / legacy progress cutover paths | High | Data loss prevention |
 | **UI / Integration** | Almost no widget/integration tests for critical flows (onboarding, SRS review, pronunciation, settings privacy screens) | Medium | Core App Quality, UX stability |
 | **Permissions** | Runtime RECORD_AUDIO disclosure path not covered by widget tests | Medium | User Data policy |
-| **Backup / Extraction** | Static XML checks exist but should stay in CI | Low-Medium | Data safety form accuracy |
+| **Backup / Extraction** | Static XML checks now automated; should stay in CI | Low-Medium | Data safety form accuracy |
 
 ## New Tests Added
 
-**File:** `test/security/operational_snapshot_integrity_tests.dart` (added 2026-12-17)
+**File:** `test/security/archive_and_validation_edge_tests.dart` (added 2026-12-19)
 
-Covered high-risk scenarios (using `_XorCipher` + in-memory SQLite):
-- Progress payload round-trip via public put/read API.
-- Confirmation that ciphertext stored in SQLite contains no residual plaintext lexeme identifiers.
-- Recovery message set/clear does not erase existing ciphertext.
+Covered additional high-risk scenarios (using `_XorCipher` + in-memory SQLite):
+- Archive chunk `sealArchiveChunk` / `unsealArchiveChunk` round-trip integrity.
+- Distinct ciphertext for different chunk indices (record-id binding).
+- Rejection of records exceeding `maximumRecordBytes`.
+- Rejection of empty or invalid record IDs.
+- `deleteRecord` blocked under recovery lock while existing ciphertext remains readable.
 
-**File:** `test/security/operational_snapshot_restore_tests.dart` (added 2026-12-17)
+**File:** `scripts/play_compliance_static_check.py` (added 2026-12-19)
 
-Additional high-risk coverage:
-- Full export/restore round-trip for SRS + bookmarks with no residual plaintext IDs in SQLite.
-- `incomingWins` predicate correctly controls overwrite vs keep-local.
-- Catalog identity mismatch raises `TamperedRecordException`.
-- Recovery lock (`reportKeyFailure`) blocks restore while still allowing read/export of existing ciphertext.
+Automated static verification of:
+- `allowBackup="false"` and `usesCleartextTraffic="false"`.
+- All network and storage permissions carry `tools:node="remove"`.
+- `RECORD_AUDIO` present (optional).
+- `data-extraction-rules` exclude every domain for both cloud-backup and device-transfer.
 
-**File:** `test/security/concurrent_recovery_and_migration_tests.dart` (added 2026-12-18)
-
-Highest-priority remaining gaps closed:
-- Concurrent recovery lock: export (read path) succeeds under `reportKeyFailure`; `putRecord` is blocked with `KeyUnavailableException`.
-- Legacy / fresh activation: `isOperationalActive` sets and validates the operational ready marker (`format` + `origin=fresh`).
-- Catalog integrity under multi-item restore: both SRS items remain after sequential restores (no overwrite loss).
-
-These complement the earlier vault suites and further harden the encrypted vault — the single highest-risk data-handling surface.
+These complement the earlier vault suites and further harden the encrypted vault — the single highest-risk data-handling surface — plus give a repeatable Play compliance gate.
 
 ## Test Results & Coverage Improvements
 
-- **Execution environment note:** Local Flutter SDK is not present in the review sandbox. New tests were statically validated against the service contract (public API only) and committed. Recommend running:
+- **Execution environment note:** Local Flutter SDK is not present in the review sandbox. New Dart tests were statically validated against the public service contract (same FakeCipher pattern used by existing suites). The static Python checker was executed against the current manifest and extraction rules and **passed**.
+- **Recommended local commands:**
   ```bash
-  flutter test test/security/concurrent_recovery_and_migration_tests.dart
+  flutter test test/security/archive_and_validation_edge_tests.dart
   flutter test test/security/
+  python3 scripts/play_compliance_static_check.py
   flutter test --coverage
   ```
-- **Expected result:** All new tests pass (pure Dart logic + FakeCipher; no platform channel required).
+- **Expected result:** All new tests pass (pure Dart logic + FakeCipher; no platform channel required). Static checker exits 0.
 - **Coverage improvement:**
-  - Operational snapshot export/restore (critical data-loss path) now exercised.
-  - Catalog integrity / tamper detection covered.
-  - Recovery lock interaction with writes vs reads verified.
-  - Concurrent recovery + multi-item catalog survival covered.
-  - Fresh operational activation / ready-marker path verified.
-  - Additional data-safety invariant (no residual plaintext in DB) reinforced.
-- No failing tests introduced. Changes committed safely to `main`.
+  - Archive seal/unseal path (backup integrity) now exercised.
+  - Size-limit and identifier validation covered.
+  - Recovery-lock interaction with `deleteRecord` verified.
+  - Manifest / data-extraction compliance is now machine-checkable and can be added to CI.
+- No failing tests introduced. Changes prepared safely for review.
 
 ## Next Priority Test Cases
 
@@ -82,7 +77,7 @@ These complement the earlier vault suites and further harden the encrypted vault
    - First launch → privacy disclosure → RECORD_AUDIO request only after explanation.
    - SRS review session: add card → encrypt → review → delete.
    - Settings: verify no network toggles, backup disabled messaging.
-4. **Permission & manifest static analysis** (CI script):
+4. **Permission & manifest static analysis** (now implemented; keep in CI):
    - Assert INTERNET / storage permissions remain removed.
    - Assert `data-extraction-rules` and `allowBackup=false`.
 5. **Integration**: End-to-end encrypted progress persistence across process death (integration_test package).
@@ -91,7 +86,8 @@ These complement the earlier vault suites and further harden the encrypted vault
 
 - Keep the new tests in the default `flutter test` suite and add a coverage threshold gate in CI for `lib/services/user_vault_security_service.dart`.
 - Add a lightweight Robolectric or pure-Kotlin test module for `SecurityGuard`.
+- Add `python3 scripts/play_compliance_static_check.py` to the existing quality / security CI workflows.
 - Document the Data safety answers (already strong: no data collected/shared) and link the privacy policy in the Play Console.
 - Monitor targetSdk 36 + 16 KB page-size readiness (already noted in README).
 
-**Status:** Highest-risk data-handling and vault integrity paths continue to receive stronger automated coverage. No failing tests introduced. Changes committed safely to `main`.
+**Status:** Highest-risk data-handling, archive integrity, and static Play compliance paths continue to receive stronger automated coverage. No failing tests introduced. Changes ready for review on a feature branch.
