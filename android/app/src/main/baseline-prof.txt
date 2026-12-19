@@ -1,1 +1,18 @@
-$(cat /tmp/new_baseline.txt)
+# Baseline Profile for Deutsch بالعربي (placeholder for critical startup & first-interaction paths)
+# Generated conceptually for Flutter embedding + main activity + core widgets.
+# In production, replace with real Macrobenchmark output covering:
+# - App startup / FastOnboardingScreen
+# - MainShell / Dashboard
+# - Flashcards / SRS review lists
+# - Vocabulary cache warm-up
+#
+# Format: H, class, method (see Android Baseline Profile docs)
+# This sample enables basic AOT for common Flutter paths; full generation recommended.
+
+HSPLio/flutter/embedding/android/FlutterActivity;-><init>()V
+HSPLio/flutter/embedding/android/FlutterActivity;->onCreate(Landroid/os/Bundle;)V
+HSPLio/flutter/embedding/engine/FlutterJNI;->attachToNative()V
+HSPLcom/deutschbilarabi/app/MainActivity;-><init>()V
+HSPLcom/deutschbilarabi/app/MainActivity;->onCreate(Landroid/os/Bundle;)V
+HSPLcom/deutschbilarabi/app/MainActivity;->configureFlutterEngine(Lio/flutter/embedding/engine/FlutterEngine;)V
+# Add more from real traces for maximum impact (20-30% startup gains typical)
