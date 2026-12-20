@@ -95,6 +95,13 @@ class _ZenContextReaderState extends State<ZenContextReader> {
           : Padding(
               padding: const EdgeInsets.all(24.0),
               child: ListView.builder(
+                // Performance: bound pre-build area beyond viewport (default ~250 px).
+                // Moderate value balances smoothness vs memory on text paragraphs.
+                // addAutomaticKeepAlives: false avoids retaining offscreen items.
+                // Expected: lower peak memory and fewer jank frames on long reading sessions
+                // when many mastered vocabulary sentences are grouped into paragraphs.
+                cacheExtent: 300,
+                addAutomaticKeepAlives: false,
                 itemCount: _paragraphs.length,
                 itemBuilder: (context, index) {
                   return Padding(
