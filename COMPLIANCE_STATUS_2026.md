@@ -32,8 +32,10 @@
 
 ## Android Developer Verification
 - Effective September 30, 2026: Apps must be registered to a verified developer. Enforcement active in Brazil, Indonesia, Singapore, and Thailand on certified devices; global rollout planned for 2027 (starting January 2027 with major stores).
-- For Google Play apps, 99% are auto-registered. Confirm package registration status for com.deutschbilarabi.app in Play Console Home page to avoid any risk of removal or install blocks.
-- Identity verification already satisfied via existing Play developer account.
+- **Post-deadline action (as of Dec 20, 2026):** The September 30 registration deadline has passed. Confirm package registration status for com.deutschbilarabi.app immediately in Play Console Home page. Unregistered packages risk global removal from Google Play and install blocks on certified devices in the initial enforcement regions.
+- For Google Play apps using Play App Signing, 99% are auto-registered based on the signing key held by Google. Identity verification is already satisfied via the existing Play developer account.
+- If the package is not shown as registered, complete the manual registration flow in Play Console (upload signed APK or follow the claim process). Also register any distribution outside Play if needed for the Android Developer Console.
+- Reference: https://developer.android.com/developer-verification
 
 ## Upcoming Technical Quality (Memory / DEX) — Effective February 15, 2027
 - Google Play is introducing technical quality thresholds for dynamic memory usage (anonymous RSS + swap, P90 over rolling window), bitmap memory usage, and DEX code optimization (effective February 15, 2027, per December 9, 2026 announcement). Apps exceeding limits may face reduced visibility or publishing restrictions.
@@ -47,7 +49,7 @@
 - Link privacy policy in store listing and in-app.
 - Prominent microphone disclosure must be shown before system dialog (implemented).
 - On Android 16 devices, verify UI does not overlap system bars due to enforced edge-to-edge.
-- Confirm Play Console shows package registered under Android developer verification.
+- **Priority:** Confirm Play Console shows package registered under Android developer verification (post-Sept 30 deadline).
 - Monitor Play Console for any new technical quality warnings related to memory or DEX size starting February 15, 2027.
 
-Verified against official Google Play / Android Developers documentation as of December 20, 2026. One compliance improvement applied: documented precise February 15, 2027 enforcement date and details for memory usage, bitmap usage, and DEX/R8 optimization thresholds (from Dec 9, 2026 Play announcement) to maintain visibility and publishing eligibility.
+Verified against official Google Play / Android Developers documentation as of December 20, 2026. One compliance improvement applied: strengthened Android developer verification section with post-September 30, 2026 deadline actions, auto-registration notes for Play App Signing packages, and explicit confirmation steps to avoid removal or install blocks.
