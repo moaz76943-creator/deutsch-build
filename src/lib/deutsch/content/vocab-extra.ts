@@ -8203,5 +8203,295 @@ export const vocabExtra = [
     arabic: 'القطة',
     example: 'Die Katze schläft auf dem Sofa.',
     exampleAr: 'القطة تنام على الأريكة.'
+  },
+{
+    id: 'v-extra-1255',
+    type: 'verb',
+    infinitive: 'helfen',
+    arabic: 'يساعد',
+    conjugation: {
+      ich: 'helfe',
+      du: 'hilfst',
+      er: 'hilft',
+      wir: 'helfen',
+      ihr: 'helft',
+      sie_pl: 'helfen',
+      präteritum: 'half',
+      perfekt: 'hat geholfen',
+      aux: 'haben'
+    },
+    example: 'Ich helfe meiner Mutter in der Küche.',
+    exampleAr: 'أساعد أمي في المطبخ.'
+  },
+  {
+    id: 'v-extra-1256',
+    type: 'verb',
+    infinitive: 'finden',
+    arabic: 'يجد',
+    conjugation: {
+      ich: 'finde',
+      du: 'findest',
+      er: 'findet',
+      wir: 'finden',
+      ihr: 'findet',
+      sie_pl: 'finden',
+      präteritum: 'fand',
+      perfekt: 'hat gefunden',
+      aux: 'haben'
+    },
+    example: 'Wo findest du den Schlüssel?',
+    exampleAr: 'أين تجد المفتاح؟'
+  },
+  {
+    id: 'v-extra-1257',
+    type: 'verb',
+    infinitive: 'geben',
+    arabic: 'يعطي',
+    conjugation: {
+      ich: 'gebe',
+      du: 'gibst',
+      er: 'gibt',
+      wir: 'geben',
+      ihr: 'gebt',
+      sie_pl: 'geben',
+      präteritum: 'gab',
+      perfekt: 'hat gegeben',
+      aux: 'haben'
+    },
+    example: 'Kannst du mir das Buch geben?',
+    exampleAr: 'هل يمكنك أن تعطيني الكتاب؟'
+  },
+  {
+    id: 'v-extra-1258',
+    type: 'verb',
+    infinitive: 'nehmen',
+    arabic: 'يأخذ',
+    conjugation: {
+      ich: 'nehme',
+      du: 'nimmst',
+      er: 'nimmt',
+      wir: 'nehmen',
+      ihr: 'nehmt',
+      sie_pl: 'nehmen',
+      präteritum: 'nahm',
+      perfekt: 'hat genommen',
+      aux: 'haben'
+    },
+    example: 'Ich nehme den Bus zur Arbeit.',
+    exampleAr: 'آخذ الحافلة إلى العمل.'
+  },
+  {
+    id: 'v-extra-1259',
+    type: 'verb',
+    infinitive: 'bringen',
+    arabic: 'يحضر / يجلب',
+    conjugation: {
+      ich: 'bringe',
+      du: 'bringst',
+      er: 'bringt',
+      wir: 'bringen',
+      ihr: 'bringt',
+      sie_pl: 'bringen',
+      präteritum: 'brachte',
+      perfekt: 'hat gebracht',
+      aux: 'haben'
+    },
+    example: 'Bitte bring mir ein Glas Wasser.',
+    exampleAr: 'من فضلك أحضر لي كوب ماء.'
+  },
+  {
+    id: 'v-extra-1260',
+    type: 'verb',
+    infinitive: 'fragen',
+    arabic: 'يسأل',
+    conjugation: {
+      ich: 'frage',
+      du: 'fragst',
+      er: 'fragt',
+      wir: 'fragen',
+      ihr: 'fragt',
+      sie_pl: 'fragen',
+      präteritum: 'fragte',
+      perfekt: 'hat gefragt',
+      aux: 'haben'
+    },
+    example: 'Ich frage den Lehrer nach der Hausaufgabe.',
+    exampleAr: 'أسأل المعلم عن الواجب المنزلي.'
+  },
+  {
+    id: 'v-extra-1261',
+    type: 'verb',
+    infinitive: 'antworten',
+    arabic: 'يجيب',
+    conjugation: {
+      ich: 'antworte',
+      du: 'antwortest',
+      er: 'antwortet',
+      wir: 'antworten',
+      ihr: 'antwortet',
+      sie_pl: 'antworten',
+      präteritum: 'antwortete',
+      perfekt: 'hat geantwortet',
+      aux: 'haben'
+    },
+    example: 'Sie antwortet schnell auf die Frage.',
+    exampleAr: 'هي تجيب بسرعة على السؤال.'
+  },
+  {
+    id: 'v-extra-1262',
+    type: 'verb',
+    infinitive: 'verstehen',
+    arabic: 'يفهم',
+    conjugation: {
+      ich: 'verstehe',
+      du: 'verstehst',
+      er: 'versteht',
+      wir: 'verstehen',
+      ihr: 'versteht',
+      sie_pl: 'verstehen',
+      präteritum: 'verstand',
+      perfekt: 'hat verstanden',
+      aux: 'haben'
+    },
+    example: 'Ich verstehe das nicht.',
+    exampleAr: 'أنا لا أفهم ذلك.'
+  },
+  {
+    id: 'v-extra-1263',
+    type: 'verb',
+    infinitive: 'brauchen',
+    arabic: 'يحتاج',
+    conjugation: {
+      ich: 'brauche',
+      du: 'brauchst',
+      er: 'braucht',
+      wir: 'brauchen',
+      ihr: 'braucht',
+      sie_pl: 'brauchen',
+      präteritum: 'brauchte',
+      perfekt: 'hat gebraucht',
+      aux: 'haben'
+    },
+    example: 'Wir brauchen mehr Zeit.',
+    exampleAr: 'نحن نحتاج المزيد من الوقت.'
+  },
+  {
+    id: 'v-extra-1264',
+    type: 'verb',
+    infinitive: 'warten',
+    arabic: 'ينتظر',
+    conjugation: {
+      ich: 'warte',
+      du: 'wartest',
+      er: 'wartet',
+      wir: 'warten',
+      ihr: 'wartet',
+      sie_pl: 'warten',
+      präteritum: 'wartete',
+      perfekt: 'hat gewartet',
+      aux: 'haben'
+    },
+    example: 'Ich warte auf den Bus.',
+    exampleAr: 'أنتظر الحافلة.'
+  },
+  {
+    id: 'v-extra-1265',
+    type: 'noun',
+    word: 'Tisch',
+    article: 'der',
+    plural: 'Tische',
+    arabic: 'الطاولة',
+    example: 'Der Tisch ist rund.',
+    exampleAr: 'الطاولة مستديرة.'
+  },
+  {
+    id: 'v-extra-1266',
+    type: 'noun',
+    word: 'Stuhl',
+    article: 'der',
+    plural: 'Stühle',
+    arabic: 'الكرسي',
+    example: 'Setz dich auf den Stuhl.',
+    exampleAr: 'اجلس على الكرسي.'
+  },
+  {
+    id: 'v-extra-1267',
+    type: 'noun',
+    word: 'Fenster',
+    article: 'das',
+    plural: 'Fenster',
+    arabic: 'النافذة',
+    example: 'Das Fenster ist offen.',
+    exampleAr: 'النافذة مفتوحة.'
+  },
+  {
+    id: 'v-extra-1268',
+    type: 'noun',
+    word: 'Tür',
+    article: 'die',
+    plural: 'Türen',
+    arabic: 'الباب',
+    example: 'Bitte mach die Tür zu.',
+    exampleAr: 'من فضلك أغلق الباب.'
+  },
+  {
+    id: 'v-extra-1269',
+    type: 'noun',
+    word: 'Auto',
+    article: 'das',
+    plural: 'Autos',
+    arabic: 'السيارة',
+    example: 'Das Auto ist neu.',
+    exampleAr: 'السيارة جديدة.'
+  },
+  {
+    id: 'v-extra-1270',
+    type: 'noun',
+    word: 'Bus',
+    article: 'der',
+    plural: 'Busse',
+    arabic: 'الحافلة',
+    example: 'Der Bus kommt um 8 Uhr.',
+    exampleAr: 'الحافلة تأتي في الساعة 8.'
+  },
+  {
+    id: 'v-extra-1271',
+    type: 'noun',
+    word: 'Zug',
+    article: 'der',
+    plural: 'Züge',
+    arabic: 'القطار',
+    example: 'Wir fahren mit dem Zug nach Berlin.',
+    exampleAr: 'نسافر بالقطار إلى برلين.'
+  },
+  {
+    id: 'v-extra-1272',
+    type: 'noun',
+    word: 'Fahrrad',
+    article: 'das',
+    plural: 'Fahrräder',
+    arabic: 'الدراجة',
+    example: 'Ich fahre mit dem Fahrrad zur Schule.',
+    exampleAr: 'أذهب إلى المدرسة بالدراجة.'
+  },
+  {
+    id: 'v-extra-1273',
+    type: 'noun',
+    word: 'Apfel',
+    article: 'der',
+    plural: 'Äpfel',
+    arabic: 'التفاحة',
+    example: 'Der Apfel ist rot und süß.',
+    exampleAr: 'التفاحة حمراء وحلوة.'
+  },
+  {
+    id: 'v-extra-1274',
+    type: 'noun',
+    word: 'Banane',
+    article: 'die',
+    plural: 'Bananen',
+    arabic: 'الموز',
+    example: 'Die Banane ist gelb.',
+    exampleAr: 'الموزة صفراء.'
   }
 ];
