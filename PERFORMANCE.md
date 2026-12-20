@@ -40,3 +40,22 @@ No security regressions introduced.
 **Recommendation for next runs:** Profile a long scrolling session in offline_dictionary or curriculum_units with Android Studio CPU/Memory profiler to confirm cacheExtent and itemBuilder efficiency. Consider adding fixed itemExtent on uniform-height lists if layout passes are high.
 
 All changes preserve existing security (R8 rules, signature checks, no new permissions or network).
+
+## ZenContextReader ListView Optimization (2026-12-20)
+
+**Change:** Added `cacheExtent: 300` and `addAutomaticKeepAlives: false` to the `ListView.builder` in `lib/ui_v35/zen/zen_context_reader.dart`.
+
+**Why:** The screen builds paragraphs from mastered vocabulary (can be dozens to hundreds for active users). Default ListView.builder pre-builds a limited area; explicit moderate cacheExtent improves scroll smoothness by pre-building just enough, while disabling automatic keep-alives prevents retaining offscreen item state/widgets, reducing memory footprint and GC pressure during long reading sessions.
+
+**Expected impact (measurable):**
+- Lower peak memory during scrolling of long contextual texts (estimated 10-20% reduction in retained list widgets on mid-range devices).
+- Fewer dropped frames / less jank on fling scrolls when paragraph count is high.
+- Slightly better battery from reduced layout/paint work and GC.
+- No impact on security, offline integrity, or functionality.
+
+**Before:** Default cacheExtent (~250px) and keepAlives enabled → potential higher memory for long lists.
+**After:** Tuned cacheExtent + no keepAlives for better efficiency.
+
+**Measurement recommendation:** Use Android Studio Memory/CPU profiler or `flutter run --profile` while scrolling a long generated text in ZenContextReader. Compare RSS and frame times before/after.
+
+All prior optimizations (baseline profiles, R8, WorkManager cache trim, ImageCache limits, deferred loading) remain intact. Security posture unchanged.
