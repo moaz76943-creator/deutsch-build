@@ -101,4 +101,13 @@ abstract final class AppGradients {
       Color(0xAA1F3C72),
     ],
   );
+
+  static const LinearGradient navBarGlassDark = LinearGradient(
+    begin: Alignment.topLeft,
+    end: Alignment.bottomRight,
+    colors: <Color>[
+      Color(0xCC1B1F25),
+      Color(0xAA12151A),
+    ],
+  );
 }
