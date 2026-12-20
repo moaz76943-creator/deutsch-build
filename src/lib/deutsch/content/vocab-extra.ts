@@ -8494,4 +8494,332 @@ export const vocabExtra = [
     example: 'Die Banane ist gelb.',
     exampleAr: 'الموزة صفراء.'
   }
+  {
+    id: 'v-extra-1275',
+    type: 'verb',
+    infinitive: 'dauern',
+    arabic: 'يدوم / يستمر',
+    conjugation: {
+      ich: 'dauere',
+      du: 'dauerst',
+      er: 'dauert',
+      wir: 'dauern',
+      ihr: 'dauert',
+      sie_pl: 'dauern',
+      präteritum: 'dauerte',
+      perfekt: 'hat gedauert',
+      aux: 'haben'
+    },
+    example: 'Der Film dauert zwei Stunden.',
+    exampleAr: 'الفيلم يدوم ساعتين.'
+  },
+  {
+    id: 'v-extra-1276',
+    type: 'verb',
+    infinitive: 'fehlen',
+    arabic: 'ينقص / يغيب',
+    conjugation: {
+      ich: 'fehle',
+      du: 'fehlst',
+      er: 'fehlt',
+      wir: 'fehlen',
+      ihr: 'fehlt',
+      sie_pl: 'fehlen',
+      präteritum: 'fehlte',
+      perfekt: 'hat gefehlt',
+      aux: 'haben'
+    },
+    example: 'Mir fehlt die Zeit.',
+    exampleAr: 'ينقصني الوقت.'
+  },
+  {
+    id: 'v-extra-1277',
+    type: 'verb',
+    infinitive: 'gehören',
+    arabic: 'ينتمي / يعود إلى',
+    conjugation: {
+      ich: 'gehöre',
+      du: 'gehörst',
+      er: 'gehört',
+      wir: 'gehören',
+      ihr: 'gehört',
+      sie_pl: 'gehören',
+      präteritum: 'gehörte',
+      perfekt: 'hat gehört',
+      aux: 'haben'
+    },
+    example: 'Das Buch gehört mir.',
+    exampleAr: 'الكتاب يعود لي.'
+  },
+  {
+    id: 'v-extra-1278',
+    type: 'verb',
+    infinitive: 'kosten',
+    arabic: 'يكلف',
+    conjugation: {
+      ich: 'koste',
+      du: 'kostest',
+      er: 'kostet',
+      wir: 'kosten',
+      ihr: 'kostet',
+      sie_pl: 'kosten',
+      präteritum: 'kostete',
+      perfekt: 'hat gekostet',
+      aux: 'haben'
+    },
+    example: 'Was kostet das?',
+    exampleAr: 'كم يكلف هذا؟'
+  },
+  {
+    id: 'v-extra-1279',
+    type: 'verb',
+    infinitive: 'leben',
+    arabic: 'يعيش',
+    conjugation: {
+      ich: 'lebe',
+      du: 'lebst',
+      er: 'lebt',
+      wir: 'leben',
+      ihr: 'lebt',
+      sie_pl: 'leben',
+      präteritum: 'lebte',
+      perfekt: 'hat gelebt',
+      aux: 'haben'
+    },
+    example: 'Ich lebe in Berlin.',
+    exampleAr: 'أعيش في برلين.'
+  },
+  {
+    id: 'v-extra-1280',
+    type: 'verb',
+    infinitive: 'meinen',
+    arabic: 'يعني / يقصد / يعتقد',
+    conjugation: {
+      ich: 'meine',
+      du: 'meinst',
+      er: 'meint',
+      wir: 'meinen',
+      ihr: 'meint',
+      sie_pl: 'meinen',
+      präteritum: 'meinte',
+      perfekt: 'hat gemeint',
+      aux: 'haben'
+    },
+    example: 'Was meinst du damit?',
+    exampleAr: 'ماذا تقصد بذلك؟'
+  },
+  {
+    id: 'v-extra-1281',
+    type: 'verb',
+    infinitive: 'nennen',
+    arabic: 'يسمي / يدعو',
+    conjugation: {
+      ich: 'nenne',
+      du: 'nennst',
+      er: 'nennt',
+      wir: 'nennen',
+      ihr: 'nennt',
+      sie_pl: 'nennen',
+      präteritum: 'nannte',
+      perfekt: 'hat genannt',
+      aux: 'haben'
+    },
+    example: 'Wie nennst du dich?',
+    exampleAr: 'ماذا تسمي نفسك؟'
+  },
+  {
+    id: 'v-extra-1282',
+    type: 'verb',
+    infinitive: 'rufen',
+    arabic: 'ينادي / يصرخ',
+    conjugation: {
+      ich: 'rufe',
+      du: 'rufst',
+      er: 'ruft',
+      wir: 'rufen',
+      ihr: 'ruft',
+      sie_pl: 'rufen',
+      präteritum: 'rief',
+      perfekt: 'hat gerufen',
+      aux: 'haben'
+    },
+    example: 'Kannst du mich später rufen?',
+    exampleAr: 'هل يمكنك أن تناديني لاحقاً؟'
+  },
+  {
+    id: 'v-extra-1283',
+    type: 'verb',
+    infinitive: 'schmecken',
+    arabic: 'يذوق / طعمه',
+    conjugation: {
+      ich: 'schmecke',
+      du: 'schmeckst',
+      er: 'schmeckt',
+      wir: 'schmecken',
+      ihr: 'schmeckt',
+      sie_pl: 'schmecken',
+      präteritum: 'schmeckte',
+      perfekt: 'hat geschmeckt',
+      aux: 'haben'
+    },
+    example: 'Das Essen schmeckt sehr gut.',
+    exampleAr: 'الطعام طعمه جيد جداً.'
+  },
+  {
+    id: 'v-extra-1284',
+    type: 'verb',
+    infinitive: 'treffen',
+    arabic: 'يلتقي / يقابل',
+    conjugation: {
+      ich: 'treffe',
+      du: 'triffst',
+      er: 'trifft',
+      wir: 'treffen',
+      ihr: 'trefft',
+      sie_pl: 'treffen',
+      präteritum: 'traf',
+      perfekt: 'hat getroffen',
+      aux: 'haben'
+    },
+    example: 'Wir treffen uns um 15 Uhr.',
+    exampleAr: 'نلتقي في الساعة 3.'
+  },
+  {
+    id: 'v-extra-1285',
+    type: 'verb',
+    infinitive: 'tun',
+    arabic: 'يفعل / يقوم',
+    conjugation: {
+      ich: 'tue',
+      du: 'tust',
+      er: 'tut',
+      wir: 'tun',
+      ihr: 'tut',
+      sie_pl: 'tun',
+      präteritum: 'tat',
+      perfekt: 'hat getan',
+      aux: 'haben'
+    },
+    example: 'Was tust du am Wochenende?',
+    exampleAr: 'ماذا تفعل في عطلة نهاية الأسبوع؟'
+  },
+  {
+    id: 'v-extra-1286',
+    type: 'verb',
+    infinitive: 'verlieren',
+    arabic: 'يخسر / يفقد',
+    conjugation: {
+      ich: 'verliere',
+      du: 'verlierst',
+      er: 'verliert',
+      wir: 'verlieren',
+      ihr: 'verliert',
+      sie_pl: 'verlieren',
+      präteritum: 'verlor',
+      perfekt: 'hat verloren',
+      aux: 'haben'
+    },
+    example: 'Ich habe meinen Schlüssel verloren.',
+    exampleAr: 'فقدت مفتاحي.'
+  },
+  {
+    id: 'v-extra-1287',
+    type: 'noun',
+    word: 'Obst',
+    article: 'das',
+    plural: 'Obstsorten',
+    arabic: 'الفاكهة',
+    example: 'Ich esse gerne Obst.',
+    exampleAr: 'أحب أكل الفاكهة.'
+  },
+  {
+    id: 'v-extra-1288',
+    type: 'noun',
+    word: 'Fleisch',
+    article: 'das',
+    plural: 'Fleischsorten',
+    arabic: 'اللحم',
+    example: 'Das Fleisch ist frisch.',
+    exampleAr: 'اللحم طازج.'
+  },
+  {
+    id: 'v-extra-1289',
+    type: 'noun',
+    word: 'Reis',
+    article: 'der',
+    plural: 'Reissorten',
+    arabic: 'الأرز',
+    example: 'Wir essen Reis mit Gemüse.',
+    exampleAr: 'نأكل الأرز مع الخضار.'
+  },
+  {
+    id: 'v-extra-1290',
+    type: 'noun',
+    word: 'Gurke',
+    article: 'die',
+    plural: 'Gurken',
+    arabic: 'الخيار',
+    example: 'Die Gurke ist grün und knackig.',
+    exampleAr: 'الخيار أخضر ومقرمش.'
+  },
+  {
+    id: 'v-extra-1291',
+    type: 'noun',
+    word: 'Zwiebel',
+    article: 'die',
+    plural: 'Zwiebeln',
+    arabic: 'البصل',
+    example: 'Die Zwiebel macht mich weinen.',
+    exampleAr: 'البصل يجعلني أبكي.'
+  },
+  {
+    id: 'v-extra-1292',
+    type: 'noun',
+    word: 'Salz',
+    article: 'das',
+    plural: 'Salze',
+    arabic: 'الملح',
+    example: 'Bitte gib mir das Salz.',
+    exampleAr: 'من فضلك أعطني الملح.'
+  },
+  {
+    id: 'v-extra-1293',
+    type: 'noun',
+    word: 'Zucker',
+    article: 'der',
+    plural: 'Zucker',
+    arabic: 'السكر',
+    example: 'Ich nehme keinen Zucker im Kaffee.',
+    exampleAr: 'لا آخذ سكراً في القهوة.'
+  },
+  {
+    id: 'v-extra-1294',
+    type: 'noun',
+    word: 'Öl',
+    article: 'das',
+    plural: 'Öle',
+    arabic: 'الزيت',
+    example: 'Das Öl ist für den Salat.',
+    exampleAr: 'الزيت للسلطة.'
+  },
+  {
+    id: 'v-extra-1295',
+    type: 'noun',
+    word: 'Butter',
+    article: 'die',
+    plural: 'Butter',
+    arabic: 'الزبدة',
+    example: 'Die Butter ist im Kühlschrank.',
+    exampleAr: 'الزبدة في الثلاجة.'
+  },
+  {
+    id: 'v-extra-1296',
+    type: 'noun',
+    word: 'Messer',
+    article: 'das',
+    plural: 'Messer',
+    arabic: 'السكين',
+    example: 'Das Messer ist scharf.',
+    exampleAr: 'السكين حاد.'
+  }
 ];
