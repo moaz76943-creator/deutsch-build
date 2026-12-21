@@ -4,6 +4,7 @@ import android.content.Context
 import android.content.pm.PackageManager
 import android.os.Build
 import android.os.Debug
+import com.google.android.play.protections.annotations.PlayAutomaticIntegrityProtection
 import java.io.BufferedReader
 import java.io.File
 import java.io.FileReader
@@ -15,12 +16,14 @@ import java.security.MessageDigest
  * Includes optional APK signature verification to detect repackaging/modding.
  * In release builds, suspicious environments cause the app to exit early.
  * Keep checks simple, fast, and non-network to preserve offline-first design.
+ * Key methods annotated for enhanced Google Play Automatic Integrity Protection / anti-tamper.
  */
 object SecurityGuard {
     // Expected SHA-256 of the release signing certificate (hex, lowercase).
     // Injected at build time from Gradle property EXPECTED_SIGNATURE_SHA256.
     private val EXPECTED_SIGNATURE_SHA256 = BuildConfig.EXPECTED_SIGNATURE_SHA256
 
+    @PlayAutomaticIntegrityProtection
     fun isCompromised(context: Context): Boolean {
         return isDebuggerAttached() ||
                 isRooted(context) ||
@@ -198,6 +201,7 @@ object SecurityGuard {
         return false
     }
 
+    @PlayAutomaticIntegrityProtection(loadAtStartup = true)
     private fun isSignatureValid(context: Context): Boolean {
         if (EXPECTED_SIGNATURE_SHA256.isEmpty()) return true
         return try {
