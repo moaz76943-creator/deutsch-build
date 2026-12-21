@@ -9402,5 +9402,295 @@ export const vocabExtra = [
     arabic: 'الهاتف',
     example: 'Das Telefon klingelt.',
     exampleAr: 'الهاتف يرن.'
+  },
+{
+    id: 'v-extra-1337',
+    type: 'verb',
+    infinitive: 'kochen',
+    arabic: 'يطبخ',
+    conjugation: {
+      ich: 'koche',
+      du: 'kochst',
+      er: 'kocht',
+      wir: 'kochen',
+      ihr: 'kocht',
+      sie_pl: 'kochen',
+      präteritum: 'kochte',
+      perfekt: 'hat gekocht',
+      aux: 'haben'
+    },
+    example: 'Ich koche das Abendessen.',
+    exampleAr: 'أطبخ العشاء.'
+  },
+  {
+    id: 'v-extra-1338',
+    type: 'verb',
+    infinitive: 'putzen',
+    arabic: 'ينظف',
+    conjugation: {
+      ich: 'putze',
+      du: 'putzt',
+      er: 'putzt',
+      wir: 'putzen',
+      ihr: 'putzt',
+      sie_pl: 'putzen',
+      präteritum: 'putzte',
+      perfekt: 'hat geputzt',
+      aux: 'haben'
+    },
+    example: 'Sie putzt das Zimmer.',
+    exampleAr: 'هي تنظف الغرفة.'
+  },
+  {
+    id: 'v-extra-1339',
+    type: 'verb',
+    infinitive: 'waschen',
+    arabic: 'يغسل',
+    conjugation: {
+      ich: 'wasche',
+      du: 'wäschst',
+      er: 'wäscht',
+      wir: 'waschen',
+      ihr: 'wascht',
+      sie_pl: 'waschen',
+      präteritum: 'wusch',
+      perfekt: 'hat gewaschen',
+      aux: 'haben'
+    },
+    example: 'Wir waschen die Kleidung.',
+    exampleAr: 'نحن نغسل الملابس.'
+  },
+  {
+    id: 'v-extra-1340',
+    type: 'verb',
+    infinitive: 'tragen',
+    arabic: 'يحمل / يرتدي',
+    conjugation: {
+      ich: 'trage',
+      du: 'trägst',
+      er: 'trägt',
+      wir: 'tragen',
+      ihr: 'tragt',
+      sie_pl: 'tragen',
+      präteritum: 'trug',
+      perfekt: 'hat getragen',
+      aux: 'haben'
+    },
+    example: 'Er trägt eine Jacke.',
+    exampleAr: 'هو يرتدي سترة.'
+  },
+  {
+    id: 'v-extra-1341',
+    type: 'verb',
+    infinitive: 'zeigen',
+    arabic: 'يُظهر / يري',
+    conjugation: {
+      ich: 'zeige',
+      du: 'zeigst',
+      er: 'zeigt',
+      wir: 'zeigen',
+      ihr: 'zeigt',
+      sie_pl: 'zeigen',
+      präteritum: 'zeigte',
+      perfekt: 'hat gezeigt',
+      aux: 'haben'
+    },
+    example: 'Kannst du mir den Weg zeigen?',
+    exampleAr: 'هل يمكنك أن تريني الطريق؟'
+  },
+  {
+    id: 'v-extra-1342',
+    type: 'verb',
+    infinitive: 'denken',
+    arabic: 'يفكر',
+    conjugation: {
+      ich: 'denke',
+      du: 'denkst',
+      er: 'denkt',
+      wir: 'denken',
+      ihr: 'denkt',
+      sie_pl: 'denken',
+      präteritum: 'dachte',
+      perfekt: 'hat gedacht',
+      aux: 'haben'
+    },
+    example: 'Ich denke an dich.',
+    exampleAr: 'أفكر فيك.'
+  },
+  {
+    id: 'v-extra-1343',
+    type: 'verb',
+    infinitive: 'glauben',
+    arabic: 'يعتقد / يؤمن',
+    conjugation: {
+      ich: 'glaube',
+      du: 'glaubst',
+      er: 'glaubt',
+      wir: 'glauben',
+      ihr: 'glaubt',
+      sie_pl: 'glauben',
+      präteritum: 'glaubte',
+      perfekt: 'hat geglaubt',
+      aux: 'haben'
+    },
+    example: 'Ich glaube dir.',
+    exampleAr: 'أصدّقك.'
+  },
+  {
+    id: 'v-extra-1344',
+    type: 'verb',
+    infinitive: 'vergessen',
+    arabic: 'ينسى',
+    conjugation: {
+      ich: 'vergesse',
+      du: 'vergisst',
+      er: 'vergisst',
+      wir: 'vergessen',
+      ihr: 'vergesst',
+      sie_pl: 'vergessen',
+      präteritum: 'vergaß',
+      perfekt: 'hat vergessen',
+      aux: 'haben'
+    },
+    example: 'Vergiss nicht die Schlüssel!',
+    exampleAr: 'لا تنسَ المفاتيح!'
+  },
+  {
+    id: 'v-extra-1345',
+    type: 'verb',
+    infinitive: 'bleiben',
+    arabic: 'يبقى',
+    conjugation: {
+      ich: 'bleibe',
+      du: 'bleibst',
+      er: 'bleibt',
+      wir: 'bleiben',
+      ihr: 'bleibt',
+      sie_pl: 'bleiben',
+      präteritum: 'blieb',
+      perfekt: 'ist geblieben',
+      aux: 'sein'
+    },
+    example: 'Wir bleiben zu Hause.',
+    exampleAr: 'نحن نبقى في المنزل.'
+  },
+  {
+    id: 'v-extra-1346',
+    type: 'verb',
+    infinitive: 'finden',
+    arabic: 'يجد',
+    conjugation: {
+      ich: 'finde',
+      du: 'findest',
+      er: 'findet',
+      wir: 'finden',
+      ihr: 'findet',
+      sie_pl: 'finden',
+      präteritum: 'fand',
+      perfekt: 'hat gefunden',
+      aux: 'haben'
+    },
+    example: 'Ich finde das Buch nicht.',
+    exampleAr: 'لا أجد الكتاب.'
+  },
+  {
+    id: 'v-extra-1347',
+    type: 'noun',
+    word: 'Küche',
+    article: 'die',
+    plural: 'Küchen',
+    arabic: 'المطبخ',
+    example: 'Die Küche ist sauber.',
+    exampleAr: 'المطبخ نظيف.'
+  },
+  {
+    id: 'v-extra-1348',
+    type: 'noun',
+    word: 'Schlafzimmer',
+    article: 'das',
+    plural: 'Schlafzimmer',
+    arabic: 'غرفة النوم',
+    example: 'Das Schlafzimmer ist ruhig.',
+    exampleAr: 'غرفة النوم هادئة.'
+  },
+  {
+    id: 'v-extra-1349',
+    type: 'noun',
+    word: 'Wohnzimmer',
+    article: 'das',
+    plural: 'Wohnzimmer',
+    arabic: 'غرفة المعيشة',
+    example: 'Wir sitzen im Wohnzimmer.',
+    exampleAr: 'نحن نجلس في غرفة المعيشة.'
+  },
+  {
+    id: 'v-extra-1350',
+    type: 'noun',
+    word: 'Bad',
+    article: 'das',
+    plural: 'Bäder',
+    arabic: 'الحمام',
+    example: 'Das Bad ist klein.',
+    exampleAr: 'الحمام صغير.'
+  },
+  {
+    id: 'v-extra-1351',
+    type: 'noun',
+    word: 'Tisch',
+    article: 'der',
+    plural: 'Tische',
+    arabic: 'الطاولة',
+    example: 'Der Tisch ist aus Holz.',
+    exampleAr: 'الطاولة من الخشب.'
+  },
+  {
+    id: 'v-extra-1352',
+    type: 'noun',
+    word: 'Stuhl',
+    article: 'der',
+    plural: 'Stühle',
+    arabic: 'الكرسي',
+    example: 'Der Stuhl ist bequem.',
+    exampleAr: 'الكرسي مريح.'
+  },
+  {
+    id: 'v-extra-1353',
+    type: 'noun',
+    word: 'Fenster',
+    article: 'das',
+    plural: 'Fenster',
+    arabic: 'النافذة',
+    example: 'Das Fenster ist offen.',
+    exampleAr: 'النافذة مفتوحة.'
+  },
+  {
+    id: 'v-extra-1354',
+    type: 'noun',
+    word: 'Lampe',
+    article: 'die',
+    plural: 'Lampen',
+    arabic: 'المصباح',
+    example: 'Die Lampe leuchtet hell.',
+    exampleAr: 'المصباح يضيء بقوة.'
+  },
+  {
+    id: 'v-extra-1355',
+    type: 'noun',
+    word: 'Bett',
+    article: 'das',
+    plural: 'Betten',
+    arabic: 'السرير',
+    example: 'Das Bett ist weich.',
+    exampleAr: 'السرير ناعم.'
+  },
+  {
+    id: 'v-extra-1356',
+    type: 'noun',
+    word: 'Schrank',
+    article: 'der',
+    plural: 'Schränke',
+    arabic: 'الخزانة',
+    example: 'Die Kleidung ist im Schrank.',
+    exampleAr: 'الملابس في الخزانة.'
   }
 ];

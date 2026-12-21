@@ -1,6 +1,31 @@
 # DEVELOPMENT LOG — Deutsch بالعربي
 
 
+## Session: 2026-12-21 10:07 +03 (Hourly Grok Build)
+
+**Status:** COMPLETE  
+**Auth/DB:** OFF (unchanged)  
+**Tests:** PASS (`npm test` → 667 unique items, includes 'präteritum' and article 'der')
+
+### Actions
+1. Read AGENTS.md and project instructions. Confirmed Auth/DB remain OFF.
+2. Ran `npm test` — 647 unique IDs, PASS (no fails to fix).
+3. Added 20 new high-quality A1/A2 items (`v-extra-1337` to `v-extra-1356`):
+   - 10 verbs with full conjugation (ich/du/er/wir/ihr/sie_pl + Präteritum + Perfekt + aux): kochen, putzen, waschen, tragen, zeigen, denken, glauben, vergessen, bleiben (sein), finden.
+   - 10 nouns with correct der/die/das + plural + natural German example + Arabic translation: Küche, Schlafzimmer, Wohnzimmer, Bad, Tisch, Stuhl, Fenster, Lampe, Bett, Schrank.
+4. No duplicate IDs. No automatic deletion of similar items.
+5. Re-ran tests: 667 unique IDs, PASS.
+6. No crashes. Content correctness prioritized. Learning system remains intact.
+
+### Bug found & fixed
+- None. All tests green throughout.
+
+### Preview
+No active web preview process detected for this content-only change. Flutter/Android app remains the primary surface. Port state unchanged.
+
+**Evidence:** tests green, new IDs 1337-1356 present, 667 unique items.
+
+
 ## Session: 2026-12-20 08:05 +03 (Hourly Grok Build)
 
 **Status:** COMPLETE  
