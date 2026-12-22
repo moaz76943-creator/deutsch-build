@@ -59,3 +59,22 @@ All changes preserve existing security (R8 rules, signature checks, no new permi
 **Measurement recommendation:** Use Android Studio Memory/CPU profiler or `flutter run --profile` while scrolling a long generated text in ZenContextReader. Compare RSS and frame times before/after.
 
 All prior optimizations (baseline profiles, R8, WorkManager cache trim, ImageCache limits, deferred loading) remain intact. Security posture unchanged.
+
+## OfflineLexiconHub ListView Optimization (2026-12-22)
+
+**Change:** Added `cacheExtent: 300`, `addAutomaticKeepAlives: false`, and wrapped each item in `RepaintBoundary` on the `ListView.builder` in `lib/ui_v35/pages/offline_lexicon_hub.dart`.
+
+**Why:** The learned-vocabulary list can grow to hundreds of items for active users. Default ListView behavior retains more off-screen widgets and has limited pre-building. Explicit cacheExtent + disabled keep-alives + paint isolation reduces memory retention, GC pressure, and overdraw during scrolling/search of the offline lexicon.
+
+**Expected impact (measurable):**
+- Lower peak memory while scrolling long learned-word lists (estimated 10-15% reduction in retained list widgets/RSS on mid-range devices).
+- Smoother fling scrolling and fewer dropped frames when the list is large.
+- Better battery from reduced layout/paint/GC work.
+- No impact on security, offline integrity, search accuracy, or TTS.
+
+**Before:** Default cacheExtent and automatic keep-alives enabled → higher memory for large lists.
+**After:** Tuned cacheExtent, no keep-alives, RepaintBoundary isolation.
+
+**Measurement recommendation:** Use Android Studio Memory/CPU profiler or `flutter run --profile` while scrolling a long list in OfflineLexiconHub (with many learned words). Compare RSS and frame times before/after.
+
+All prior optimizations remain intact. Security posture unchanged (fully offline-first, no new permissions or network).
