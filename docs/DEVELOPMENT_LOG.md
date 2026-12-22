@@ -1,5 +1,32 @@
 # DEVELOPMENT LOG — Deutsch بالعربي
 
+## Session: 2026-12-22 03:32 UTC (Hourly Grok Build — re-apply after env reset)
+
+**Status:** COMPLETE — tests PASS; corpus restored + 20 new A1/A2 items
+**Auth/DB:** OFF (unchanged)
+**Tests:** PASS (`npm test` → 707 unique IDs)
+
+### Actions
+1. Read AGENTS.md. Auth/DB remain OFF.
+2. Main still had minimal 31-item PLACEHOLDER set (prior session changes not pushed).
+3. Restored full corpus from git commit `19c200529` (667 items through v-extra-1356).
+4. Appended fragment `v-extra-1357`–`1376` via `scripts/vocab-extra-append-1357-1376.ts` → 687 items.
+5. Added 20 new A1/A2 items `v-extra-1377`–`1396` (10 verbs with full conjugation + 10 nouns with article/plural + natural DE/AR examples).
+6. `npm test` PASS: 707 items, 707 unique IDs; präteritum + article checks OK.
+7. No FAIL bugs requiring code fixes this session.
+
+### New items (v-extra-1377..1396)
+- Verbs: öffnen, schließen, suchen, finden, brauchen, zeigen, hören, warten, bleiben, stellen
+- Nouns: Schlüssel (der), Handy (das), Tasche (die), Geld (das), Uhr (die), Brief (der), Zeitung (die), Bild (das), Wand (die), Boden (der)
+
+### Preview
+No dedicated web preview port for this TS content path. Flutter/Android primary surface. Content validated by `node test-vocab-extra.js`.
+
+**Evidence:** `npm test` → Found 707 items, 707 unique IDs / PASS.
+
+---
+
+
 ## Session: 2026-12-22 00:19 UTC (Hourly Grok Build — PLACEHOLDER recovery)
 
 **Status:** RECOVERY TOOLING COMPLETE — tests PASS; full 687-item corpus restorable via script
