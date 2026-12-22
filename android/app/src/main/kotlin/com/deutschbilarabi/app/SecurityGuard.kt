@@ -8,15 +8,18 @@ import com.google.android.play.protections.annotations.PlayAutomaticIntegrityPro
 import java.io.BufferedReader
 import java.io.File
 import java.io.FileReader
+import java.net.InetSocketAddress
+import java.net.Socket
 import java.security.MessageDigest
 
 /**
  * Lightweight runtime integrity checks suitable for Google Play offline apps.
- * Detects common root indicators, Magisk, attached debuggers, emulators, basic Frida, and Xposed.
+ * Detects common root indicators, Magisk, attached debuggers, emulators, advanced Frida, and Xposed.
  * Includes optional APK signature verification to detect repackaging/modding.
  * In release builds, suspicious environments cause the app to exit early.
  * Keep checks simple, fast, and non-network to preserve offline-first design.
  * Key methods annotated for enhanced Google Play Automatic Integrity Protection / anti-tamper.
+ * Enhanced Frida detection: default port 27042, process names, maps, pipes, unix sockets.
  */
 object SecurityGuard {
     // Expected SHA-256 of the release signing certificate (hex, lowercase).
@@ -153,6 +156,7 @@ object SecurityGuard {
     }
 
     private fun isFridaDetected(): Boolean {
+        // 1. Common Frida paths / gadgets
         val fridaPaths = arrayOf(
             "/data/local/tmp/frida-server",
             "/data/local/tmp/re.frida.server",
@@ -165,10 +169,14 @@ object SecurityGuard {
         for (path in fridaPaths) {
             if (File(path).exists()) return true
         }
+
+        // 2. Memory maps
         try {
             val maps = File("/proc/self/maps").readText()
             if (maps.contains("frida") || maps.contains("gum-js-loop") || maps.contains("frida-agent") || maps.contains("gadget")) return true
         } catch (_: Exception) {}
+
+        // 3. Pipes and unix sockets
         val pipes = arrayOf("/data/local/tmp/frida-pipe", "/data/local/tmp/re.frida.server/pipe", "/tmp/frida-")
         for (pipe in pipes) {
             if (File(pipe).exists()) return true
@@ -177,6 +185,30 @@ object SecurityGuard {
             val unix = File("/proc/net/unix").readText()
             if (unix.contains("frida") || unix.contains("re.frida")) return true
         } catch (_: Exception) {}
+
+        // 4. Default Frida port (27042) on localhost — quick non-blocking check
+        try {
+            Socket().use { socket ->
+                socket.connect(InetSocketAddress("127.0.0.1", 27042), 150)
+                return true
+            }
+        } catch (_: Exception) {}
+
+        // 5. Scan /proc for suspicious process names (frida-server, etc.)
+        try {
+            File("/proc").listFiles()?.forEach { procDir ->
+                if (procDir.isDirectory && procDir.name.all { it.isDigit() }) {
+                    val cmdline = File(procDir, "cmdline")
+                    if (cmdline.exists()) {
+                        val cmd = cmdline.readText().lowercase()
+                        if (cmd.contains("frida") || cmd.contains("frida-server") || cmd.contains("frida-agent")) {
+                            return true
+                        }
+                    }
+                }
+            }
+        } catch (_: Exception) {}
+
         return false
     }
 
