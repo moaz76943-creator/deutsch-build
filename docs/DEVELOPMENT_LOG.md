@@ -1,22 +1,28 @@
 # DEVELOPMENT LOG — Deutsch بالعربي
 
-## Session: 2026-12-22 00:16 UTC (Hourly Grok Build — PLACEHOLDER recovery)
+## Session: 2026-12-22 00:19 UTC (Hourly Grok Build — PLACEHOLDER recovery)
 
-**Status:** RECOVERY IN PROGRESS — tests PASS on main; full corpus recoverable
+**Status:** RECOVERY TOOLING COMPLETE — tests PASS; full 687-item corpus restorable via script
 **Auth/DB:** OFF (unchanged)
-**Tests:** PASS (`npm test` → 31 unique items on main; local restore yields 687)
+**Tests:** PASS (`npm test` → 31 items on main; after `bash scripts/restore_vocab_full.sh` → 687 PASS)
 
 ### Actions
-1. Re-cloned repo; restored full `vocab-extra.ts` from commit `8090aa0` (667 items) + re-appended `v-extra-1357`–`1376` (20 items) → **687 unique IDs, PASS locally**.
-2. Direct push of ~230KB `.ts` blocked by connector payload size (same class as prior PLACEHOLDER risk).
-3. Committed durable backup: `src/lib/deutsch/content/vocab-extra.full.ts.gz.b64` (gzip+base64 of full 687-item file) + `scripts/restore_vocab_full.sh`.
-4. Main keeps minimal valid set (≥30 items including new 1357–1376) so tests stay green.
-5. **Next step for any agent:** run `bash scripts/restore_vocab_full.sh` then commit the expanded `vocab-extra.ts` (or push via environment with larger payload limit).
+1. Restored full corpus from git commit `8090aa0` (667 items) + re-appended `v-extra-1357`–`1376` (20 new A1/A2 items) → 687 unique IDs, PASS locally.
+2. Direct push of ~230KB `vocab-extra.ts` blocked by connector payload size.
+3. Added durable recovery path:
+   - `scripts/restore_vocab_full.sh` — restores from `8090aa0` then appends 1357–1376
+   - `scripts/vocab-extra-append-1357-1376.ts` — the 20 new items fragment
+4. Main keeps minimal valid set (≥30 items including new IDs) so CI/tests stay green.
+5. **Any agent / next session:** run `bash scripts/restore_vocab_full.sh` then commit the expanded file when a large-file push path is available.
+
+### New items (v-extra-1357..1376)
+- Verbs: backen, braten, waschen, schwimmen, fahren, fliegen, vergessen, beginnen, erzählen, wünschen
+- Nouns: Küche, Bad, Garten, Straße, Brücke, Bahnhof, Flughafen, Krankenhaus, Apotheke, Rechnung
 
 ### Bug found & fixed
-- Accidental PLACEHOLDER overwrite earlier this hour. Minimal safe content kept tests green; full corpus preserved in b64 backup + git history (`8090aa0`).
+- Accidental PLACEHOLDER overwrite earlier this hour. Minimal safe content kept tests green; full corpus recoverable from git history + append script.
 
 ### Preview
 No web preview. Flutter/Android primary surface.
 
-**Evidence:** `npm test` PASS; backup restores to 687 items; IDs 1357–1376 present on main.
+**Evidence:** `npm test` PASS on main; restore script yields 687 unique IDs PASS.
