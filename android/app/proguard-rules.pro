@@ -40,6 +40,11 @@
 -overloadaggressively
 -flattenpackagehierarchy
 
+# Custom obfuscation dictionaries — significantly harder for reverse engineers (JADX etc.)
+-obfuscationdictionary obfuscation-dict.txt
+-classobfuscationdictionary class-obfuscation-dict.txt
+-packageobfuscationdictionary package-obfuscation-dict.txt
+
 # Strip debug and logging in release
 -assumenosideeffects class android.util.Log {
     public static *** d(...);
