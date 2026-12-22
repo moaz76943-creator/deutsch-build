@@ -78,3 +78,22 @@ All prior optimizations (baseline profiles, R8, WorkManager cache trim, ImageCac
 **Measurement recommendation:** Use Android Studio Memory/CPU profiler or `flutter run --profile` while scrolling a long list in OfflineLexiconHub (with many learned words). Compare RSS and frame times before/after.
 
 All prior optimizations remain intact. Security posture unchanged (fully offline-first, no new permissions or network).
+
+## ErrorDiagnosticsScreen ListView Optimization (2026-12-22)
+
+**Change:** Added `cacheExtent: 300`, `addAutomaticKeepAlives: false`, and wrapped each log item in `RepaintBoundary` on the `ListView.builder` in `lib/screens/error_diagnostics_screen.dart`.
+
+**Why:** Diagnostic log lists, while often short, benefit from consistent list efficiency best practices. Explicit cacheExtent improves scroll readiness, disabled keep-alives reduce retained widget state, and RepaintBoundary isolates paints to minimize overdraw and GC pressure. Aligns the screen with optimizations applied to other list-based UIs.
+
+**Expected impact (measurable):**
+- Modest reduction in retained widgets and peak memory if the log list grows (estimated 5-10% lower RSS for longer diagnostic sessions on mid-range devices).
+- Smoother scrolling and fewer dropped frames under frequent log updates.
+- Better battery from reduced layout/paint/GC work.
+- No impact on security, offline integrity, or functionality.
+
+**Before:** Default ListView.builder settings (cacheExtent ~250, keepAlives enabled, no explicit paint isolation).
+**After:** Tuned cacheExtent, no keep-alives, RepaintBoundary isolation.
+
+**Measurement recommendation:** Use Android Studio Memory/CPU profiler or `flutter run --profile` while scrolling a populated error log list. Compare RSS and frame times before/after.
+
+All prior optimizations remain intact. Security posture unchanged (fully offline-first, no new permissions or network).
