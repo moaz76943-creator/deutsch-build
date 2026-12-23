@@ -1316,4 +1316,295 @@ export const vocabExtra = [
     example: 'Die Tür ist geschlossen.',
     exampleAr: 'الباب مغلق.'
   }
+
+  {
+    id: 'v-extra-1457',
+    type: 'verb',
+    infinitive: 'sprechen',
+    arabic: 'يتكلم',
+    conjugation: {
+      ich: 'spreche',
+      du: 'sprichst',
+      er: 'spricht',
+      wir: 'sprechen',
+      ihr: 'sprecht',
+      sie_pl: 'sprechen',
+      präteritum: 'sprach',
+      perfekt: 'hat gesprochen',
+      aux: 'haben'
+    },
+    example: 'Ich spreche Deutsch mit meinen Freunden.',
+    exampleAr: 'أنا أتكلم الألمانية مع أصدقائي.'
+  },
+  {
+    id: 'v-extra-1458',
+    type: 'verb',
+    infinitive: 'hören',
+    arabic: 'يسمع / يستمع',
+    conjugation: {
+      ich: 'höre',
+      du: 'hörst',
+      er: 'hört',
+      wir: 'hören',
+      ihr: 'hört',
+      sie_pl: 'hören',
+      präteritum: 'hörte',
+      perfekt: 'hat gehört',
+      aux: 'haben'
+    },
+    example: 'Wir hören gerne Musik am Abend.',
+    exampleAr: 'نحن نستمع إلى الموسيقى مساءً بكل سرور.'
+  },
+  {
+    id: 'v-extra-1459',
+    type: 'verb',
+    infinitive: 'sehen',
+    arabic: 'يرى',
+    conjugation: {
+      ich: 'sehe',
+      du: 'siehst',
+      er: 'sieht',
+      wir: 'sehen',
+      ihr: 'seht',
+      sie_pl: 'sehen',
+      präteritum: 'sah',
+      perfekt: 'hat gesehen',
+      aux: 'haben'
+    },
+    example: 'Ich sehe einen schönen Film im Kino.',
+    exampleAr: 'أنا أشاهد فيلماً جميلاً في السينما.'
+  },
+  {
+    id: 'v-extra-1460',
+    type: 'verb',
+    infinitive: 'lesen',
+    arabic: 'يقرأ',
+    conjugation: {
+      ich: 'lese',
+      du: 'liest',
+      er: 'liest',
+      wir: 'lesen',
+      ihr: 'lest',
+      sie_pl: 'lesen',
+      präteritum: 'las',
+      perfekt: 'hat gelesen',
+      aux: 'haben'
+    },
+    example: 'Sie liest jeden Tag ein Buch.',
+    exampleAr: 'هي تقرأ كتاباً كل يوم.'
+  },
+  {
+    id: 'v-extra-1461',
+    type: 'verb',
+    infinitive: 'schreiben',
+    arabic: 'يكتب',
+    conjugation: {
+      ich: 'schreibe',
+      du: 'schreibst',
+      er: 'schreibt',
+      wir: 'schreiben',
+      ihr: 'schreibt',
+      sie_pl: 'schreiben',
+      präteritum: 'schrieb',
+      perfekt: 'hat geschrieben',
+      aux: 'haben'
+    },
+    example: 'Ich schreibe einen Brief an meine Familie.',
+    exampleAr: 'أنا أكتب رسالة إلى عائلتي.'
+  },
+  {
+    id: 'v-extra-1462',
+    type: 'verb',
+    infinitive: 'essen',
+    arabic: 'يأكل',
+    conjugation: {
+      ich: 'esse',
+      du: 'isst',
+      er: 'isst',
+      wir: 'essen',
+      ihr: 'esst',
+      sie_pl: 'essen',
+      präteritum: 'aß',
+      perfekt: 'hat gegessen',
+      aux: 'haben'
+    },
+    example: 'Wir essen zusammen zu Abend.',
+    exampleAr: 'نحن نأكل العشاء معاً.'
+  },
+  {
+    id: 'v-extra-1463',
+    type: 'verb',
+    infinitive: 'trinken',
+    arabic: 'يشرب',
+    conjugation: {
+      ich: 'trinke',
+      du: 'trinkst',
+      er: 'trinkt',
+      wir: 'trinken',
+      ihr: 'trinkt',
+      sie_pl: 'trinken',
+      präteritum: 'trank',
+      perfekt: 'hat getrunken',
+      aux: 'haben'
+    },
+    example: 'Ich trinke jeden Morgen Kaffee.',
+    exampleAr: 'أنا أشرب القهوة كل صباح.'
+  },
+  {
+    id: 'v-extra-1464',
+    type: 'verb',
+    infinitive: 'schlafen',
+    arabic: 'ينام',
+    conjugation: {
+      ich: 'schlafe',
+      du: 'schläfst',
+      er: 'schläft',
+      wir: 'schlafen',
+      ihr: 'schlaft',
+      sie_pl: 'schlafen',
+      präteritum: 'schlief',
+      perfekt: 'hat geschlafen',
+      aux: 'haben'
+    },
+    example: 'Das Kind schläft schon seit einer Stunde.',
+    exampleAr: 'الطفل نائم منذ ساعة.'
+  },
+  {
+    id: 'v-extra-1465',
+    type: 'verb',
+    infinitive: 'kaufen',
+    arabic: 'يشتري',
+    conjugation: {
+      ich: 'kaufe',
+      du: 'kaufst',
+      er: 'kauft',
+      wir: 'kaufen',
+      ihr: 'kauft',
+      sie_pl: 'kaufen',
+      präteritum: 'kaufte',
+      perfekt: 'hat gekauft',
+      aux: 'haben'
+    },
+    example: 'Ich kaufe frisches Brot im Supermarkt.',
+    exampleAr: 'أنا أشتري خبزاً طازجاً من السوبرماركت.'
+  },
+  {
+    id: 'v-extra-1466',
+    type: 'verb',
+    infinitive: 'arbeiten',
+    arabic: 'يعمل',
+    conjugation: {
+      ich: 'arbeite',
+      du: 'arbeitest',
+      er: 'arbeitet',
+      wir: 'arbeiten',
+      ihr: 'arbeitet',
+      sie_pl: 'arbeiten',
+      präteritum: 'arbeitete',
+      perfekt: 'hat gearbeitet',
+      aux: 'haben'
+    },
+    example: 'Er arbeitet von Montag bis Freitag im Büro.',
+    exampleAr: 'هو يعمل من الاثنين إلى الجمعة في المكتب.'
+  },
+  {
+    id: 'v-extra-1467',
+    type: 'noun',
+    word: 'Buch',
+    article: 'das',
+    plural: 'Bücher',
+    arabic: 'الكتاب',
+    example: 'Das Buch liegt auf dem Tisch.',
+    exampleAr: 'الكتاب على الطاولة.'
+  },
+  {
+    id: 'v-extra-1468',
+    type: 'noun',
+    word: 'Haus',
+    article: 'das',
+    plural: 'Häuser',
+    arabic: 'البيت / المنزل',
+    example: 'Unser Haus ist groß und schön.',
+    exampleAr: 'بيتنا كبير وجميل.'
+  },
+  {
+    id: 'v-extra-1469',
+    type: 'noun',
+    word: 'Auto',
+    article: 'das',
+    plural: 'Autos',
+    arabic: 'السيارة',
+    example: 'Das Auto ist rot und neu.',
+    exampleAr: 'السيارة حمراء وجديدة.'
+  },
+  {
+    id: 'v-extra-1470',
+    type: 'noun',
+    word: 'Stadt',
+    article: 'die',
+    plural: 'Städte',
+    arabic: 'المدينة',
+    example: 'Berlin ist eine große Stadt in Deutschland.',
+    exampleAr: 'برلين مدينة كبيرة في ألمانيا.'
+  },
+  {
+    id: 'v-extra-1471',
+    type: 'noun',
+    word: 'Land',
+    article: 'das',
+    plural: 'Länder',
+    arabic: 'البلد',
+    example: 'Deutschland ist ein schönes Land.',
+    exampleAr: 'ألمانيا بلد جميل.'
+  },
+  {
+    id: 'v-extra-1472',
+    type: 'noun',
+    word: 'Freund',
+    article: 'der',
+    plural: 'Freunde',
+    arabic: 'الصديق',
+    example: 'Mein Freund kommt heute Abend zu Besuch.',
+    exampleAr: 'صديقي يأتي لزيارتنا هذا المساء.'
+  },
+  {
+    id: 'v-extra-1473',
+    type: 'noun',
+    word: 'Familie',
+    article: 'die',
+    plural: 'Familien',
+    arabic: 'العائلة',
+    example: 'Meine Familie wohnt in Kairo.',
+    exampleAr: 'عائلتي تسكن في القاهرة.'
+  },
+  {
+    id: 'v-extra-1474',
+    type: 'noun',
+    word: 'Schule',
+    article: 'die',
+    plural: 'Schulen',
+    arabic: 'المدرسة',
+    example: 'Die Schule beginnt um acht Uhr.',
+    exampleAr: 'المدرسة تبدأ في الساعة الثامنة.'
+  },
+  {
+    id: 'v-extra-1475',
+    type: 'noun',
+    word: 'Arbeit',
+    article: 'die',
+    plural: 'Arbeiten',
+    arabic: 'العمل',
+    example: 'Die Arbeit macht mir Spaß.',
+    exampleAr: 'العمل يمتعني.'
+  },
+  {
+    id: 'v-extra-1476',
+    type: 'noun',
+    word: 'Zeit',
+    article: 'die',
+    plural: 'Zeiten',
+    arabic: 'الوقت',
+    example: 'Ich habe keine Zeit heute.',
+    exampleAr: 'ليس لدي وقت اليوم.'
+  }
 ];
