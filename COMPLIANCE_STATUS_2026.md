@@ -1,4 +1,4 @@
-# Compliance Status — December 22, 2026
+# Compliance Status — December 23, 2026
 
 **App:** Deutsch بالعربي (com.deutschbilarabi.app)
 **Status:** Production-ready for Google Play
@@ -20,7 +20,7 @@
 - minifyEnabled + shrinkResources + ProGuard in release (supports upcoming DEX optimization thresholds)
 - allowBackup=false, usesCleartextTraffic=false, dataExtractionRules configured (full exclude for cloud-backup and device-transfer)
 - FLAG_SECURE on sensitive screens (debug-only exception)
-- Signature verification via BuildConfig.EXPECTED_SIGNATURE_SHA256 when set
+- Signature verification via BuildConfig.EXPECTED_SIGNATURE_SHA256 **now mandatory for release builds** (Gradle fails if unset when a release task is requested)
 - Local SecurityGuard: root/Magisk/Frida/Xposed/emulator/debugger checks + signature validation (no network-dependent Play Integrity APIs)
 - Play Automatic Integrity Protection annotation kept in ProGuard rules
 
@@ -32,7 +32,7 @@
 
 ## Android Developer Verification
 - Effective September 30, 2026: Apps must be registered to a verified developer. Enforcement active in Brazil, Indonesia, Singapore, and Thailand on certified devices; global rollout planned for 2027 (starting January 2027 with major stores including Google Play).
-- **Post-deadline action (as of Dec 22, 2026):** The September 30 registration deadline has passed. Confirm package registration status for com.deutschbilarabi.app immediately in Play Console Home page. Unregistered packages risk global removal from Google Play and install blocks on certified devices in the initial enforcement regions.
+- **Post-deadline action (as of Dec 23, 2026):** The September 30 registration deadline has passed. Confirm package registration status for com.deutschbilarabi.app immediately in Play Console Home page. Unregistered packages risk global removal from Google Play and install blocks on certified devices in the initial enforcement regions.
 - For Google Play apps using Play App Signing, 99% are auto-registered based on the signing key held by Google. Identity verification is already satisfied via the existing Play developer account.
 - If the package is not shown as registered, complete the manual registration flow in Play Console (upload signed APK or follow the claim process). Also register any distribution outside Play if needed for the Android Developer Console.
 - Global expansion begins January 2027 in partnership with major stores; continue monitoring Play Console for any new registration requirements.
@@ -52,5 +52,6 @@
 - On Android 16 devices, verify UI does not overlap system bars due to enforced edge-to-edge.
 - **Priority:** Confirm Play Console shows package registered under Android developer verification (post-Sept 30 deadline).
 - Monitor Play Console for any new technical quality warnings related to memory or DEX size starting February 15, 2027, and for developer verification global rollout beginning January 2027.
+- When building a release, set EXPECTED_SIGNATURE_SHA256 (now enforced by Gradle) so the anti-repackaging check is active.
 
-Verified against official Google Play / Android Developers documentation as of December 22, 2026. One compliance improvement applied: refreshed status date, confirmed global developer verification rollout starting January 2027 with major stores, and added monitoring note for the expansion.
+Verified against official Google Play / Android Developers documentation as of December 23, 2026. One compliance improvement applied: made EXPECTED_SIGNATURE_SHA256 mandatory for release builds to strengthen integrity protection against repackaging.
