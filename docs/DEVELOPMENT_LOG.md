@@ -1,5 +1,31 @@
 # DEVELOPMENT LOG — Deutsch بالعربي
 
+## Session: 2026-12-23 05:05 UTC+3 (Hourly Grok Build)
+
+**Status:** COMPLETE — tests PASS; +20 A1/A2 items
+**Auth/DB:** OFF (unchanged)
+**Tests:** PASS (`npm test` → Found 71 items, 71 unique IDs)
+
+### Actions
+1. Read AGENTS.md. Auth/DB remain OFF.
+2. Cloned `moaz76943-creator/deutsch-build`; ran `npm test` — baseline PASS (51 items).
+3. Added 20 new A1/A2 items in `src/lib/deutsch/content/vocab-extra.ts` (ids `v-extra-1417`–`v-extra-1436`):
+   - Verbs (full conjugation ich/du/er/wir/ihr/sie_pl + Präteritum + Perfekt + aux): geben, nehmen, bringen, denken, glauben, tragen, laufen, stehen, liegen, setzen
+   - Nouns (article + plural + natural DE/AR examples): Apfel (der), Banane (die), Wasser (das), Saft (der), Zucker (der), Salz (das), Butter (die), Ei (das), Fisch (der), Kartoffel (die)
+4. No FAIL bugs requiring code fixes this session.
+5. `npm test` PASS after append. No dedicated web preview port for this TS content path.
+
+### New items (v-extra-1417..1436)
+- Verbs: geben, nehmen, bringen, denken, glauben, tragen, laufen, stehen, liegen, setzen
+- Nouns: Apfel, Banane, Wasser, Saft, Zucker, Salz, Butter, Ei, Fisch, Kartoffel
+
+### Preview
+No dedicated web preview port for this TS content path. Flutter/Android primary surface. Content validated by `node test-vocab-extra.js`.
+
+**Evidence:** `npm test` → Found 71 items, 71 unique IDs / PASS.
+
+---
+
 ## Session: 2026-12-22 03:32 UTC (Hourly Grok Build — re-apply after env reset)
 
 **Status:** COMPLETE — tests PASS; corpus restored + 20 new A1/A2 items

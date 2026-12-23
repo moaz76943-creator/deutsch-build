@@ -735,5 +735,295 @@ export const vocabExtra = [
     arabic: 'الخضار',
     example: 'Frisches Gemüse ist teuer.',
     exampleAr: 'الخضار الطازجة غالية.'
+  },
+  {
+    id: 'v-extra-1417',
+    type: 'verb',
+    infinitive: 'geben',
+    arabic: 'يعطي',
+    conjugation: {
+      ich: 'gebe',
+      du: 'gibst',
+      er: 'gibt',
+      wir: 'geben',
+      ihr: 'gebt',
+      sie_pl: 'geben',
+      präteritum: 'gab',
+      perfekt: 'hat gegeben',
+      aux: 'haben'
+    },
+    example: 'Ich gebe dir das Buch.',
+    exampleAr: 'أعطيك الكتاب.'
+  },
+  {
+    id: 'v-extra-1418',
+    type: 'verb',
+    infinitive: 'nehmen',
+    arabic: 'يأخذ',
+    conjugation: {
+      ich: 'nehme',
+      du: 'nimmst',
+      er: 'nimmt',
+      wir: 'nehmen',
+      ihr: 'nehmt',
+      sie_pl: 'nehmen',
+      präteritum: 'nahm',
+      perfekt: 'hat genommen',
+      aux: 'haben'
+    },
+    example: 'Er nimmt den Bus.',
+    exampleAr: 'هو يأخذ الحافلة.'
+  },
+  {
+    id: 'v-extra-1419',
+    type: 'verb',
+    infinitive: 'bringen',
+    arabic: 'يجلب',
+    conjugation: {
+      ich: 'bringe',
+      du: 'bringst',
+      er: 'bringt',
+      wir: 'bringen',
+      ihr: 'bringt',
+      sie_pl: 'bringen',
+      präteritum: 'brachte',
+      perfekt: 'hat gebracht',
+      aux: 'haben'
+    },
+    example: 'Sie bringt die Tasche.',
+    exampleAr: 'هي تجلب الحقيبة.'
+  },
+  {
+    id: 'v-extra-1420',
+    type: 'verb',
+    infinitive: 'denken',
+    arabic: 'يفكر',
+    conjugation: {
+      ich: 'denke',
+      du: 'denkst',
+      er: 'denkt',
+      wir: 'denken',
+      ihr: 'denkt',
+      sie_pl: 'denken',
+      präteritum: 'dachte',
+      perfekt: 'hat gedacht',
+      aux: 'haben'
+    },
+    example: 'Ich denke an dich.',
+    exampleAr: 'أفكر فيك.'
+  },
+  {
+    id: 'v-extra-1421',
+    type: 'verb',
+    infinitive: 'glauben',
+    arabic: 'يعتقد',
+    conjugation: {
+      ich: 'glaube',
+      du: 'glaubst',
+      er: 'glaubt',
+      wir: 'glauben',
+      ihr: 'glaubt',
+      sie_pl: 'glauben',
+      präteritum: 'glaubte',
+      perfekt: 'hat geglaubt',
+      aux: 'haben'
+    },
+    example: 'Wir glauben dir.',
+    exampleAr: 'نحن نصدقك.'
+  },
+  {
+    id: 'v-extra-1422',
+    type: 'verb',
+    infinitive: 'tragen',
+    arabic: 'يحمل / يرتدي',
+    conjugation: {
+      ich: 'trage',
+      du: 'trägst',
+      er: 'trägt',
+      wir: 'tragen',
+      ihr: 'tragt',
+      sie_pl: 'tragen',
+      präteritum: 'trug',
+      perfekt: 'hat getragen',
+      aux: 'haben'
+    },
+    example: 'Er trägt einen Mantel.',
+    exampleAr: 'هو يرتدي معطفًا.'
+  },
+  {
+    id: 'v-extra-1423',
+    type: 'verb',
+    infinitive: 'laufen',
+    arabic: 'يجري / يمشي',
+    conjugation: {
+      ich: 'laufe',
+      du: 'läufst',
+      er: 'läuft',
+      wir: 'laufen',
+      ihr: 'lauft',
+      sie_pl: 'laufen',
+      präteritum: 'lief',
+      perfekt: 'ist gelaufen',
+      aux: 'sein'
+    },
+    example: 'Die Kinder laufen im Park.',
+    exampleAr: 'الأطفال يجرون في الحديقة.'
+  },
+  {
+    id: 'v-extra-1424',
+    type: 'verb',
+    infinitive: 'stehen',
+    arabic: 'يقف',
+    conjugation: {
+      ich: 'stehe',
+      du: 'stehst',
+      er: 'steht',
+      wir: 'stehen',
+      ihr: 'steht',
+      sie_pl: 'stehen',
+      präteritum: 'stand',
+      perfekt: 'hat gestanden',
+      aux: 'haben'
+    },
+    example: 'Das Auto steht vor dem Haus.',
+    exampleAr: 'السيارة تقف أمام البيت.'
+  },
+  {
+    id: 'v-extra-1425',
+    type: 'verb',
+    infinitive: 'liegen',
+    arabic: 'يرقد / يقع',
+    conjugation: {
+      ich: 'liege',
+      du: 'liegst',
+      er: 'liegt',
+      wir: 'liegen',
+      ihr: 'liegt',
+      sie_pl: 'liegen',
+      präteritum: 'lag',
+      perfekt: 'hat gelegen',
+      aux: 'haben'
+    },
+    example: 'Das Buch liegt auf dem Tisch.',
+    exampleAr: 'الكتاب يرقد على الطاولة.'
+  },
+  {
+    id: 'v-extra-1426',
+    type: 'verb',
+    infinitive: 'setzen',
+    arabic: 'يضع / يجلس',
+    conjugation: {
+      ich: 'setze',
+      du: 'setzt',
+      er: 'setzt',
+      wir: 'setzen',
+      ihr: 'setzt',
+      sie_pl: 'setzen',
+      präteritum: 'setzte',
+      perfekt: 'hat gesetzt',
+      aux: 'haben'
+    },
+    example: 'Setz dich bitte.',
+    exampleAr: 'اجلس من فضلك.'
+  },
+  {
+    id: 'v-extra-1427',
+    type: 'noun',
+    word: 'Apfel',
+    article: 'der',
+    plural: 'Äpfel',
+    arabic: 'التفاحة',
+    example: 'Der Apfel ist rot.',
+    exampleAr: 'التفاحة حمراء.'
+  },
+  {
+    id: 'v-extra-1428',
+    type: 'noun',
+    word: 'Banane',
+    article: 'die',
+    plural: 'Bananen',
+    arabic: 'الموز',
+    example: 'Die Banane ist gelb.',
+    exampleAr: 'الموزة صفراء.'
+  },
+  {
+    id: 'v-extra-1429',
+    type: 'noun',
+    word: 'Wasser',
+    article: 'das',
+    plural: 'Wässer',
+    arabic: 'الماء',
+    example: 'Ich trinke Wasser.',
+    exampleAr: 'أشرب الماء.'
+  },
+  {
+    id: 'v-extra-1430',
+    type: 'noun',
+    word: 'Saft',
+    article: 'der',
+    plural: 'Säfte',
+    arabic: 'العصير',
+    example: 'Der Saft ist frisch.',
+    exampleAr: 'العصير طازج.'
+  },
+  {
+    id: 'v-extra-1431',
+    type: 'noun',
+    word: 'Zucker',
+    article: 'der',
+    plural: 'Zuckersorten',
+    arabic: 'السكر',
+    example: 'Der Zucker ist im Schrank.',
+    exampleAr: 'السكر في الخزانة.'
+  },
+  {
+    id: 'v-extra-1432',
+    type: 'noun',
+    word: 'Salz',
+    article: 'das',
+    plural: 'Salze',
+    arabic: 'الملح',
+    example: 'Das Salz ist auf dem Tisch.',
+    exampleAr: 'الملح على الطاولة.'
+  },
+  {
+    id: 'v-extra-1433',
+    type: 'noun',
+    word: 'Butter',
+    article: 'die',
+    plural: 'Butter',
+    arabic: 'الزبدة',
+    example: 'Die Butter ist im Kühlschrank.',
+    exampleAr: 'الزبدة في الثلاجة.'
+  },
+  {
+    id: 'v-extra-1434',
+    type: 'noun',
+    word: 'Ei',
+    article: 'das',
+    plural: 'Eier',
+    arabic: 'البيضة',
+    example: 'Das Ei ist hart.',
+    exampleAr: 'البيضة مسلوقة.'
+  },
+  {
+    id: 'v-extra-1435',
+    type: 'noun',
+    word: 'Fisch',
+    article: 'der',
+    plural: 'Fische',
+    arabic: 'السمك',
+    example: 'Der Fisch schwimmt im Wasser.',
+    exampleAr: 'السمكة تسبح في الماء.'
+  },
+  {
+    id: 'v-extra-1436',
+    type: 'noun',
+    word: 'Kartoffel',
+    article: 'die',
+    plural: 'Kartoffeln',
+    arabic: 'البطاطا',
+    example: 'Die Kartoffeln sind gekocht.',
+    exampleAr: 'البطاطس مطبوخة.'
   }
 ];
