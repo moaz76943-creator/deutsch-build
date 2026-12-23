@@ -100,7 +100,7 @@ export const vocabExtra = [
     id: 'v-extra-1361',
     type: 'verb',
     infinitive: 'fahren',
-    arabic: 'يقود / يسافر (بالمركبة)',
+    arabic: 'يقود / يسافر',
     conjugation: {
       ich: 'fahre',
       du: 'fährst',
@@ -112,8 +112,8 @@ export const vocabExtra = [
       perfekt: 'ist gefahren',
       aux: 'sein'
     },
-    example: 'Ich fahre mit dem Bus zur Arbeit.',
-    exampleAr: 'أذهب بالحافلة إلى العمل.'
+    example: 'Ich fahre nach Berlin.',
+    exampleAr: 'أسافر إلى برلين.'
   },
   {
     id: 'v-extra-1362',
@@ -131,8 +131,8 @@ export const vocabExtra = [
       perfekt: 'ist geflogen',
       aux: 'sein'
     },
-    example: 'Das Flugzeug fliegt nach Berlin.',
-    exampleAr: 'الطائرة تطير إلى برلين.'
+    example: 'Das Flugzeug fliegt nach München.',
+    exampleAr: 'الطائرة تطير إلى ميونخ.'
   },
   {
     id: 'v-extra-1363',
@@ -150,8 +150,8 @@ export const vocabExtra = [
       perfekt: 'hat vergessen',
       aux: 'haben'
     },
-    example: 'Ich vergesse oft meinen Schlüssel.',
-    exampleAr: 'أنسى مفتاحي كثيرًا.'
+    example: 'Ich vergesse den Schlüssel.',
+    exampleAr: 'أنسى المفتاح.'
   },
   {
     id: 'v-extra-1364',
@@ -170,7 +170,7 @@ export const vocabExtra = [
       aux: 'haben'
     },
     example: 'Der Unterricht beginnt um acht.',
-    exampleAr: 'يبدأ الدرس في الساعة الثامنة.'
+    exampleAr: 'يبدأ الدرس الساعة الثامنة.'
   },
   {
     id: 'v-extra-1365',
@@ -188,8 +188,8 @@ export const vocabExtra = [
       perfekt: 'hat erzählt',
       aux: 'haben'
     },
-    example: 'Er erzählt eine lustige Geschichte.',
-    exampleAr: 'هو يروي قصة مضحكة.'
+    example: 'Sie erzählt eine Geschichte.',
+    exampleAr: 'هي تروي قصة.'
   },
   {
     id: 'v-extra-1366',
@@ -207,8 +207,8 @@ export const vocabExtra = [
       perfekt: 'hat gewünscht',
       aux: 'haben'
     },
-    example: 'Ich wünsche dir alles Gute.',
-    exampleAr: 'أتمنى لك كل التوفيق.'
+    example: 'Ich wünsche dir viel Glück.',
+    exampleAr: 'أتمنى لك حظاً سعيداً.'
   },
   {
     id: 'v-extra-1367',
@@ -217,8 +217,8 @@ export const vocabExtra = [
     article: 'die',
     plural: 'Küchen',
     arabic: 'المطبخ',
-    example: 'Die Küche ist modern und hell.',
-    exampleAr: 'المطبخ حديث ومضيء.'
+    example: 'Die Küche ist sauber.',
+    exampleAr: 'المطبخ نظيف.'
   },
   {
     id: 'v-extra-1368',
@@ -227,8 +227,8 @@ export const vocabExtra = [
     article: 'das',
     plural: 'Bäder',
     arabic: 'الحمام',
-    example: 'Das Bad ist neben dem Schlafzimmer.',
-    exampleAr: 'الحمام بجانب غرفة النوم.'
+    example: 'Das Bad ist groß.',
+    exampleAr: 'الحمام كبير.'
   },
   {
     id: 'v-extra-1369',
@@ -237,8 +237,8 @@ export const vocabExtra = [
     article: 'der',
     plural: 'Gärten',
     arabic: 'الحديقة',
-    example: 'Im Garten blühen viele Blumen.',
-    exampleAr: 'في الحديقة تتفتح الكثير من الزهور.'
+    example: 'Der Garten ist schön.',
+    exampleAr: 'الحديقة جميلة.'
   },
   {
     id: 'v-extra-1370',
@@ -247,8 +247,8 @@ export const vocabExtra = [
     article: 'die',
     plural: 'Straßen',
     arabic: 'الشارع',
-    example: 'Die Straße ist sehr laut.',
-    exampleAr: 'الشارع صاخب جدًا.'
+    example: 'Die Straße ist lang.',
+    exampleAr: 'الشارع طويل.'
   },
   {
     id: 'v-extra-1371',
@@ -257,8 +257,8 @@ export const vocabExtra = [
     article: 'die',
     plural: 'Brücken',
     arabic: 'الجسر',
-    example: 'Die Brücke überquert den Fluss.',
-    exampleAr: 'الجسر يعبر النهر.'
+    example: 'Die Brücke ist alt.',
+    exampleAr: 'الجسر قديم.'
   },
   {
     id: 'v-extra-1372',
@@ -267,8 +267,8 @@ export const vocabExtra = [
     article: 'der',
     plural: 'Bahnhöfe',
     arabic: 'محطة القطار',
-    example: 'Der Bahnhof liegt im Zentrum.',
-    exampleAr: 'محطة القطار تقع في المركز.'
+    example: 'Der Bahnhof ist weit.',
+    exampleAr: 'محطة القطار بعيدة.'
   },
   {
     id: 'v-extra-1373',
@@ -277,8 +277,8 @@ export const vocabExtra = [
     article: 'der',
     plural: 'Flughäfen',
     arabic: 'المطار',
-    example: 'Der Flughafen ist weit von der Stadt.',
-    exampleAr: 'المطار بعيد عن المدينة.'
+    example: 'Der Flughafen ist modern.',
+    exampleAr: 'المطار حديث.'
   },
   {
     id: 'v-extra-1374',
@@ -287,8 +287,8 @@ export const vocabExtra = [
     article: 'das',
     plural: 'Krankenhäuser',
     arabic: 'المستشفى',
-    example: 'Das Krankenhaus hat moderne Geräte.',
-    exampleAr: 'المستشفى لديه أجهزة حديثة.'
+    example: 'Das Krankenhaus ist neu.',
+    exampleAr: 'المستشفى جديد.'
   },
   {
     id: 'v-extra-1375',
@@ -297,8 +297,8 @@ export const vocabExtra = [
     article: 'die',
     plural: 'Apotheken',
     arabic: 'الصيدلية',
-    example: 'Die Apotheke ist um die Ecke.',
-    exampleAr: 'الصيدلية عند الزاوية.'
+    example: 'Die Apotheke ist geöffnet.',
+    exampleAr: 'الصيدلية مفتوحة.'
   },
   {
     id: 'v-extra-1376',
@@ -307,34 +307,14 @@ export const vocabExtra = [
     article: 'die',
     plural: 'Rechnungen',
     arabic: 'الفاتورة',
-    example: 'Die Rechnung bitte!',
-    exampleAr: 'الفاتورة من فضلك!'
+    example: 'Die Rechnung bitte.',
+    exampleAr: 'الفاتورة من فضلك.'
   },
   {
     id: 'v-extra-201',
-    type: 'noun',
-    word: 'Haus',
-    article: 'das',
-    plural: 'Häuser',
-    arabic: 'البيت',
-    example: 'Das Haus ist groß.',
-    exampleAr: 'البيت كبير.'
-  },
-  {
-    id: 'v-extra-202',
-    type: 'noun',
-    word: 'Buch',
-    article: 'das',
-    plural: 'Bücher',
-    arabic: 'الكتاب',
-    example: 'Das Buch ist interessant.',
-    exampleAr: 'الكتاب ممتع.'
-  },
-  {
-    id: 'v-extra-203',
     type: 'verb',
     infinitive: 'gehen',
-    arabic: 'يذهب',
+    arabic: 'يذهب / يمشي',
     conjugation: {
       ich: 'gehe',
       du: 'gehst',
@@ -346,11 +326,11 @@ export const vocabExtra = [
       perfekt: 'ist gegangen',
       aux: 'sein'
     },
-    example: 'Wir gehen zur Schule.',
-    exampleAr: 'نحن نذهب إلى المدرسة.'
+    example: 'Ich gehe zur Schule.',
+    exampleAr: 'أذهب إلى المدرسة.'
   },
   {
-    id: 'v-extra-204',
+    id: 'v-extra-202',
     type: 'verb',
     infinitive: 'kommen',
     arabic: 'يأتي',
@@ -365,8 +345,28 @@ export const vocabExtra = [
       perfekt: 'ist gekommen',
       aux: 'sein'
     },
-    example: 'Sie kommt aus Ägypten.',
-    exampleAr: 'هي تأتي من مصر.'
+    example: 'Er kommt aus Ägypten.',
+    exampleAr: 'هو يأتي من مصر.'
+  },
+  {
+    id: 'v-extra-203',
+    type: 'noun',
+    word: 'Haus',
+    article: 'das',
+    plural: 'Häuser',
+    arabic: 'المنزل',
+    example: 'Das Haus ist groß.',
+    exampleAr: 'المنزل كبير.'
+  },
+  {
+    id: 'v-extra-204',
+    type: 'noun',
+    word: 'Buch',
+    article: 'das',
+    plural: 'Bücher',
+    arabic: 'الكتاب',
+    example: 'Das Buch ist interessant.',
+    exampleAr: 'الكتاب ممتع.'
   },
   {
     id: 'v-extra-205',
@@ -445,5 +445,295 @@ export const vocabExtra = [
     },
     example: 'Ich lerne Deutsch.',
     exampleAr: 'أتعلم الألمانية.'
+  },
+  {
+    id: 'v-extra-1397',
+    type: 'verb',
+    infinitive: 'kaufen',
+    arabic: 'يشتري',
+    conjugation: {
+      ich: 'kaufe',
+      du: 'kaufst',
+      er: 'kauft',
+      wir: 'kaufen',
+      ihr: 'kauft',
+      sie_pl: 'kaufen',
+      präteritum: 'kaufte',
+      perfekt: 'hat gekauft',
+      aux: 'haben'
+    },
+    example: 'Ich kaufe frisches Brot.',
+    exampleAr: 'أشتري خبزاً طازجاً.'
+  },
+  {
+    id: 'v-extra-1398',
+    type: 'verb',
+    infinitive: 'verkaufen',
+    arabic: 'يبيع',
+    conjugation: {
+      ich: 'verkaufe',
+      du: 'verkaufst',
+      er: 'verkauft',
+      wir: 'verkaufen',
+      ihr: 'verkauft',
+      sie_pl: 'verkaufen',
+      präteritum: 'verkaufte',
+      perfekt: 'hat verkauft',
+      aux: 'haben'
+    },
+    example: 'Er verkauft sein altes Auto.',
+    exampleAr: 'هو يبيع سيارته القديمة.'
+  },
+  {
+    id: 'v-extra-1399',
+    type: 'verb',
+    infinitive: 'helfen',
+    arabic: 'يساعد',
+    conjugation: {
+      ich: 'helfe',
+      du: 'hilfst',
+      er: 'hilft',
+      wir: 'helfen',
+      ihr: 'helft',
+      sie_pl: 'helfen',
+      präteritum: 'half',
+      perfekt: 'hat geholfen',
+      aux: 'haben'
+    },
+    example: 'Kannst du mir bitte helfen?',
+    exampleAr: 'هل يمكنك أن تساعدني من فضلك؟'
+  },
+  {
+    id: 'v-extra-1400',
+    type: 'verb',
+    infinitive: 'fragen',
+    arabic: 'يسأل',
+    conjugation: {
+      ich: 'frage',
+      du: 'fragst',
+      er: 'fragt',
+      wir: 'fragen',
+      ihr: 'fragt',
+      sie_pl: 'fragen',
+      präteritum: 'fragte',
+      perfekt: 'hat gefragt',
+      aux: 'haben'
+    },
+    example: 'Ich frage den Lehrer.',
+    exampleAr: 'أسأل المعلم.'
+  },
+  {
+    id: 'v-extra-1401',
+    type: 'verb',
+    infinitive: 'antworten',
+    arabic: 'يجيب',
+    conjugation: {
+      ich: 'antworte',
+      du: 'antwortest',
+      er: 'antwortet',
+      wir: 'antworten',
+      ihr: 'antwortet',
+      sie_pl: 'antworten',
+      präteritum: 'antwortete',
+      perfekt: 'hat geantwortet',
+      aux: 'haben'
+    },
+    example: 'Sie antwortet schnell.',
+    exampleAr: 'هي تجيب بسرعة.'
+  },
+  {
+    id: 'v-extra-1402',
+    type: 'verb',
+    infinitive: 'verstehen',
+    arabic: 'يفهم',
+    conjugation: {
+      ich: 'verstehe',
+      du: 'verstehst',
+      er: 'versteht',
+      wir: 'verstehen',
+      ihr: 'versteht',
+      sie_pl: 'verstehen',
+      präteritum: 'verstand',
+      perfekt: 'hat verstanden',
+      aux: 'haben'
+    },
+    example: 'Ich verstehe die Frage nicht.',
+    exampleAr: 'لا أفهم السؤال.'
+  },
+  {
+    id: 'v-extra-1403',
+    type: 'verb',
+    infinitive: 'erklären',
+    arabic: 'يشرح',
+    conjugation: {
+      ich: 'erkläre',
+      du: 'erklärst',
+      er: 'erklärt',
+      wir: 'erklären',
+      ihr: 'erklärt',
+      sie_pl: 'erklären',
+      präteritum: 'erklärte',
+      perfekt: 'hat erklärt',
+      aux: 'haben'
+    },
+    example: 'Der Lehrer erklärt die Regel.',
+    exampleAr: 'المعلم يشرح القاعدة.'
+  },
+  {
+    id: 'v-extra-1404',
+    type: 'verb',
+    infinitive: 'wiederholen',
+    arabic: 'يكرر',
+    conjugation: {
+      ich: 'wiederhole',
+      du: 'wiederholst',
+      er: 'wiederholt',
+      wir: 'wiederholen',
+      ihr: 'wiederholt',
+      sie_pl: 'wiederholen',
+      präteritum: 'wiederholte',
+      perfekt: 'hat wiederholt',
+      aux: 'haben'
+    },
+    example: 'Bitte wiederhole den Satz.',
+    exampleAr: 'من فضلك كرر الجملة.'
+  },
+  {
+    id: 'v-extra-1405',
+    type: 'verb',
+    infinitive: 'üben',
+    arabic: 'يتدرب / يتمرن',
+    conjugation: {
+      ich: 'übe',
+      du: 'übst',
+      er: 'übt',
+      wir: 'üben',
+      ihr: 'übt',
+      sie_pl: 'üben',
+      präteritum: 'übte',
+      perfekt: 'hat geübt',
+      aux: 'haben'
+    },
+    example: 'Wir üben jeden Tag.',
+    exampleAr: 'نتدرب كل يوم.'
+  },
+  {
+    id: 'v-extra-1406',
+    type: 'verb',
+    infinitive: 'bestellen',
+    arabic: 'يطلب (طلباً)',
+    conjugation: {
+      ich: 'bestelle',
+      du: 'bestellst',
+      er: 'bestellt',
+      wir: 'bestellen',
+      ihr: 'bestellt',
+      sie_pl: 'bestellen',
+      präteritum: 'bestellte',
+      perfekt: 'hat bestellt',
+      aux: 'haben'
+    },
+    example: 'Ich bestelle eine Pizza.',
+    exampleAr: 'أطلب بيتزا.'
+  },
+  {
+    id: 'v-extra-1407',
+    type: 'noun',
+    word: 'Supermarkt',
+    article: 'der',
+    plural: 'Supermärkte',
+    arabic: 'السوبرماركت',
+    example: 'Der Supermarkt ist um die Ecke.',
+    exampleAr: 'السوبرماركت عند الزاوية.'
+  },
+  {
+    id: 'v-extra-1408',
+    type: 'noun',
+    word: 'Bäckerei',
+    article: 'die',
+    plural: 'Bäckereien',
+    arabic: 'المخبز',
+    example: 'Die Bäckerei öffnet um sieben.',
+    exampleAr: 'المخبز يفتح الساعة السابعة.'
+  },
+  {
+    id: 'v-extra-1409',
+    type: 'noun',
+    word: 'Restaurant',
+    article: 'das',
+    plural: 'Restaurants',
+    arabic: 'المطعم',
+    example: 'Das Restaurant ist voll.',
+    exampleAr: 'المطعم ممتلئ.'
+  },
+  {
+    id: 'v-extra-1410',
+    type: 'noun',
+    word: 'Kaffee',
+    article: 'der',
+    plural: 'Kaffees',
+    arabic: 'القهوة',
+    example: 'Der Kaffee ist heiß.',
+    exampleAr: 'القهوة ساخنة.'
+  },
+  {
+    id: 'v-extra-1411',
+    type: 'noun',
+    word: 'Tee',
+    article: 'der',
+    plural: 'Tees',
+    arabic: 'الشاي',
+    example: 'Ich trinke Tee mit Milch.',
+    exampleAr: 'أشرب الشاي مع الحليب.'
+  },
+  {
+    id: 'v-extra-1412',
+    type: 'noun',
+    word: 'Milch',
+    article: 'die',
+    plural: 'Milchsorten',
+    arabic: 'الحليب',
+    example: 'Die Milch ist im Kühlschrank.',
+    exampleAr: 'الحليب في الثلاجة.'
+  },
+  {
+    id: 'v-extra-1413',
+    type: 'noun',
+    word: 'Brot',
+    article: 'das',
+    plural: 'Brote',
+    arabic: 'الخبز',
+    example: 'Das Brot schmeckt gut.',
+    exampleAr: 'الخبز لذيذ.'
+  },
+  {
+    id: 'v-extra-1414',
+    type: 'noun',
+    word: 'Käse',
+    article: 'der',
+    plural: 'Käse',
+    arabic: 'الجبن',
+    example: 'Der Käse kommt aus Frankreich.',
+    exampleAr: 'الجبن يأتي من فرنسا.'
+  },
+  {
+    id: 'v-extra-1415',
+    type: 'noun',
+    word: 'Obst',
+    article: 'das',
+    plural: 'Obstsorten',
+    arabic: 'الفواكه',
+    example: 'Obst ist gesund.',
+    exampleAr: 'الفواكه صحية.'
+  },
+  {
+    id: 'v-extra-1416',
+    type: 'noun',
+    word: 'Gemüse',
+    article: 'das',
+    plural: 'Gemüsesorten',
+    arabic: 'الخضار',
+    example: 'Frisches Gemüse ist teuer.',
+    exampleAr: 'الخضار الطازجة غالية.'
   }
 ];
