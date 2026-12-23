@@ -1606,5 +1606,295 @@ export const vocabExtra = [
     arabic: 'الوقت',
     example: 'Ich habe keine Zeit heute.',
     exampleAr: 'ليس لدي وقت اليوم.'
+  },
+{
+    id: 'v-extra-1477',
+    type: 'verb',
+    infinitive: 'lernen',
+    arabic: 'يتعلم',
+    conjugation: {
+      ich: 'lerne',
+      du: 'lernst',
+      er: 'lernt',
+      wir: 'lernen',
+      ihr: 'lernt',
+      sie_pl: 'lernen',
+      präteritum: 'lernte',
+      perfekt: 'hat gelernt',
+      aux: 'haben'
+    },
+    example: 'Ich lerne jeden Tag Deutsch.',
+    exampleAr: 'أنا أتعلم الألمانية كل يوم.'
+  },
+  {
+    id: 'v-extra-1478',
+    type: 'verb',
+    infinitive: 'spielen',
+    arabic: 'يلعب',
+    conjugation: {
+      ich: 'spiele',
+      du: 'spielst',
+      er: 'spielt',
+      wir: 'spielen',
+      ihr: 'spielt',
+      sie_pl: 'spielen',
+      präteritum: 'spielte',
+      perfekt: 'hat gespielt',
+      aux: 'haben'
+    },
+    example: 'Die Kinder spielen im Garten.',
+    exampleAr: 'الأطفال يلعبون في الحديقة.'
+  },
+  {
+    id: 'v-extra-1479',
+    type: 'verb',
+    infinitive: 'gehen',
+    arabic: 'يذهب',
+    conjugation: {
+      ich: 'gehe',
+      du: 'gehst',
+      er: 'geht',
+      wir: 'gehen',
+      ihr: 'geht',
+      sie_pl: 'gehen',
+      präteritum: 'ging',
+      perfekt: 'ist gegangen',
+      aux: 'sein'
+    },
+    example: 'Wir gehen morgen in die Schule.',
+    exampleAr: 'نحن نذهب غداً إلى المدرسة.'
+  },
+  {
+    id: 'v-extra-1480',
+    type: 'verb',
+    infinitive: 'kommen',
+    arabic: 'يأتي',
+    conjugation: {
+      ich: 'komme',
+      du: 'kommst',
+      er: 'kommt',
+      wir: 'kommen',
+      ihr: 'kommt',
+      sie_pl: 'kommen',
+      präteritum: 'kam',
+      perfekt: 'ist gekommen',
+      aux: 'sein'
+    },
+    example: 'Er kommt heute Abend nach Hause.',
+    exampleAr: 'هو يأتي إلى البيت هذا المساء.'
+  },
+  {
+    id: 'v-extra-1481',
+    type: 'verb',
+    infinitive: 'fahren',
+    arabic: 'يقود / يسافر',
+    conjugation: {
+      ich: 'fahre',
+      du: 'fährst',
+      er: 'fährt',
+      wir: 'fahren',
+      ihr: 'fahrt',
+      sie_pl: 'fahren',
+      präteritum: 'fuhr',
+      perfekt: 'ist gefahren',
+      aux: 'sein'
+    },
+    example: 'Ich fahre mit dem Bus zur Arbeit.',
+    exampleAr: 'أنا أذهب بالباص إلى العمل.'
+  },
+  {
+    id: 'v-extra-1482',
+    type: 'verb',
+    infinitive: 'bleiben',
+    arabic: 'يبقى',
+    conjugation: {
+      ich: 'bleibe',
+      du: 'bleibst',
+      er: 'bleibt',
+      wir: 'bleiben',
+      ihr: 'bleibt',
+      sie_pl: 'bleiben',
+      präteritum: 'blieb',
+      perfekt: 'ist geblieben',
+      aux: 'sein'
+    },
+    example: 'Wir bleiben heute zu Hause.',
+    exampleAr: 'نحن نبقى اليوم في البيت.'
+  },
+  {
+    id: 'v-extra-1483',
+    type: 'verb',
+    infinitive: 'finden',
+    arabic: 'يجد',
+    conjugation: {
+      ich: 'finde',
+      du: 'findest',
+      er: 'findet',
+      wir: 'finden',
+      ihr: 'findet',
+      sie_pl: 'finden',
+      präteritum: 'fand',
+      perfekt: 'hat gefunden',
+      aux: 'haben'
+    },
+    example: 'Ich finde meinen Schlüssel nicht.',
+    exampleAr: 'أنا لا أجد مفتاحي.'
+  },
+  {
+    id: 'v-extra-1484',
+    type: 'verb',
+    infinitive: 'wissen',
+    arabic: 'يعرف',
+    conjugation: {
+      ich: 'weiß',
+      du: 'weißt',
+      er: 'weiß',
+      wir: 'wissen',
+      ihr: 'wisst',
+      sie_pl: 'wissen',
+      präteritum: 'wusste',
+      perfekt: 'hat gewusst',
+      aux: 'haben'
+    },
+    example: 'Weißt du, wo der Bahnhof ist?',
+    exampleAr: 'هل تعرف أين المحطة؟'
+  },
+  {
+    id: 'v-extra-1485',
+    type: 'verb',
+    infinitive: 'können',
+    arabic: 'يستطيع',
+    conjugation: {
+      ich: 'kann',
+      du: 'kannst',
+      er: 'kann',
+      wir: 'können',
+      ihr: 'könnt',
+      sie_pl: 'können',
+      präteritum: 'konnte',
+      perfekt: 'hat gekonnt',
+      aux: 'haben'
+    },
+    example: 'Ich kann gut Deutsch sprechen.',
+    exampleAr: 'أنا أستطيع التحدث بالألمانية جيداً.'
+  },
+  {
+    id: 'v-extra-1486',
+    type: 'verb',
+    infinitive: 'müssen',
+    arabic: 'يجب',
+    conjugation: {
+      ich: 'muss',
+      du: 'musst',
+      er: 'muss',
+      wir: 'müssen',
+      ihr: 'müsst',
+      sie_pl: 'müssen',
+      präteritum: 'musste',
+      perfekt: 'hat gemusst',
+      aux: 'haben'
+    },
+    example: 'Ich muss heute früh aufstehen.',
+    exampleAr: 'يجب أن أستيقظ مبكراً اليوم.'
+  },
+  {
+    id: 'v-extra-1487',
+    type: 'noun',
+    word: 'Tisch',
+    article: 'der',
+    plural: 'Tische',
+    arabic: 'الطاولة',
+    example: 'Der Tisch ist aus Holz.',
+    exampleAr: 'الطاولة مصنوعة من الخشب.'
+  },
+  {
+    id: 'v-extra-1488',
+    type: 'noun',
+    word: 'Stuhl',
+    article: 'der',
+    plural: 'Stühle',
+    arabic: 'الكرسي',
+    example: 'Der Stuhl steht neben dem Tisch.',
+    exampleAr: 'الكرسي بجانب الطاولة.'
+  },
+  {
+    id: 'v-extra-1489',
+    type: 'noun',
+    word: 'Tür',
+    article: 'die',
+    plural: 'Türen',
+    arabic: 'الباب',
+    example: 'Bitte mach die Tür zu.',
+    exampleAr: 'من فضلك أغلق الباب.'
+  },
+  {
+    id: 'v-extra-1490',
+    type: 'noun',
+    word: 'Fenster',
+    article: 'das',
+    plural: 'Fenster',
+    arabic: 'النافذة',
+    example: 'Das Fenster ist offen.',
+    exampleAr: 'النافذة مفتوحة.'
+  },
+  {
+    id: 'v-extra-1491',
+    type: 'noun',
+    word: 'Zimmer',
+    article: 'das',
+    plural: 'Zimmer',
+    arabic: 'الغرفة',
+    example: 'Mein Zimmer ist klein aber gemütlich.',
+    exampleAr: 'غرفتي صغيرة لكنها مريحة.'
+  },
+  {
+    id: 'v-extra-1492',
+    type: 'noun',
+    word: 'Küche',
+    article: 'die',
+    plural: 'Küchen',
+    arabic: 'المطبخ',
+    example: 'In der Küche koche ich das Essen.',
+    exampleAr: 'في المطبخ أطبخ الطعام.'
+  },
+  {
+    id: 'v-extra-1493',
+    type: 'noun',
+    word: 'Brot',
+    article: 'das',
+    plural: 'Brote',
+    arabic: 'الخبز',
+    example: 'Ich esse jeden Morgen Brot.',
+    exampleAr: 'أنا آكل خبزاً كل صباح.'
+  },
+  {
+    id: 'v-extra-1494',
+    type: 'noun',
+    word: 'Milch',
+    article: 'die',
+    plural: '—',
+    arabic: 'الحليب',
+    example: 'Die Milch ist kalt und frisch.',
+    exampleAr: 'الحليب بارد وطازج.'
+  },
+  {
+    id: 'v-extra-1495',
+    type: 'noun',
+    word: 'Kaffee',
+    article: 'der',
+    plural: 'Kaffees',
+    arabic: 'القهوة',
+    example: 'Ich trinke gerne Kaffee am Morgen.',
+    exampleAr: 'أحب شرب القهوة في الصباح.'
+  },
+  {
+    id: 'v-extra-1496',
+    type: 'noun',
+    word: 'Tee',
+    article: 'der',
+    plural: 'Tees',
+    arabic: 'الشاي',
+    example: 'Möchtest du eine Tasse Tee?',
+    exampleAr: 'هل تريد كوب شاي؟'
   }
 ];
