@@ -105,3 +105,27 @@ No web preview. Flutter/Android primary surface.
 No dedicated web preview port for this TS content path. Flutter/Android primary surface. Content validated by `node test-vocab-extra.js`.
 
 **Evidence:** `npm test` → Found 51 items, 51 unique IDs / PASS.
+
+## 2026-12-23T03:06:28Z — Grok Build hourly session
+
+**Auth/DB:** OFF (unchanged)
+**Tests:** PASS (`npm test` → Found 91 items, 91 unique IDs)
+
+### Actions
+1. Read AGENTS.md + project instructions; Auth/DB remain OFF.
+2. Ran `npm test` — baseline PASS (71 items).
+3. Added 20 new A1/A2 items in `src/lib/deutsch/content/vocab-extra.ts` (ids `v-extra-1437`–`v-extra-1456`):
+   - Verbs (full conjugation ich/du/er/wir/ihr/sie_pl + Präteritum + Perfekt + aux): lernen, schreiben, lesen, sprechen, hören, sehen, essen, trinken, schlafen, aufstehen (separable, aux=sein)
+   - Nouns (article + plural + natural DE/AR examples): Schule (die), Lehrer (der), Schüler (der), Buch (das), Heft (das), Stift (der), Tisch (der), Stuhl (der), Fenster (das), Tür (die)
+4. No FAIL bugs requiring code fixes this session.
+5. `npm test` PASS after append. No dedicated web preview port for this TS content path.
+
+### New items (v-extra-1437..1456)
+- Verbs: lernen, schreiben, lesen, sprechen, hören, sehen, essen, trinken, schlafen, aufstehen
+- Nouns: Schule, Lehrer, Schüler, Buch, Heft, Stift, Tisch, Stuhl, Fenster, Tür
+
+### Preview
+No dedicated web preview port for this TS content path. Flutter/Android primary surface. Content validated by `node test-vocab-extra.js`.
+
+**Evidence:** `npm test` → Found 91 items, 91 unique IDs / PASS.
+
