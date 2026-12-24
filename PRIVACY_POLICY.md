@@ -1,6 +1,6 @@
 # Privacy Policy for Deutsch بالعربي
 
-**Last updated:** December 17, 2026
+**Last updated:** December 24, 2026
 
 **Developer / Entity:** moaz76943-creator (matches Google Play developer account listing)
 
@@ -84,11 +84,11 @@ Because the app stores data only locally on your device and does not create user
 - allowBackup="false"; usesCleartextTraffic="false"; data extraction rules configured; R8/ProGuard minification and resource shrinking enabled in release.
 - Prominent disclosure is shown in-app before any sensitive permission request (e.g., microphone). See required text above. Failure to show this disclosure is a policy violation.
 - FLAG_SECURE is set to prevent screenshots of sensitive learning content in the app switcher (disabled only in debug builds).
-- Edge-to-edge display enabled for API 35+ compatibility.
+- Edge-to-edge display enabled for API 35+ compatibility (mandatory for targetSdk 36 on Android 16).
 - Predictive back navigation enabled via android:enableOnBackInvokedCallback="true" for Android 16 compatibility and Core App Quality.
 - Adaptive / large-screen support: android:resizeableActivity="true" and full configChanges declared to prepare for Google Play Tier 3 adaptive app quality requirements (effective April 2027 for foldables). No letterboxing expected. Foldable screenshots can be uploaded in Play Console now.
 - RTL / localization support: Explicitly enabled via android:supportsRtl="true" on the application tag to ensure proper right-to-left layout mirroring for Arabic users, aligning with Core App Quality guidelines for internationalization.
-- No Play Integrity or other network-dependent integrity APIs are included, consistent with the fully offline design. Integrity is maintained through Play App Signing, code minification, and platform sandboxing. Basic runtime checks for debugger/root/emulator are present in release builds. Signature verification uses BuildConfig.EXPECTED_SIGNATURE_SHA256 when provided at build time.
+- No Play Integrity or other network-dependent integrity APIs are included, consistent with the fully offline design. Integrity is maintained through Play App Signing, code minification, and platform sandboxing. Basic runtime checks for debugger/root/emulator are present in release builds. Signature verification via BuildConfig.EXPECTED_SIGNATURE_SHA256 is **mandatory for release builds** (Gradle fails if unset when a release task is requested), strengthening anti-repackaging protection.
 
 ## Children's Privacy
 
@@ -104,4 +104,4 @@ For questions about this privacy policy or data practices, contact the developer
 
 ---
 
-**Compliance notes:** Link the public URL in Play Console App content (Privacy policy). Complete Data safety form accurately matching the answers above (no collection/sharing). Provide in-app link and prominent disclosure before RECORD_AUDIO (mandatory). The public URL is live on Netlify. Target SDK 36, signing, 16 KB page size support for native libs, offline permissions, adaptive basics, and RTL supportsRtl=true are in place for production readiness. Verified December 17, 2026 against current Google Play policies. January 27, 2027 Contacts and Location Permissions policy updates do not apply. April 2027 Tier 3 adaptive requirements are prepared for via resizeableActivity and configChanges.
+**Compliance notes:** Link the public URL in Play Console App content (Privacy policy). Complete Data safety form accurately matching the answers above (no collection/sharing). Provide in-app link and prominent disclosure before RECORD_AUDIO (mandatory). The public URL is live on Netlify. Target SDK 36, signing, 16 KB page size support for native libs, offline permissions, adaptive basics, and RTL supportsRtl=true are in place for production readiness. Verified December 24, 2026 against current Google Play policies. January 27, 2027 Contacts and Location Permissions policy updates do not apply. April 2027 Tier 3 adaptive requirements are prepared for via resizeableActivity and configChanges. Confirm Android developer verification status on Play Console Home page (protections active since Sept 30, 2026 in select regions; global rollout beginning January 2027).
