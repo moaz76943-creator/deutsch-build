@@ -2478,6 +2478,295 @@ export const vocabExtra = [
     arabic: 'القطة',
     example: 'Die Katze schläft auf dem Sofa.',
     exampleAr: 'القطة تنام على الأريكة.'
+  },
+{
+    id: 'v-extra-1537',
+    type: 'verb',
+    infinitive: 'arbeiten',
+    arabic: 'يعمل',
+    conjugation: {
+      ich: 'arbeite',
+      du: 'arbeitest',
+      er: 'arbeitet',
+      wir: 'arbeiten',
+      ihr: 'arbeitet',
+      sie_pl: 'arbeiten',
+      präteritum: 'arbeitete',
+      perfekt: 'hat gearbeitet',
+      aux: 'haben'
+    },
+    example: 'Ich arbeite in einem Büro.',
+    exampleAr: 'أنا أعمل في مكتب.'
+  },
+  {
+    id: 'v-extra-1538',
+    type: 'verb',
+    infinitive: 'kochen',
+    arabic: 'يطبخ',
+    conjugation: {
+      ich: 'koche',
+      du: 'kochst',
+      er: 'kocht',
+      wir: 'kochen',
+      ihr: 'kocht',
+      sie_pl: 'kochen',
+      präteritum: 'kochte',
+      perfekt: 'hat gekocht',
+      aux: 'haben'
+    },
+    example: 'Sie kocht leckeres Essen.',
+    exampleAr: 'هي تطبخ طعاماً لذيذاً.'
+  },
+  {
+    id: 'v-extra-1539',
+    type: 'verb',
+    infinitive: 'spielen',
+    arabic: 'يلعب',
+    conjugation: {
+      ich: 'spiele',
+      du: 'spielst',
+      er: 'spielt',
+      wir: 'spielen',
+      ihr: 'spielt',
+      sie_pl: 'spielen',
+      präteritum: 'spielte',
+      perfekt: 'hat gespielt',
+      aux: 'haben'
+    },
+    example: 'Die Kinder spielen im Garten.',
+    exampleAr: 'الأطفال يلعبون في الحديقة.'
+  },
+  {
+    id: 'v-extra-1540',
+    type: 'verb',
+    infinitive: 'laufen',
+    arabic: 'يجري / يمشي',
+    conjugation: {
+      ich: 'laufe',
+      du: 'läufst',
+      er: 'läuft',
+      wir: 'laufen',
+      ihr: 'lauft',
+      sie_pl: 'laufen',
+      präteritum: 'lief',
+      perfekt: 'ist gelaufen',
+      aux: 'sein'
+    },
+    example: 'Er läuft jeden Morgen.',
+    exampleAr: 'هو يجري كل صباح.'
+  },
+  {
+    id: 'v-extra-1541',
+    type: 'verb',
+    infinitive: 'sprechen',
+    arabic: 'يتكلم',
+    conjugation: {
+      ich: 'spreche',
+      du: 'sprichst',
+      er: 'spricht',
+      wir: 'sprechen',
+      ihr: 'sprecht',
+      sie_pl: 'sprechen',
+      präteritum: 'sprach',
+      perfekt: 'hat gesprochen',
+      aux: 'haben'
+    },
+    example: 'Wir sprechen Deutsch.',
+    exampleAr: 'نحن نتكلم الألمانية.'
+  },
+  {
+    id: 'v-extra-1542',
+    type: 'verb',
+    infinitive: 'kommen',
+    arabic: 'يأتي',
+    conjugation: {
+      ich: 'komme',
+      du: 'kommst',
+      er: 'kommt',
+      wir: 'kommen',
+      ihr: 'kommt',
+      sie_pl: 'kommen',
+      präteritum: 'kam',
+      perfekt: 'ist gekommen',
+      aux: 'sein'
+    },
+    example: 'Sie kommt aus Ägypten.',
+    exampleAr: 'هي تأتي من مصر.'
+  },
+  {
+    id: 'v-extra-1543',
+    type: 'verb',
+    infinitive: 'gehen',
+    arabic: 'يذهب',
+    conjugation: {
+      ich: 'gehe',
+      du: 'gehst',
+      er: 'geht',
+      wir: 'gehen',
+      ihr: 'geht',
+      sie_pl: 'gehen',
+      präteritum: 'ging',
+      perfekt: 'ist gegangen',
+      aux: 'sein'
+    },
+    example: 'Ich gehe zur Schule.',
+    exampleAr: 'أنا أذهب إلى المدرسة.'
+  },
+  {
+    id: 'v-extra-1544',
+    type: 'verb',
+    infinitive: 'bleiben',
+    arabic: 'يبقى',
+    conjugation: {
+      ich: 'bleibe',
+      du: 'bleibst',
+      er: 'bleibt',
+      wir: 'bleiben',
+      ihr: 'bleibt',
+      sie_pl: 'bleiben',
+      präteritum: 'blieb',
+      perfekt: 'ist geblieben',
+      aux: 'sein'
+    },
+    example: 'Wir bleiben zu Hause.',
+    exampleAr: 'نحن نبقى في المنزل.'
+  },
+  {
+    id: 'v-extra-1545',
+    type: 'verb',
+    infinitive: 'finden',
+    arabic: 'يجد',
+    conjugation: {
+      ich: 'finde',
+      du: 'findest',
+      er: 'findet',
+      wir: 'finden',
+      ihr: 'findet',
+      sie_pl: 'finden',
+      präteritum: 'fand',
+      perfekt: 'hat gefunden',
+      aux: 'haben'
+    },
+    example: 'Ich finde meinen Schlüssel.',
+    exampleAr: 'أنا أجد مفتاحي.'
+  },
+  {
+    id: 'v-extra-1546',
+    type: 'verb',
+    infinitive: 'wissen',
+    arabic: 'يعرف',
+    conjugation: {
+      ich: 'weiß',
+      du: 'weißt',
+      er: 'weiß',
+      wir: 'wissen',
+      ihr: 'wisst',
+      sie_pl: 'wissen',
+      präteritum: 'wusste',
+      perfekt: 'hat gewusst',
+      aux: 'haben'
+    },
+    example: 'Weißt du die Antwort?',
+    exampleAr: 'هل تعرف الإجابة؟'
+  },
+  {
+    id: 'v-extra-1547',
+    type: 'noun',
+    word: 'Arbeit',
+    article: 'die',
+    plural: 'Arbeiten',
+    arabic: 'العمل',
+    example: 'Die Arbeit beginnt um neun Uhr.',
+    exampleAr: 'العمل يبدأ الساعة التاسعة.'
+  },
+  {
+    id: 'v-extra-1548',
+    type: 'noun',
+    word: 'Küche',
+    article: 'die',
+    plural: 'Küchen',
+    arabic: 'المطبخ',
+    example: 'Die Küche ist sauber.',
+    exampleAr: 'المطبخ نظيف.'
+  },
+  {
+    id: 'v-extra-1549',
+    type: 'noun',
+    word: 'Garten',
+    article: 'der',
+    plural: 'Gärten',
+    arabic: 'الحديقة',
+    example: 'Im Garten blühen die Blumen.',
+    exampleAr: 'في الحديقة تتفتح الزهور.'
+  },
+  {
+    id: 'v-extra-1550',
+    type: 'noun',
+    word: 'Morgen',
+    article: 'der',
+    plural: 'Morgen',
+    arabic: 'الصباح',
+    example: 'Der Morgen ist schön.',
+    exampleAr: 'الصباح جميل.'
+  },
+  {
+    id: 'v-extra-1551',
+    type: 'noun',
+    word: 'Haus',
+    article: 'das',
+    plural: 'Häuser',
+    arabic: 'المنزل',
+    example: 'Das Haus ist groß und modern.',
+    exampleAr: 'المنزل كبير وحديث.'
+  },
+  {
+    id: 'v-extra-1552',
+    type: 'noun',
+    word: 'Schlüssel',
+    article: 'der',
+    plural: 'Schlüssel',
+    arabic: 'المفتاح',
+    example: 'Der Schlüssel liegt auf dem Tisch.',
+    exampleAr: 'المفتاح على الطاولة.'
+  },
+  {
+    id: 'v-extra-1553',
+    type: 'noun',
+    word: 'Antwort',
+    article: 'die',
+    plural: 'Antworten',
+    arabic: 'الإجابة',
+    example: 'Die Antwort ist richtig.',
+    exampleAr: 'الإجابة صحيحة.'
+  },
+  {
+    id: 'v-extra-1554',
+    type: 'noun',
+    word: 'Büro',
+    article: 'das',
+    plural: 'Büros',
+    arabic: 'المكتب',
+    example: 'Das Büro ist im dritten Stock.',
+    exampleAr: 'المكتب في الطابق الثالث.'
+  },
+  {
+    id: 'v-extra-1555',
+    type: 'noun',
+    word: 'Kind',
+    article: 'das',
+    plural: 'Kinder',
+    arabic: 'الطفل',
+    example: 'Das Kind spielt gerne.',
+    exampleAr: 'الطفل يحب اللعب.'
+  },
+  {
+    id: 'v-extra-1556',
+    type: 'noun',
+    word: 'Blume',
+    article: 'die',
+    plural: 'Blumen',
+    arabic: 'الزهرة',
+    example: 'Die Blume ist rot.',
+    exampleAr: 'الزهرة حمراء.'
   }
-
 ];
