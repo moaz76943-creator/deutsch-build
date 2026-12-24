@@ -97,3 +97,21 @@ All prior optimizations remain intact. Security posture unchanged (fully offline
 **Measurement recommendation:** Use Android Studio Memory/CPU profiler or `flutter run --profile` while scrolling a populated error log list. Compare RSS and frame times before/after.
 
 All prior optimizations remain intact. Security posture unchanged (fully offline-first, no new permissions or network).
+
+## Centralized ListView Optimization Constants (2026-12-24)
+
+**Change:** Added `lib/core/performance/list_view_optimizations.dart` with reusable constants (`kListCacheExtent = 300`, `kListAddAutomaticKeepAlives = false`, and a recommended bottom padding).
+
+**Why:** Multiple screens already apply the same proven ListView.builder settings. Centralizing the values removes magic numbers, makes the intent explicit, and speeds up future development — new list screens can import the constants instead of re-discovering the optimal values. Improves consistency and reduces the chance of accidental regressions when adding new lists.
+
+**Expected impact:**
+- Faster and safer feature development (single source of truth for list performance settings).
+- No runtime behavior change to existing screens (constants are not yet wired in; they are ready for incremental adoption).
+- Zero impact on security, offline integrity, permissions, or binary size.
+
+**Before:** Hard-coded `cacheExtent: 300` and `addAutomaticKeepAlives: false` scattered across screens.
+**After:** Named, documented constants ready for use.
+
+**Next step recommendation:** Incrementally replace hard-coded values in high-traffic lists (e.g. verb_pages, home_screen, grammar_hub) with the constants, then measure. Consider adding a thin wrapper widget `OptimizedListView` if the pattern repeats further.
+
+All prior optimizations remain intact. Security posture unchanged.
