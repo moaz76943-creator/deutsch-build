@@ -2187,5 +2187,297 @@ export const vocabExtra = [
     arabic: 'الساعة',
     example: 'Die Stunde dauert sechzig Minuten.',
     exampleAr: 'الساعة تدوم ستين دقيقة.'
+  },
+
+  {
+    id: 'v-extra-1517',
+    type: 'verb',
+    infinitive: 'anrufen',
+    arabic: 'يتصل',
+    conjugation: {
+      ich: 'rufe an',
+      du: 'rufst an',
+      er: 'ruft an',
+      wir: 'rufen an',
+      ihr: 'ruft an',
+      sie_pl: 'rufen an',
+      präteritum: 'rief an',
+      perfekt: 'hat angerufen',
+      aux: 'haben'
+    },
+    example: 'Ich rufe meine Mutter an.',
+    exampleAr: 'أتصل بأمي.'
+  },
+  {
+    id: 'v-extra-1518',
+    type: 'verb',
+    infinitive: 'antworten',
+    arabic: 'يجيب',
+    conjugation: {
+      ich: 'antworte',
+      du: 'antwortest',
+      er: 'antwortet',
+      wir: 'antworten',
+      ihr: 'antwortet',
+      sie_pl: 'antworten',
+      präteritum: 'antwortete',
+      perfekt: 'hat geantwortet',
+      aux: 'haben'
+    },
+    example: 'Sie antwortet auf die Frage.',
+    exampleAr: 'هي تجيب على السؤال.'
+  },
+  {
+    id: 'v-extra-1519',
+    type: 'verb',
+    infinitive: 'fragen',
+    arabic: 'يسأل',
+    conjugation: {
+      ich: 'frage',
+      du: 'fragst',
+      er: 'fragt',
+      wir: 'fragen',
+      ihr: 'fragt',
+      sie_pl: 'fragen',
+      präteritum: 'fragte',
+      perfekt: 'hat gefragt',
+      aux: 'haben'
+    },
+    example: 'Der Schüler fragt den Lehrer.',
+    exampleAr: 'التلميذ يسأل المعلم.'
+  },
+  {
+    id: 'v-extra-1520',
+    type: 'verb',
+    infinitive: 'helfen',
+    arabic: 'يساعد',
+    conjugation: {
+      ich: 'helfe',
+      du: 'hilfst',
+      er: 'hilft',
+      wir: 'helfen',
+      ihr: 'helft',
+      sie_pl: 'helfen',
+      präteritum: 'half',
+      perfekt: 'hat geholfen',
+      aux: 'haben'
+    },
+    example: 'Kannst du mir bitte helfen?',
+    exampleAr: 'هل يمكنك مساعدتي من فضلك؟'
+  },
+  {
+    id: 'v-extra-1521',
+    type: 'verb',
+    infinitive: 'lachen',
+    arabic: 'يضحك',
+    conjugation: {
+      ich: 'lache',
+      du: 'lachst',
+      er: 'lacht',
+      wir: 'lachen',
+      ihr: 'lacht',
+      sie_pl: 'lachen',
+      präteritum: 'lachte',
+      perfekt: 'hat gelacht',
+      aux: 'haben'
+    },
+    example: 'Wir lachen über den Witz.',
+    exampleAr: 'نحن نضحك على النكتة.'
+  },
+  {
+    id: 'v-extra-1522',
+    type: 'verb',
+    infinitive: 'singen',
+    arabic: 'يغني',
+    conjugation: {
+      ich: 'singe',
+      du: 'singst',
+      er: 'singt',
+      wir: 'singen',
+      ihr: 'singt',
+      sie_pl: 'singen',
+      präteritum: 'sang',
+      perfekt: 'hat gesungen',
+      aux: 'haben'
+    },
+    example: 'Sie singt ein schönes Lied.',
+    exampleAr: 'هي تغني أغنية جميلة.'
+  },
+  {
+    id: 'v-extra-1523',
+    type: 'verb',
+    infinitive: 'tanzen',
+    arabic: 'يرقص',
+    conjugation: {
+      ich: 'tanze',
+      du: 'tanzt',
+      er: 'tanzt',
+      wir: 'tanzen',
+      ihr: 'tanzt',
+      sie_pl: 'tanzen',
+      präteritum: 'tanzte',
+      perfekt: 'hat getanzt',
+      aux: 'haben'
+    },
+    example: 'Die Kinder tanzen im Garten.',
+    exampleAr: 'الأطفال يرقصون في الحديقة.'
+  },
+  {
+    id: 'v-extra-1524',
+    type: 'verb',
+    infinitive: 'warten',
+    arabic: 'ينتظر',
+    conjugation: {
+      ich: 'warte',
+      du: 'wartest',
+      er: 'wartet',
+      wir: 'warten',
+      ihr: 'wartet',
+      sie_pl: 'warten',
+      präteritum: 'wartete',
+      perfekt: 'hat gewartet',
+      aux: 'haben'
+    },
+    example: 'Ich warte auf den Bus.',
+    exampleAr: 'أنتظر الحافلة.'
+  },
+  {
+    id: 'v-extra-1525',
+    type: 'verb',
+    infinitive: 'verstehen',
+    arabic: 'يفهم',
+    conjugation: {
+      ich: 'verstehe',
+      du: 'verstehst',
+      er: 'versteht',
+      wir: 'verstehen',
+      ihr: 'versteht',
+      sie_pl: 'verstehen',
+      präteritum: 'verstand',
+      perfekt: 'hat verstanden',
+      aux: 'haben'
+    },
+    example: 'Verstehst du das Wort?',
+    exampleAr: 'هل تفهم الكلمة؟'
+  },
+  {
+    id: 'v-extra-1526',
+    type: 'verb',
+    infinitive: 'erzählen',
+    arabic: 'يروي / يحكي',
+    conjugation: {
+      ich: 'erzähle',
+      du: 'erzählst',
+      er: 'erzählt',
+      wir: 'erzählen',
+      ihr: 'erzählt',
+      sie_pl: 'erzählen',
+      präteritum: 'erzählte',
+      perfekt: 'hat erzählt',
+      aux: 'haben'
+    },
+    example: 'Oma erzählt eine Geschichte.',
+    exampleAr: 'الجدة تروي قصة.'
+  },
+  {
+    id: 'v-extra-1527',
+    type: 'noun',
+    word: 'Lehrer',
+    article: 'der',
+    plural: 'Lehrer',
+    arabic: 'المعلم',
+    example: 'Der Lehrer erklärt die Grammatik.',
+    exampleAr: 'المعلم يشرح القواعد.'
+  },
+  {
+    id: 'v-extra-1528',
+    type: 'noun',
+    word: 'Lehrerin',
+    article: 'die',
+    plural: 'Lehrerinnen',
+    arabic: 'المعلمة',
+    example: 'Die Lehrerin ist sehr nett.',
+    exampleAr: 'المعلمة لطيفة جداً.'
+  },
+  {
+    id: 'v-extra-1529',
+    type: 'noun',
+    word: 'Schüler',
+    article: 'der',
+    plural: 'Schüler',
+    arabic: 'التلميذ',
+    example: 'Der Schüler lernt Deutsch.',
+    exampleAr: 'التلميذ يتعلم الألمانية.'
+  },
+  {
+    id: 'v-extra-1530',
+    type: 'noun',
+    word: 'Bett',
+    article: 'das',
+    plural: 'Betten',
+    arabic: 'السرير',
+    example: 'Das Bett ist sehr bequem.',
+    exampleAr: 'السرير مريح جداً.'
+  },
+  {
+    id: 'v-extra-1531',
+    type: 'noun',
+    word: 'Straße',
+    article: 'die',
+    plural: 'Straßen',
+    arabic: 'الشارع',
+    example: 'Die Straße ist lang und breit.',
+    exampleAr: 'الشارع طويل وواسع.'
+  },
+  {
+    id: 'v-extra-1532',
+    type: 'noun',
+    word: 'Bahnhof',
+    article: 'der',
+    plural: 'Bahnhöfe',
+    arabic: 'محطة القطار',
+    example: 'Wir treffen uns am Bahnhof.',
+    exampleAr: 'نلتقي في محطة القطار.'
+  },
+  {
+    id: 'v-extra-1533',
+    type: 'noun',
+    word: 'Zug',
+    article: 'der',
+    plural: 'Züge',
+    arabic: 'القطار',
+    example: 'Der Zug kommt pünktlich.',
+    exampleAr: 'القطار يصل في الوقت المحدد.'
+  },
+  {
+    id: 'v-extra-1534',
+    type: 'noun',
+    word: 'Bus',
+    article: 'der',
+    plural: 'Busse',
+    arabic: 'الحافلة',
+    example: 'Der Bus fährt in die Stadt.',
+    exampleAr: 'الحافلة تذهب إلى المدينة.'
+  },
+  {
+    id: 'v-extra-1535',
+    type: 'noun',
+    word: 'Hund',
+    article: 'der',
+    plural: 'Hunde',
+    arabic: 'الكلب',
+    example: 'Der Hund bellt laut.',
+    exampleAr: 'الكلب ينبح بصوت عالٍ.'
+  },
+  {
+    id: 'v-extra-1536',
+    type: 'noun',
+    word: 'Katze',
+    article: 'die',
+    plural: 'Katzen',
+    arabic: 'القطة',
+    example: 'Die Katze schläft auf dem Sofa.',
+    exampleAr: 'القطة تنام على الأريكة.'
   }
+
 ];
