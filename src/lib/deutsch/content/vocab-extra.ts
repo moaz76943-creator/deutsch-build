@@ -1897,4 +1897,295 @@ export const vocabExtra = [
     example: 'Möchtest du eine Tasse Tee?',
     exampleAr: 'هل تريد كوب شاي؟'
   }
+,
+{
+    id: 'v-extra-1497',
+    type: 'verb',
+    infinitive: 'bezahlen',
+    arabic: 'يدفع',
+    conjugation: {
+      ich: 'bezahle',
+      du: 'bezahlst',
+      er: 'bezahlt',
+      wir: 'bezahlen',
+      ihr: 'bezahlt',
+      sie_pl: 'bezahlen',
+      präteritum: 'bezahlte',
+      perfekt: 'hat bezahlt',
+      aux: 'haben'
+    },
+    example: 'Ich bezahle die Rechnung im Restaurant.',
+    exampleAr: 'أنا أدفع الفاتورة في المطعم.'
+  },
+  {
+    id: 'v-extra-1498',
+    type: 'verb',
+    infinitive: 'brauchen',
+    arabic: 'يحتاج',
+    conjugation: {
+      ich: 'brauche',
+      du: 'brauchst',
+      er: 'braucht',
+      wir: 'brauchen',
+      ihr: 'braucht',
+      sie_pl: 'brauchen',
+      präteritum: 'brauchte',
+      perfekt: 'hat gebraucht',
+      aux: 'haben'
+    },
+    example: 'Ich brauche Hilfe bei den Hausaufgaben.',
+    exampleAr: 'أحتاج مساعدة في الواجبات المنزلية.'
+  },
+  {
+    id: 'v-extra-1499',
+    type: 'verb',
+    infinitive: 'denken',
+    arabic: 'يفكر',
+    conjugation: {
+      ich: 'denke',
+      du: 'denkst',
+      er: 'denkt',
+      wir: 'denken',
+      ihr: 'denkt',
+      sie_pl: 'denken',
+      präteritum: 'dachte',
+      perfekt: 'hat gedacht',
+      aux: 'haben'
+    },
+    example: 'Was denkst du über den Film?',
+    exampleAr: 'ماذا تفكر في الفيلم؟'
+  },
+  {
+    id: 'v-extra-1500',
+    type: 'verb',
+    infinitive: 'geben',
+    arabic: 'يعطي',
+    conjugation: {
+      ich: 'gebe',
+      du: 'gibst',
+      er: 'gibt',
+      wir: 'geben',
+      ihr: 'gebt',
+      sie_pl: 'geben',
+      präteritum: 'gab',
+      perfekt: 'hat gegeben',
+      aux: 'haben'
+    },
+    example: 'Kannst du mir das Buch geben?',
+    exampleAr: 'هل يمكنك أن تعطيني الكتاب؟'
+  },
+  {
+    id: 'v-extra-1501',
+    type: 'verb',
+    infinitive: 'holen',
+    arabic: 'يحضر / يجلب',
+    conjugation: {
+      ich: 'hole',
+      du: 'holst',
+      er: 'holt',
+      wir: 'holen',
+      ihr: 'holt',
+      sie_pl: 'holen',
+      präteritum: 'holte',
+      perfekt: 'hat geholt',
+      aux: 'haben'
+    },
+    example: 'Ich hole das Brot vom Bäcker.',
+    exampleAr: 'أحضِر الخبز من الخباز.'
+  },
+  {
+    id: 'v-extra-1502',
+    type: 'verb',
+    infinitive: 'leben',
+    arabic: 'يعيش',
+    conjugation: {
+      ich: 'lebe',
+      du: 'lebst',
+      er: 'lebt',
+      wir: 'leben',
+      ihr: 'lebt',
+      sie_pl: 'leben',
+      präteritum: 'lebte',
+      perfekt: 'hat gelebt',
+      aux: 'haben'
+    },
+    example: 'Wir leben in Berlin seit zwei Jahren.',
+    exampleAr: 'نحن نعيش في برلين منذ سنتين.'
+  },
+  {
+    id: 'v-extra-1503',
+    type: 'verb',
+    infinitive: 'nehmen',
+    arabic: 'يأخذ',
+    conjugation: {
+      ich: 'nehme',
+      du: 'nimmst',
+      er: 'nimmt',
+      wir: 'nehmen',
+      ihr: 'nehmt',
+      sie_pl: 'nehmen',
+      präteritum: 'nahm',
+      perfekt: 'hat genommen',
+      aux: 'haben'
+    },
+    example: 'Ich nehme den Bus zur Arbeit.',
+    exampleAr: 'آخذ الحافلة إلى العمل.'
+  },
+  {
+    id: 'v-extra-1504',
+    type: 'verb',
+    infinitive: 'öffnen',
+    arabic: 'يفتح',
+    conjugation: {
+      ich: 'öffne',
+      du: 'öffnest',
+      er: 'öffnet',
+      wir: 'öffnen',
+      ihr: 'öffnet',
+      sie_pl: 'öffnen',
+      präteritum: 'öffnete',
+      perfekt: 'hat geöffnet',
+      aux: 'haben'
+    },
+    example: 'Bitte öffne das Fenster.',
+    exampleAr: 'من فضلك افتح النافذة.'
+  },
+  {
+    id: 'v-extra-1505',
+    type: 'verb',
+    infinitive: 'schließen',
+    arabic: 'يغلق',
+    conjugation: {
+      ich: 'schließe',
+      du: 'schließt',
+      er: 'schließt',
+      wir: 'schließen',
+      ihr: 'schließt',
+      sie_pl: 'schließen',
+      präteritum: 'schloss',
+      perfekt: 'hat geschlossen',
+      aux: 'haben'
+    },
+    example: 'Schließe die Tür, es ist kalt.',
+    exampleAr: 'أغلق الباب، الجو بارد.'
+  },
+  {
+    id: 'v-extra-1506',
+    type: 'verb',
+    infinitive: 'wohnen',
+    arabic: 'يسكن',
+    conjugation: {
+      ich: 'wohne',
+      du: 'wohnst',
+      er: 'wohnt',
+      wir: 'wohnen',
+      ihr: 'wohnt',
+      sie_pl: 'wohnen',
+      präteritum: 'wohnte',
+      perfekt: 'hat gewohnt',
+      aux: 'haben'
+    },
+    example: 'Wo wohnst du in Deutschland?',
+    exampleAr: 'أين تسكن في ألمانيا؟'
+  },
+  {
+    id: 'v-extra-1507',
+    type: 'noun',
+    word: 'Apfel',
+    article: 'der',
+    plural: 'Äpfel',
+    arabic: 'التفاحة',
+    example: 'Der Apfel ist rot und süß.',
+    exampleAr: 'التفاحة حمراء وحلوة.'
+  },
+  {
+    id: 'v-extra-1508',
+    type: 'noun',
+    word: 'Banane',
+    article: 'die',
+    plural: 'Bananen',
+    arabic: 'الموزة',
+    example: 'Die Banane kommt aus den Tropen.',
+    exampleAr: 'الموزة تأتي من المناطق الاستوائية.'
+  },
+  {
+    id: 'v-extra-1509',
+    type: 'noun',
+    word: 'Wasser',
+    article: 'das',
+    plural: '—',
+    arabic: 'الماء',
+    example: 'Ich trinke jeden Tag viel Wasser.',
+    exampleAr: 'أشرب الكثير من الماء كل يوم.'
+  },
+  {
+    id: 'v-extra-1510',
+    type: 'noun',
+    word: 'Freundin',
+    article: 'die',
+    plural: 'Freundinnen',
+    arabic: 'الصديقة',
+    example: 'Meine Freundin kommt heute zu Besuch.',
+    exampleAr: 'صديقتي تأتي للزيارة اليوم.'
+  },
+  {
+    id: 'v-extra-1511',
+    type: 'noun',
+    word: 'Mutter',
+    article: 'die',
+    plural: 'Mütter',
+    arabic: 'الأم',
+    example: 'Meine Mutter kocht sehr gut.',
+    exampleAr: 'أمي تطبخ جيداً جداً.'
+  },
+  {
+    id: 'v-extra-1512',
+    type: 'noun',
+    word: 'Vater',
+    article: 'der',
+    plural: 'Väter',
+    arabic: 'الأب',
+    example: 'Mein Vater arbeitet im Büro.',
+    exampleAr: 'أبي يعمل في المكتب.'
+  },
+  {
+    id: 'v-extra-1513',
+    type: 'noun',
+    word: 'Kind',
+    article: 'das',
+    plural: 'Kinder',
+    arabic: 'الطفل',
+    example: 'Das Kind spielt im Garten.',
+    exampleAr: 'الطفل يلعب في الحديقة.'
+  },
+  {
+    id: 'v-extra-1514',
+    type: 'noun',
+    word: 'Tag',
+    article: 'der',
+    plural: 'Tage',
+    arabic: 'اليوم',
+    example: 'Heute ist ein schöner Tag.',
+    exampleAr: 'اليوم يوم جميل.'
+  },
+  {
+    id: 'v-extra-1515',
+    type: 'noun',
+    word: 'Nacht',
+    article: 'die',
+    plural: 'Nächte',
+    arabic: 'الليل',
+    example: 'In der Nacht ist es ruhig.',
+    exampleAr: 'في الليل يكون الجو هادئاً.'
+  },
+  {
+    id: 'v-extra-1516',
+    type: 'noun',
+    word: 'Stunde',
+    article: 'die',
+    plural: 'Stunden',
+    arabic: 'الساعة',
+    example: 'Die Stunde dauert sechzig Minuten.',
+    exampleAr: 'الساعة تدوم ستين دقيقة.'
+  }
 ];
