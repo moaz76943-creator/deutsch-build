@@ -1,4 +1,4 @@
-# Compliance Status — December 24, 2026
+# Compliance Status — December 25, 2026
 
 **App:** Deutsch بالعربي (com.deutschbilarabi.app)
 **Status:** Production-ready for Google Play
@@ -13,7 +13,7 @@
 - INTERNET, storage, media, and other sensitive permissions explicitly removed via tools:node="remove"
 - Fully offline-first; no off-device data transmission possible
 - Data safety: Declare "No" collection/sharing; pure on-device mic processing does not count as collection
-- Privacy policy: Live at https://deutsch-bilarabi-privacy.netlify.app/privacy.html and in-repo PRIVACY_POLICY.md (synchronized and last updated Dec 24, 2026; verified consistent)
+- Privacy policy: Live at https://deutsch-bilarabi-privacy.netlify.app/privacy.html and in-repo PRIVACY_POLICY.md (synchronized and last updated Dec 25, 2026; verified consistent; now includes technical quality thresholds note)
 
 ## Security & Integrity
 - Release signing mandatory (Play App Signing recommended)
@@ -32,7 +32,7 @@
 
 ## Android Developer Verification
 - Effective September 30, 2026: Apps must be registered to a verified developer. Enforcement active in Brazil, Indonesia, Singapore, and Thailand on certified devices; global rollout planned for 2027 (starting January 2027 with major stores including Google Play).
-- **Post-deadline action (as of Dec 24, 2026):** The September 30 registration deadline has passed. Confirm package registration status for com.deutschbilarabi.app immediately in Play Console Home page. Unregistered packages risk global removal from Google Play and install blocks on certified devices in the initial enforcement regions.
+- **Post-deadline action (as of Dec 25, 2026):** The September 30 registration deadline has passed. Confirm package registration status for com.deutschbilarabi.app immediately in Play Console Home page. Unregistered packages risk global removal from Google Play and install blocks on certified devices in the initial enforcement regions.
 - For Google Play apps using Play App Signing, 99% are auto-registered based on the signing key held by Google. Identity verification is already satisfied via the existing Play developer account.
 - If the package is not shown as registered, complete the manual registration flow in Play Console (upload signed APK or follow the claim process). Also register any distribution outside Play if needed for the Android Developer Console.
 - Global expansion begins January 2027 in partnership with major stores; continue monitoring Play Console for any new registration requirements.
@@ -43,6 +43,7 @@
 - **Memory**: Device-tiered P90 limits (e.g., ~2 GB foreground on 4 GB devices, scaling upward; bitmap caps ~200 MB background / 400 MB cached). Offline-first design and minimal native surface help keep footprint low.
 - **DEX**: Apps with >10 MB uncompressed DEX must achieve ≥25% across applicable optimization, shrinking, and obfuscation metrics (R8 recommended). Current release configuration already enables minifyEnabled + shrinkResources + R8/ProGuard optimization, which aligns with the threshold. Profile installer and baseline profiles are present for startup performance.
 - Continue monitoring with Android Studio Profiler and Play Console Android Vitals before each release.
+- Documented in privacy policy for transparency.
 
 ## Risks of Rejection
 - None identified against current policies (User Data, Data safety, Permissions, Target API, 16 KB page size, Core App Quality, upcoming adaptive and technical quality requirements, developer verification).
@@ -54,4 +55,4 @@
 - Monitor Play Console for any new technical quality warnings related to memory or DEX size starting February 15, 2027, and for developer verification global rollout beginning January 2027.
 - When building a release, set EXPECTED_SIGNATURE_SHA256 (now enforced by Gradle) so the anti-repackaging check is active.
 
-Verified against official Google Play / Android Developers documentation as of December 24, 2026. One compliance improvement applied: synchronized and updated the public privacy policy (Netlify-hosted) to December 24, 2026 to ensure exact consistency with in-repo policy, reflect the mandatory EXPECTED_SIGNATURE_SHA256 integrity check, and include latest verification notes. This reduces rejection risk under User Data and Data safety policies requiring an accurate, accessible privacy policy.
+Verified against official Google Play / Android Developers documentation as of December 25, 2026. One compliance improvement applied: updated in-repo privacy policy to December 25, 2026 and added an explicit section documenting preparation for the February 15, 2027 technical quality thresholds (memory/DEX). This improves transparency under User Data policy and reduces risk of future visibility reductions.
