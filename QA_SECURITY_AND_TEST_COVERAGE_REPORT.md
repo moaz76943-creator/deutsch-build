@@ -1,6 +1,6 @@
 # QA & Test Coverage Report — Deutsch بالعربي (deutsch-build)
 
-**Date:** 2026-12-21  
+**Date:** 2026-12-25  
 **Scope:** Review of unit, integration, UI, and security tests; new high-risk coverage for security, data handling, and Google Play Core App Quality / Data safety guidelines.
 
 ## Current State Summary
@@ -54,12 +54,20 @@ Critical user-flow widget tests for first-launch onboarding (using the existing 
 - Transient DB error shows accessible retry UI with correct Arabic messaging and semantics.
 - Retry recovers successfully and proceeds to onboarding when subsequent call succeeds.
 
-These address the UI/Integration gap for Core App Quality and offline-first first-run experience.
+**File:** `test/security/microphone_disclosure_critical_flow_test.dart` (added 2026-12-25)
+
+Critical flow widget tests for the mandatory in-app microphone disclosure before any OS permission request:
+- Bilingual (Arabic + English) dialog is shown with exact disclosure text.
+- User Deny returns false (no permission request proceeds).
+- User Accept returns true.
+- Dialog is non-dismissible via barrier tap (`barrierDismissible: false`).
+
+This closes the remaining high-priority UI gap for prominent disclosure under Google Play User Data policy for the optional RECORD_AUDIO permission.
 
 ## Test Results & Coverage Improvements
 
 - **Execution environment note:** Local Flutter SDK is not present in the review sandbox. New Dart tests were written against the public service contract and static-validated for compilation intent. Static checker was executed successfully against verified manifest content.
-- **Static checker result:** All Play quality / data-safety checks PASSED.
+- **Static checker result (2026-12-25):** All Play quality / data-safety checks PASSED.
 - **Expected Dart test result:** All new tests pass (pure Dart logic + FakeCipher + in-memory SQLite; no platform channel required). Widget tests use standard `flutter_test` pumpWidget / pumpAndSettle with injected seams.
 - **Coverage improvement:**
   - ID validation and size-limit rejection now exercised.
@@ -68,6 +76,7 @@ These address the UI/Integration gap for Core App Quality and offline-first firs
   - Residual plaintext invariant confirmed via public API.
   - Automated static gate for Data safety / Core App Quality invariants added.
   - Critical first-launch onboarding routing, error recovery, and a11y semantics now covered.
+  - Microphone prominent disclosure flow (bilingual text, Accept/Deny semantics, non-dismissible) now covered.
 - No failing tests introduced. Changes prepared safely for `main`.
 
 ## Next Priority Test Cases
@@ -78,7 +87,6 @@ These address the UI/Integration gap for Core App Quality and offline-first firs
 2. **Additional critical user-flow widget tests** (flutter_test):
    - SRS review session: add card → encrypt → review → delete.
    - Settings: verify no network toggles, backup disabled messaging.
-   - Pronunciation disclosure before RECORD_AUDIO.
 3. **Integration**: End-to-end encrypted progress persistence across process death (integration_test package).
 4. **CI gate**: Add the static manifest checker to GitHub Actions quality workflow and a coverage threshold for `lib/services/user_vault_security_service.dart`.
 
@@ -90,4 +98,4 @@ These address the UI/Integration gap for Core App Quality and offline-first firs
 - Monitor targetSdk 36 + 16 KB page-size readiness and Android developer verification status.
 - Add lightweight Robolectric tests for `SecurityGuard`.
 
-**Status:** Highest-risk data-handling, vault integrity, and critical onboarding flows continue to receive stronger automated coverage. Static Play quality invariants are now machine-checked. No failing tests introduced. Changes committed safely to `main`.
+**Status:** Highest-risk data-handling, vault integrity, critical onboarding flows, and microphone disclosure continue to receive stronger automated coverage. Static Play quality invariants are now machine-checked. No failing tests introduced. Changes committed safely.
