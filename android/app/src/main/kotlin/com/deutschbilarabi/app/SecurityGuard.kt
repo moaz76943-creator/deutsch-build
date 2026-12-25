@@ -14,12 +14,13 @@ import java.security.MessageDigest
 
 /**
  * Lightweight runtime integrity checks suitable for Google Play offline apps.
- * Detects common root indicators, Magisk, attached debuggers, emulators, advanced Frida, and Xposed.
+ * Detects common root indicators, Magisk, attached debuggers, emulators, advanced Frida, Xposed, and common modding tools.
  * Includes optional APK signature verification to detect repackaging/modding.
  * In release builds, suspicious environments cause the app to exit early.
  * Keep checks simple, fast, and non-network to preserve offline-first design.
  * Key methods annotated for enhanced Google Play Automatic Integrity Protection / anti-tamper.
  * Enhanced Frida detection: default port 27042, process names, maps, pipes, unix sockets.
+ * Added detection for Lucky Patcher, GameGuardian, and other common RE/modding packages.
  */
 object SecurityGuard {
     // Expected SHA-256 of the release signing certificate (hex, lowercase).
@@ -36,7 +37,8 @@ object SecurityGuard {
                 isTraced() ||
                 hasSuspiciousProperties() ||
                 !isSignatureValid(context) ||
-                isMagiskHideDetected()
+                isMagiskHideDetected() ||
+                isModdingToolsDetected(context)
     }
 
     private fun isDebuggerAttached(): Boolean =
@@ -263,5 +265,62 @@ object SecurityGuard {
         } catch (_: Exception) {
             false
         }
+    }
+
+    /**
+     * Detects common reverse-engineering and modding tools that facilitate app cracking,
+     * memory editing, or patching. Helps prevent data theft and unauthorized modifications.
+     */
+    @PlayAutomaticIntegrityProtection
+    private fun isModdingToolsDetected(context: Context): Boolean {
+        val moddingPackages = arrayOf(
+            "com.chelpus.lackypatch",
+            "com.dimonvideo.luckypatcher",
+            "com.android.vending.billing.InAppBillingService.LUCK",
+            "com.android.vending.billing.InAppBillingService.LOCK",
+            "com.cih.game_cih",
+            "org.sbtools.gamehack",
+            "com.gamecih2",
+            "com.gamecih",
+            "com.speedsoftware.rootexplorer",
+            "com.jrummy.root.browserfree",
+            "com.jrummy.busybox.installer",
+            "com.zachspong.temprootremovejb",
+            "com.ramdroid.appquarantine",
+            "eu.chainfire.adbd",
+            "com.koushikdutta.rommanager",
+            "com.koushikdutta.rommanager.license",
+            "com.android.vending.billing.InAppBillingService.COIN",
+            "com.chelpus.luckypatcher",
+            "catch_.me_.if_.you_.can_",
+            "com.blackmartalpha",
+            "org.blackmart.market",
+            "com.allinone.free",
+            "com.repodroid.app",
+            "org.creeplays.hack",
+            "com.baseappfull.fwd",
+            "com.zmapp",
+            "com.dv.marketmod.installer",
+            "org.mobilism.android",
+            "com.android.wp.net.log",
+            "com.android.camera.update",
+            "cc.madkite.freedom",
+            "com.solohsu.android.edxp.manager",
+            "org.meowcat.edxposed.manager",
+            "com.xmodgame",
+            "com.cih.gamecih",
+            "com.charles.lpoqasert",
+            "catch_.me_.if_.you_.can_",
+            "com.dv.marketmod.installer",
+            "com.android.vending.billing.InAppBillingService.LUCK"
+        )
+        val pm = context.packageManager
+        for (pkg in moddingPackages) {
+            try {
+                pm.getPackageInfo(pkg, 0)
+                return true
+            } catch (_: PackageManager.NameNotFoundException) {}
+        }
+        return false
     }
 }
