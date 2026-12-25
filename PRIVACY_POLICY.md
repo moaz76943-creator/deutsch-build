@@ -1,6 +1,6 @@
 # Privacy Policy for Deutsch بالعربي
 
-**Last updated:** December 24, 2026
+**Last updated:** December 25, 2026
 
 **Developer / Entity:** moaz76943-creator (matches Google Play developer account listing)
 
@@ -90,6 +90,12 @@ Because the app stores data only locally on your device and does not create user
 - RTL / localization support: Explicitly enabled via android:supportsRtl="true" on the application tag to ensure proper right-to-left layout mirroring for Arabic users, aligning with Core App Quality guidelines for internationalization.
 - No Play Integrity or other network-dependent integrity APIs are included, consistent with the fully offline design. Integrity is maintained through Play App Signing, code minification, and platform sandboxing. Basic runtime checks for debugger/root/emulator are present in release builds. Signature verification via BuildConfig.EXPECTED_SIGNATURE_SHA256 is **mandatory for release builds** (Gradle fails if unset when a release task is requested), strengthening anti-repackaging protection.
 
+## Technical Quality Thresholds (February 15, 2027)
+
+Google Play is introducing technical quality thresholds effective February 15, 2027 for dynamic memory usage, bitmap memory, and DEX code optimization. Apps exceeding limits may face reduced visibility or publishing restrictions.
+
+This offline-first app is designed with a minimal native surface and optimized release configuration (minifyEnabled + shrinkResources + R8/ProGuard) to stay well within expected device-tiered limits. We monitor with Android Vitals and profilers before releases. No user data is involved in these metrics.
+
 ## Children's Privacy
 
 The app is suitable for general audiences. We do not knowingly collect data from children under 13.
@@ -104,4 +110,4 @@ For questions about this privacy policy or data practices, contact the developer
 
 ---
 
-**Compliance notes:** Link the public URL in Play Console App content (Privacy policy). Complete Data safety form accurately matching the answers above (no collection/sharing). Provide in-app link and prominent disclosure before RECORD_AUDIO (mandatory). The public URL is live on Netlify. Target SDK 36, signing, 16 KB page size support for native libs, offline permissions, adaptive basics, and RTL supportsRtl=true are in place for production readiness. Verified December 24, 2026 against current Google Play policies. January 27, 2027 Contacts and Location Permissions policy updates do not apply. April 2027 Tier 3 adaptive requirements are prepared for via resizeableActivity and configChanges. Confirm Android developer verification status on Play Console Home page (protections active since Sept 30, 2026 in select regions; global rollout beginning January 2027).
+**Compliance notes:** Link the public URL in Play Console App content (Privacy policy). Complete Data safety form accurately matching the answers above (no collection/sharing). Provide in-app link and prominent disclosure before RECORD_AUDIO (mandatory). The public URL is live on Netlify. Target SDK 36, signing, 16 KB page size support for native libs, offline permissions, adaptive basics, and RTL supportsRtl=true are in place for production readiness. Verified December 25, 2026 against current Google Play policies. January 27, 2027 Contacts and Location Permissions policy updates do not apply. April 2027 Tier 3 adaptive requirements are prepared for via resizeableActivity and configChanges. Confirm Android developer verification status on Play Console Home page (protections active since Sept 30, 2026 in select regions; global rollout beginning January 2027). Technical quality thresholds (Feb 15, 2027) are addressed via offline design and R8 optimization.
