@@ -50,6 +50,19 @@ class MainActivity : FlutterActivity() {
                             "debuggerAbsent" to !compromised // covered in isCompromised
                         ))
                     }
+                    "requestPlayIntegrityToken" -> {
+                        val projectNumber = call.argument<Long>("cloudProjectNumber") ?: 0L
+                        if (projectNumber == 0L) {
+                            result.error("INVALID_ARGUMENT", "cloudProjectNumber required", null)
+                            return@setMethodCallHandler
+                        }
+                        PlayIntegrityManager.requestIntegrityToken(
+                            this,
+                            projectNumber,
+                            onSuccess = { token -> result.success(token) },
+                            onError = { e -> result.error("INTEGRITY_ERROR", e.message, null) }
+                        )
+                    }
                     else -> result.notImplemented()
                 }
             }
