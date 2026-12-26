@@ -115,3 +115,23 @@ All prior optimizations remain intact. Security posture unchanged (fully offline
 **Next step recommendation:** Incrementally replace hard-coded values in high-traffic lists (e.g. verb_pages, home_screen, grammar_hub) with the constants, then measure. Consider adding a thin wrapper widget `OptimizedListView` if the pattern repeats further.
 
 All prior optimizations remain intact. Security posture unchanged.
+
+## OptimizedListView Wrapper + Verb Pages Migration (2026-12-26)
+
+**Change:** Added `lib/core/performance/optimized_list_view.dart` (`OptimizedListView`) that wraps `ListView.builder` with the centralized defaults (`cacheExtent: kListCacheExtent`, `addAutomaticKeepAlives: kListAddAutomaticKeepAlives`) and automatically wraps each item in `RepaintBoundary`. Migrated both the main verb conjugation list and the favorites list in `lib/ui_v35/verb_pages.dart` to use the new widget.
+
+**Why:** Verb conjugation lists can contain hundreds of complex cards (multiple Texts, IconButtons, nested layouts) for active learners. The wrapper eliminates magic numbers, guarantees consistent paint isolation and memory behavior, and makes future list screens one-liner efficient. RepaintBoundary was previously applied manually; now it is the default.
+
+**Expected impact (measurable):**
+- Lower retained widget count and peak RSS while scrolling long verb lists (estimated 5-15% reduction on mid-range devices vs. default ListView, matching prior list work).
+- Fewer dropped frames on fling because of the moderate cacheExtent + paint isolation.
+- Slightly better battery from reduced overdraw and GC.
+- No functional change, no new permissions, fully offline-first preserved.
+- Slightly smaller future maintenance cost (one place to tune list performance).
+
+**Before:** Explicit but duplicated `cacheExtent` / `addAutomaticKeepAlives` / manual `RepaintBoundary` on the two lists.
+**After:** Single `OptimizedListView` that encodes the proven settings.
+
+**Measurement recommendation:** Profile a long scroll session of VerbConjugationPage (with many verbs) in Android Studio Memory/CPU profiler or `flutter run --profile`. Compare RSS and frame times before/after. Also verify no extra rebuilds via Flutter DevTools.
+
+All prior optimizations (baseline profiles, R8, WorkManager, ImageCache, deferred loading) remain intact. Security posture unchanged.
