@@ -1,6 +1,6 @@
 # Privacy Policy for Deutsch بالعربي
 
-**Last updated:** December 25, 2026
+**Last updated:** December 26, 2026
 
 **Developer / Entity:** moaz76943-creator (matches Google Play developer account listing)
 
@@ -20,7 +20,7 @@ The app is designed to function entirely without an internet connection. Learnin
 
 - **Purpose:** The optional pronunciation trainer feature may request microphone access to record your voice for on-device speech analysis or practice (e.g., comparing pronunciation). Permission is requested at the time of use (not at app launch), immediately after a prominent in-app disclosure explaining the purpose, and the feature degrades gracefully if denied.
 - **Collection:** Audio is processed **locally on your device only**. We do not transmit, store on servers, or share audio recordings. Per Google Play Data safety guidelines, pure on-device processing that never leaves the device is not considered "collection" or "sharing".
-- **Data Safety:** No voice data is collected or shared off the device. Declare "No" for Audio files / Voice or sound recordings in the Play Console Data safety form.
+- **Data Safety:** No voice data is collected or shared off the device. Declare "No" for Audio files / Voice or sound recordings in the Play Console Data safety form. Do not select any data types as collected or shared.
 - You can deny the permission; text-based practice remains available.
 - **Required prominent disclosure (must be shown in-app, clearly visible, before the system permission dialog):** "Deutsch بالعربي needs access to your microphone to analyze your pronunciation on-device for practice. Audio never leaves your device and is not stored or shared." This disclosure is mandatory under Google Play User Data policy for sensitive permissions. The system dialog is only shown after the user acknowledges the in-app disclosure. Bilingual (AR/EN) version is implemented in the app.
 
@@ -49,10 +49,10 @@ The app does **not** collect or access:
 
 ## Data Safety Declaration (for Google Play)
 
-Exact answers for the Play Console Data safety form (must match this policy):
+Exact answers for the Play Console Data safety form (must match this policy and the binary):
 
-- **Does your app collect or share any of the required user data types?** No
-- **Data collected:** None. On-device processing of optional microphone input does not leave the device and is not declared as collected data. No network access exists, so no off-device transmission is possible.
+- **Does your app collect or share any of the required user data types?** **No**
+- **Data collected:** None. On-device processing of optional microphone input does not leave the device and is not declared as collected data. No network access exists, so no off-device transmission is possible. Do not select any data types (including Audio files).
 - **Data shared:** None.
 - **Is all of the user data collected by your app encrypted in transit?** N/A (no data collected; no network traffic from the app).
 - **Do you provide a way for users to request that their data is deleted?** Yes — see the dedicated section below. Uninstalling the app removes all local data. No server-side data exists.
@@ -110,4 +110,4 @@ For questions about this privacy policy or data practices, contact the developer
 
 ---
 
-**Compliance notes:** Link the public URL in Play Console App content (Privacy policy). Complete Data safety form accurately matching the answers above (no collection/sharing). Provide in-app link and prominent disclosure before RECORD_AUDIO (mandatory). The public URL is live on Netlify. Target SDK 36, signing, 16 KB page size support for native libs, offline permissions, adaptive basics, and RTL supportsRtl=true are in place for production readiness. Verified December 25, 2026 against current Google Play policies. January 27, 2027 Contacts and Location Permissions policy updates do not apply. April 2027 Tier 3 adaptive requirements are prepared for via resizeableActivity and configChanges. Confirm Android developer verification status on Play Console Home page (protections active since Sept 30, 2026 in select regions; global rollout beginning January 2027). Technical quality thresholds (Feb 15, 2027) are addressed via offline design and R8 optimization.
+**Compliance notes:** Link the public URL in Play Console App content (Privacy policy). Complete Data safety form accurately matching the answers above (answer No to collection/sharing; do not declare Audio files). Provide in-app link and prominent disclosure before RECORD_AUDIO (mandatory). The public URL is live on Netlify. Target SDK 36, signing, 16 KB page size support for native libs, offline permissions, adaptive basics, and RTL supportsRtl=true are in place for production readiness. Verified December 26, 2026 against current Google Play policies. January 27, 2027 Contacts and Location Permissions policy updates do not apply. April 2027 Tier 3 adaptive requirements are prepared for via resizeableActivity and configChanges. Confirm Android developer verification status on Play Console Home page (protections active since Sept 30, 2026 in select regions; global rollout beginning January 2027). Technical quality thresholds (Feb 15, 2027) are addressed via offline design and R8 optimization.
