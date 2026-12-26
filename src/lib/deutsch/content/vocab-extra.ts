@@ -2768,5 +2768,295 @@ export const vocabExtra = [
     arabic: 'الزهرة',
     example: 'Die Blume ist rot.',
     exampleAr: 'الزهرة حمراء.'
+  },
+  {
+    id: 'v-extra-1557',
+    type: 'verb',
+    infinitive: 'kaufen',
+    arabic: 'يشتري',
+    conjugation: {
+      ich: 'kaufe',
+      du: 'kaufst',
+      er: 'kauft',
+      wir: 'kaufen',
+      ihr: 'kauft',
+      sie_pl: 'kaufen',
+      präteritum: 'kaufte',
+      perfekt: 'hat gekauft',
+      aux: 'haben'
+    },
+    example: 'Ich kaufe Brot im Supermarkt.',
+    exampleAr: 'أنا أشتري الخبز في السوبرماركت.'
+  },
+  {
+    id: 'v-extra-1558',
+    type: 'verb',
+    infinitive: 'verkaufen',
+    arabic: 'يبيع',
+    conjugation: {
+      ich: 'verkaufe',
+      du: 'verkaufst',
+      er: 'verkauft',
+      wir: 'verkaufen',
+      ihr: 'verkauft',
+      sie_pl: 'verkaufen',
+      präteritum: 'verkaufte',
+      perfekt: 'hat verkauft',
+      aux: 'haben'
+    },
+    example: 'Er verkauft sein altes Auto.',
+    exampleAr: 'هو يبيع سيارته القديمة.'
+  },
+  {
+    id: 'v-extra-1559',
+    type: 'verb',
+    infinitive: 'fahren',
+    arabic: 'يقود / يسافر',
+    conjugation: {
+      ich: 'fahre',
+      du: 'fährst',
+      er: 'fährt',
+      wir: 'fahren',
+      ihr: 'fahrt',
+      sie_pl: 'fahren',
+      präteritum: 'fuhr',
+      perfekt: 'ist gefahren',
+      aux: 'sein'
+    },
+    example: 'Wir fahren mit dem Zug nach Berlin.',
+    exampleAr: 'نحن نسافر بالقطار إلى برلين.'
+  },
+  {
+    id: 'v-extra-1560',
+    type: 'verb',
+    infinitive: 'fliegen',
+    arabic: 'يطير',
+    conjugation: {
+      ich: 'fliege',
+      du: 'fliegst',
+      er: 'fliegt',
+      wir: 'fliegen',
+      ihr: 'fliegt',
+      sie_pl: 'fliegen',
+      präteritum: 'flog',
+      perfekt: 'ist geflogen',
+      aux: 'sein'
+    },
+    example: 'Das Flugzeug fliegt nach Kairo.',
+    exampleAr: 'الطائرة تطير إلى القاهرة.'
+  },
+  {
+    id: 'v-extra-1561',
+    type: 'verb',
+    infinitive: 'schwimmen',
+    arabic: 'يسبح',
+    conjugation: {
+      ich: 'schwimme',
+      du: 'schwimmst',
+      er: 'schwimmt',
+      wir: 'schwimmen',
+      ihr: 'schwimmt',
+      sie_pl: 'schwimmen',
+      präteritum: 'schwamm',
+      perfekt: 'ist geschwommen',
+      aux: 'sein'
+    },
+    example: 'Die Kinder schwimmen im See.',
+    exampleAr: 'الأطفال يسبحون في البحيرة.'
+  },
+  {
+    id: 'v-extra-1562',
+    type: 'verb',
+    infinitive: 'tanzen',
+    arabic: 'يرقص',
+    conjugation: {
+      ich: 'tanze',
+      du: 'tanzt',
+      er: 'tanzt',
+      wir: 'tanzen',
+      ihr: 'tanzt',
+      sie_pl: 'tanzen',
+      präteritum: 'tanzte',
+      perfekt: 'hat getanzt',
+      aux: 'haben'
+    },
+    example: 'Sie tanzt gerne auf Partys.',
+    exampleAr: 'هي تحب الرقص في الحفلات.'
+  },
+  {
+    id: 'v-extra-1563',
+    type: 'verb',
+    infinitive: 'singen',
+    arabic: 'يغني',
+    conjugation: {
+      ich: 'singe',
+      du: 'singst',
+      er: 'singt',
+      wir: 'singen',
+      ihr: 'singt',
+      sie_pl: 'singen',
+      präteritum: 'sang',
+      perfekt: 'hat gesungen',
+      aux: 'haben'
+    },
+    example: 'Wir singen ein deutsches Lied.',
+    exampleAr: 'نحن نغني أغنية ألمانية.'
+  },
+  {
+    id: 'v-extra-1564',
+    type: 'verb',
+    infinitive: 'lachen',
+    arabic: 'يضحك',
+    conjugation: {
+      ich: 'lache',
+      du: 'lachst',
+      er: 'lacht',
+      wir: 'lachen',
+      ihr: 'lacht',
+      sie_pl: 'lachen',
+      präteritum: 'lachte',
+      perfekt: 'hat gelacht',
+      aux: 'haben'
+    },
+    example: 'Er lacht über den Witz.',
+    exampleAr: 'هو يضحك على النكتة.'
+  },
+  {
+    id: 'v-extra-1565',
+    type: 'verb',
+    infinitive: 'weinen',
+    arabic: 'يبكي',
+    conjugation: {
+      ich: 'weine',
+      du: 'weinst',
+      er: 'weint',
+      wir: 'weinen',
+      ihr: 'weint',
+      sie_pl: 'weinen',
+      präteritum: 'weinte',
+      perfekt: 'hat geweint',
+      aux: 'haben'
+    },
+    example: 'Das Baby weint, weil es Hunger hat.',
+    exampleAr: 'الطفل يبكي لأنه جائع.'
+  },
+  {
+    id: 'v-extra-1566',
+    type: 'verb',
+    infinitive: 'helfen',
+    arabic: 'يساعد',
+    conjugation: {
+      ich: 'helfe',
+      du: 'hilfst',
+      er: 'hilft',
+      wir: 'helfen',
+      ihr: 'helft',
+      sie_pl: 'helfen',
+      präteritum: 'half',
+      perfekt: 'hat geholfen',
+      aux: 'haben'
+    },
+    example: 'Kannst du mir bitte helfen?',
+    exampleAr: 'هل يمكنك مساعدتي من فضلك؟'
+  },
+  {
+    id: 'v-extra-1567',
+    type: 'noun',
+    word: 'Auto',
+    article: 'das',
+    plural: 'Autos',
+    arabic: 'السيارة',
+    example: 'Das Auto ist neu und schnell.',
+    exampleAr: 'السيارة جديدة وسريعة.'
+  },
+  {
+    id: 'v-extra-1568',
+    type: 'noun',
+    word: 'Zug',
+    article: 'der',
+    plural: 'Züge',
+    arabic: 'القطار',
+    example: 'Der Zug kommt pünktlich an.',
+    exampleAr: 'القطار يصل في الوقت المحدد.'
+  },
+  {
+    id: 'v-extra-1569',
+    type: 'noun',
+    word: 'Flugzeug',
+    article: 'das',
+    plural: 'Flugzeuge',
+    arabic: 'الطائرة',
+    example: 'Das Flugzeug startet um zehn Uhr.',
+    exampleAr: 'الطائرة تقلع الساعة العاشرة.'
+  },
+  {
+    id: 'v-extra-1570',
+    type: 'noun',
+    word: 'Bus',
+    article: 'der',
+    plural: 'Busse',
+    arabic: 'الحافلة',
+    example: 'Der Bus fährt zur Stadtmitte.',
+    exampleAr: 'الحافلة تذهب إلى وسط المدينة.'
+  },
+  {
+    id: 'v-extra-1571',
+    type: 'noun',
+    word: 'Bahnhof',
+    article: 'der',
+    plural: 'Bahnhöfe',
+    arabic: 'محطة القطار',
+    example: 'Wir treffen uns am Bahnhof.',
+    exampleAr: 'نلتقي في محطة القطار.'
+  },
+  {
+    id: 'v-extra-1572',
+    type: 'noun',
+    word: 'Stadt',
+    article: 'die',
+    plural: 'Städte',
+    arabic: 'المدينة',
+    example: 'Die Stadt ist sehr groß.',
+    exampleAr: 'المدينة كبيرة جداً.'
+  },
+  {
+    id: 'v-extra-1573',
+    type: 'noun',
+    word: 'Dorf',
+    article: 'das',
+    plural: 'Dörfer',
+    arabic: 'القرية',
+    example: 'Das Dorf liegt in den Bergen.',
+    exampleAr: 'القرية تقع في الجبال.'
+  },
+  {
+    id: 'v-extra-1574',
+    type: 'noun',
+    word: 'Straße',
+    article: 'die',
+    plural: 'Straßen',
+    arabic: 'الشارع',
+    example: 'Die Straße ist lang und breit.',
+    exampleAr: 'الشارع طويل وواسع.'
+  },
+  {
+    id: 'v-extra-1575',
+    type: 'noun',
+    word: 'Markt',
+    article: 'der',
+    plural: 'Märkte',
+    arabic: 'السوق',
+    example: 'Auf dem Markt gibt es frisches Obst.',
+    exampleAr: 'في السوق يوجد فاكهة طازجة.'
+  },
+  {
+    id: 'v-extra-1576',
+    type: 'noun',
+    word: 'Supermarkt',
+    article: 'der',
+    plural: 'Supermärkte',
+    arabic: 'السوبرماركت',
+    example: 'Der Supermarkt ist bis 22 Uhr geöffnet.',
+    exampleAr: 'السوبرماركت مفتوح حتى الساعة العاشرة مساءً.'
   }
 ];
