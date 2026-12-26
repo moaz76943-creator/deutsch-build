@@ -7,6 +7,7 @@ import android.os.Looper
 import android.speech.tts.TextToSpeech
 import android.view.WindowManager
 import androidx.core.view.WindowCompat
+import androidx.work.Constraints
 import androidx.work.ExistingPeriodicWorkPolicy
 import androidx.work.PeriodicWorkRequestBuilder
 import androidx.work.WorkManager
@@ -103,6 +104,9 @@ class MainActivity : FlutterActivity() {
                 result.notImplemented()
             }
         }
+
+        // Schedule deferred offline cache maintenance after first frame (lighter startup path)
+        scheduleCacheMaintenance()
     }
 
     override fun onCreate(savedInstanceState: Bundle?) {
@@ -120,14 +124,17 @@ class MainActivity : FlutterActivity() {
         }
         captureProcessText(intent)
 
-        // Schedule deferred offline cache maintenance (no network, no security impact)
-        scheduleCacheMaintenance()
+        // WorkManager scheduling moved to after first frame for slightly better TTID
     }
 
     private fun scheduleCacheMaintenance() {
+        val constraints = Constraints.Builder()
+            .setRequiresBatteryNotLow(true)
+            .setRequiresDeviceIdle(true)
+            .build()
         val request = PeriodicWorkRequestBuilder<CacheMaintenanceWorker>(
             6, TimeUnit.HOURS // Conservative interval for mid-range devices
-        ).build()
+        ).setConstraints(constraints).build()
         WorkManager.getInstance(this).enqueueUniquePeriodicWork(
             "cache_maintenance",
             ExistingPeriodicWorkPolicy.KEEP,
