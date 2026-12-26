@@ -1,5 +1,24 @@
 # Performance Optimizations — Deutsch بالعربي
 
+## OptimizedListView Wrapper (2026-12-26)
+
+**Change:** Added `lib/core/performance/optimized_list_view.dart` — a thin wrapper around `ListView.builder` that defaults to the centralized constants (`kListCacheExtent = 300`, `kListAddAutomaticKeepAlives = false`) and optionally wraps items in `RepaintBoundary`.
+
+**Why:** Multiple screens already hard-code the same proven settings. A single widget makes the optimal configuration the default, speeds up new list screens, reduces magic numbers, and prevents accidental regressions. Aligns with the earlier constants file.
+
+**Expected impact:**
+- Faster feature development (one-liner high-quality lists).
+- Consistent scroll smoothness and lower memory/GC pressure on vocabulary, curriculum, grammar, and reading lists.
+- Optional paint isolation for dense item UIs.
+- Zero impact on security (R8, integrity checks, offline-first, no permissions or network).
+
+**Before:** Manual `cacheExtent: 300` + `addAutomaticKeepAlives: false` (or defaults) on each screen.
+**After:** `OptimizedListView.builder(...)` with defaults ready.
+
+**Next step recommendation:** Incrementally adopt on high-traffic lists (e.g. verb_pages, home_screen, grammar_hub, OfflineLexiconHub) and measure with Android Studio profiler or Macrobenchmark. Keep existing hard-coded screens until measured adoption.
+
+All prior optimizations (baseline profiles, R8, WorkManager cache trim, ImageCache limits, deferred loading) remain intact. Security posture unchanged.
+
 ## Baseline Profiles (2026-12-19)
 
 **Change:** Populated `android/app/src/main/baseline-prof.txt` (previously empty placeholder) with critical hot methods for Flutter engine init, MainActivity lifecycle, first frame draw, layout, and paint.
