@@ -30,13 +30,14 @@ void main() {
     await tester.pumpAndSettle();
 
     // Prominent disclosure must appear
-    expect(find.textContaining('المايكروفون'), findsWidgets);
+    expect(find.textContaining('الميكروفون'), findsWidgets);
     expect(find.textContaining('microphone'), findsWidgets);
-    expect(find.textContaining('لن تغادر'), findsWidgets); // never leaves device
+    expect(find.textContaining('never leaves'), findsWidgets); // never leaves device
+    expect(find.textContaining('لا يُرفع'), findsWidgets);
     expect(find.byType(AlertDialog), findsOneWidget);
 
     // Reject path
-    await tester.tap(find.text('رفض'));
+    await tester.tap(find.text('رفض / Deny'));
     await tester.pumpAndSettle();
     expect(result, isFalse);
 
@@ -44,7 +45,7 @@ void main() {
     result = null;
     await tester.tap(find.text('Start'));
     await tester.pumpAndSettle();
-    await tester.tap(find.text('قبول'));
+    await tester.tap(find.text('موافق / Accept'));
     await tester.pumpAndSettle();
     expect(result, isTrue);
   });
