@@ -3350,5 +3350,295 @@ export const vocabExtra = [
     arabic: 'الصحيفة',
     example: 'Mein Vater liest jeden Morgen die Zeitung.',
     exampleAr: 'أبي يقرأ الصحيفة كل صباح.'
+  },
+{
+    id: 'v-extra-1597',
+    type: 'verb',
+    infinitive: 'kaufen',
+    arabic: 'يشتري',
+    conjugation: {
+      ich: 'kaufe',
+      du: 'kaufst',
+      er: 'kauft',
+      wir: 'kaufen',
+      ihr: 'kauft',
+      sie_pl: 'kaufen',
+      präteritum: 'kaufte',
+      perfekt: 'hat gekauft',
+      aux: 'haben'
+    },
+    example: 'Ich kaufe frisches Brot im Supermarkt.',
+    exampleAr: 'أشتري خبزاً طازجاً من السوبرماركت.'
+  },
+  {
+    id: 'v-extra-1598',
+    type: 'verb',
+    infinitive: 'verkaufen',
+    arabic: 'يبيع',
+    conjugation: {
+      ich: 'verkaufe',
+      du: 'verkaufst',
+      er: 'verkauft',
+      wir: 'verkaufen',
+      ihr: 'verkauft',
+      sie_pl: 'verkaufen',
+      präteritum: 'verkaufte',
+      perfekt: 'hat verkauft',
+      aux: 'haben'
+    },
+    example: 'Sie verkauft ihr altes Fahrrad.',
+    exampleAr: 'هي تبيع دراجتها القديمة.'
+  },
+  {
+    id: 'v-extra-1599',
+    type: 'verb',
+    infinitive: 'zahlen',
+    arabic: 'يدفع',
+    conjugation: {
+      ich: 'zahle',
+      du: 'zahlst',
+      er: 'zahlt',
+      wir: 'zahlen',
+      ihr: 'zahlt',
+      sie_pl: 'zahlen',
+      präteritum: 'zahlte',
+      perfekt: 'hat gezahlt',
+      aux: 'haben'
+    },
+    example: 'Wir zahlen die Rechnung bar.',
+    exampleAr: 'ندفع الفاتورة نقداً.'
+  },
+  {
+    id: 'v-extra-1600',
+    type: 'verb',
+    infinitive: 'wohnen',
+    arabic: 'يسكن / يعيش',
+    conjugation: {
+      ich: 'wohne',
+      du: 'wohnst',
+      er: 'wohnt',
+      wir: 'wohnen',
+      ihr: 'wohnt',
+      sie_pl: 'wohnen',
+      präteritum: 'wohnte',
+      perfekt: 'hat gewohnt',
+      aux: 'haben'
+    },
+    example: 'Er wohnt seit zwei Jahren in Berlin.',
+    exampleAr: 'هو يسكن في برلين منذ سنتين.'
+  },
+  {
+    id: 'v-extra-1601',
+    type: 'verb',
+    infinitive: 'arbeiten',
+    arabic: 'يعمل',
+    conjugation: {
+      ich: 'arbeite',
+      du: 'arbeitest',
+      er: 'arbeitet',
+      wir: 'arbeiten',
+      ihr: 'arbeitet',
+      sie_pl: 'arbeiten',
+      präteritum: 'arbeitete',
+      perfekt: 'hat gearbeitet',
+      aux: 'haben'
+    },
+    example: 'Meine Mutter arbeitet in einem Krankenhaus.',
+    exampleAr: 'والدتي تعمل في مستشفى.'
+  },
+  {
+    id: 'v-extra-1602',
+    type: 'verb',
+    infinitive: 'studieren',
+    arabic: 'يدرس (جامعة)',
+    conjugation: {
+      ich: 'studiere',
+      du: 'studierst',
+      er: 'studiert',
+      wir: 'studieren',
+      ihr: 'studiert',
+      sie_pl: 'studieren',
+      präteritum: 'studierte',
+      perfekt: 'hat studiert',
+      aux: 'haben'
+    },
+    example: 'Ich studiere Informatik an der Universität.',
+    exampleAr: 'أدرس علم الحاسوب في الجامعة.'
+  },
+  {
+    id: 'v-extra-1603',
+    type: 'verb',
+    infinitive: 'kochen',
+    arabic: 'يطبخ',
+    conjugation: {
+      ich: 'koche',
+      du: 'kochst',
+      er: 'kocht',
+      wir: 'kochen',
+      ihr: 'kocht',
+      sie_pl: 'kochen',
+      präteritum: 'kochte',
+      perfekt: 'hat gekocht',
+      aux: 'haben'
+    },
+    example: 'Heute Abend kochen wir Pasta.',
+    exampleAr: 'هذا المساء نطبخ المعكرونة.'
+  },
+  {
+    id: 'v-extra-1604',
+    type: 'verb',
+    infinitive: 'essen',
+    arabic: 'يأكل',
+    conjugation: {
+      ich: 'esse',
+      du: 'isst',
+      er: 'isst',
+      wir: 'essen',
+      ihr: 'esst',
+      sie_pl: 'essen',
+      präteritum: 'aß',
+      perfekt: 'hat gegessen',
+      aux: 'haben'
+    },
+    example: 'Was isst du zum Frühstück?',
+    exampleAr: 'ماذا تأكل في الإفطار؟'
+  },
+  {
+    id: 'v-extra-1605',
+    type: 'verb',
+    infinitive: 'trinken',
+    arabic: 'يشرب',
+    conjugation: {
+      ich: 'trinke',
+      du: 'trinkst',
+      er: 'trinkt',
+      wir: 'trinken',
+      ihr: 'trinkt',
+      sie_pl: 'trinken',
+      präteritum: 'trank',
+      perfekt: 'hat getrunken',
+      aux: 'haben'
+    },
+    example: 'Ich trinke jeden Morgen Kaffee.',
+    exampleAr: 'أشرب القهوة كل صباح.'
+  },
+  {
+    id: 'v-extra-1606',
+    type: 'verb',
+    infinitive: 'schlafen',
+    arabic: 'ينام',
+    conjugation: {
+      ich: 'schlafe',
+      du: 'schläfst',
+      er: 'schläft',
+      wir: 'schlafen',
+      ihr: 'schlaft',
+      sie_pl: 'schlafen',
+      präteritum: 'schlief',
+      perfekt: 'hat geschlafen',
+      aux: 'haben'
+    },
+    example: 'Die Kinder schlafen schon.',
+    exampleAr: 'الأطفال ينامون بالفعل.'
+  },
+  {
+    id: 'v-extra-1607',
+    type: 'noun',
+    word: 'Tisch',
+    article: 'der',
+    plural: 'Tische',
+    arabic: 'الطاولة',
+    example: 'Der Tisch ist aus Holz.',
+    exampleAr: 'الطاولة من الخشب.'
+  },
+  {
+    id: 'v-extra-1608',
+    type: 'noun',
+    word: 'Stuhl',
+    article: 'der',
+    plural: 'Stühle',
+    arabic: 'الكرسي',
+    example: 'Setz dich bitte auf den Stuhl.',
+    exampleAr: 'اجلس من فضلك على الكرسي.'
+  },
+  {
+    id: 'v-extra-1609',
+    type: 'noun',
+    word: 'Tür',
+    article: 'die',
+    plural: 'Türen',
+    arabic: 'الباب',
+    example: 'Die Tür ist offen.',
+    exampleAr: 'الباب مفتوح.'
+  },
+  {
+    id: 'v-extra-1610',
+    type: 'noun',
+    word: 'Schlüssel',
+    article: 'der',
+    plural: 'Schlüssel',
+    arabic: 'المفتاح',
+    example: 'Wo ist mein Schlüssel?',
+    exampleAr: 'أين مفتاحي؟'
+  },
+  {
+    id: 'v-extra-1611',
+    type: 'noun',
+    word: 'Auto',
+    article: 'das',
+    plural: 'Autos',
+    arabic: 'السيارة',
+    example: 'Unser Auto ist rot.',
+    exampleAr: 'سيارتنا حمراء.'
+  },
+  {
+    id: 'v-extra-1612',
+    type: 'noun',
+    word: 'Bus',
+    article: 'der',
+    plural: 'Busse',
+    arabic: 'الحافلة',
+    example: 'Der Bus kommt in fünf Minuten.',
+    exampleAr: 'الحافلة تأتي بعد خمس دقائق.'
+  },
+  {
+    id: 'v-extra-1613',
+    type: 'noun',
+    word: 'Zug',
+    article: 'der',
+    plural: 'Züge',
+    arabic: 'القطار',
+    example: 'Wir fahren mit dem Zug nach München.',
+    exampleAr: 'نسافر بالقطار إلى ميونخ.'
+  },
+  {
+    id: 'v-extra-1614',
+    type: 'noun',
+    word: 'Bahnhof',
+    article: 'der',
+    plural: 'Bahnhöfe',
+    arabic: 'محطة القطار',
+    example: 'Der Bahnhof ist im Zentrum.',
+    exampleAr: 'محطة القطار في المركز.'
+  },
+  {
+    id: 'v-extra-1615',
+    type: 'noun',
+    word: 'Hotel',
+    article: 'das',
+    plural: 'Hotels',
+    arabic: 'الفندق',
+    example: 'Wir übernachten in einem kleinen Hotel.',
+    exampleAr: 'نبيت في فندق صغير.'
+  },
+  {
+    id: 'v-extra-1616',
+    type: 'noun',
+    word: 'Restaurant',
+    article: 'das',
+    plural: 'Restaurants',
+    arabic: 'المطعم',
+    example: 'Das Restaurant hat gute Pizza.',
+    exampleAr: 'المطعم لديه بيتزا جيدة.'
   }
 ];

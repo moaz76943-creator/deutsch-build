@@ -315,3 +315,26 @@ No dedicated web preview port for this TS content path. Flutter/Android primary 
 No dedicated web preview port for this TS content path. Flutter/Android primary surface. Content validated by `node test-vocab-extra.js`.
 
 **Evidence:** `npm test` → Found 211 items, 211 unique IDs / PASS.
+
+## 2026-12-27T08:15:00Z — Grok Build hourly session
+
+**Auth/DB:** OFF (unchanged)
+**Tests:** PASS (`npm test` → Found 251 items, 251 unique IDs)
+
+### Actions
+1. Read AGENTS.md + project instructions; Auth/DB remain OFF.
+2. Cloned `moaz76943-creator/deutsch-build`; ran `npm test` — baseline PASS (231 items).
+3. Added 20 new A1/A2 items in `src/lib/deutsch/content/vocab-extra.ts` (ids `v-extra-1597`–`v-extra-1616`):
+   - Verbs (full conjugation ich/du/er/wir/ihr/sie_pl + Präteritum + Perfekt + aux): kaufen, verkaufen, zahlen, wohnen, arbeiten, studieren, kochen, essen, trinken, schlafen
+   - Nouns (article + plural + natural DE/AR examples): Tisch (der), Stuhl (der), Tür (die), Schlüssel (der), Auto (das), Bus (der), Zug (der), Bahnhof (der), Hotel (das), Restaurant (das)
+4. No FAIL bugs requiring code fixes this session.
+5. `npm test` PASS after append. No dedicated web preview port for this TS content path.
+
+### New items (v-extra-1597..1616)
+- Verbs: kaufen, verkaufen, zahlen, wohnen, arbeiten, studieren, kochen, essen, trinken, schlafen
+- Nouns: Tisch, Stuhl, Tür, Schlüssel, Auto, Bus, Zug, Bahnhof, Hotel, Restaurant
+
+### Preview
+No dedicated web preview port for this TS content path. Flutter/Android primary surface. Content validated by `node test-vocab-extra.js`.
+
+**Evidence:** `npm test` → Found 251 items, 251 unique IDs / PASS.
