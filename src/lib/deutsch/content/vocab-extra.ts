@@ -3059,4 +3059,296 @@ export const vocabExtra = [
     example: 'Der Supermarkt ist bis 22 Uhr geöffnet.',
     exampleAr: 'السوبرماركت مفتوح حتى الساعة العاشرة مساءً.'
   }
+
+  ,
+  {
+    id: 'v-extra-1577',
+    type: 'verb',
+    infinitive: 'putzen',
+    arabic: 'ينظف',
+    conjugation: {
+      ich: 'putze',
+      du: 'putzt',
+      er: 'putzt',
+      wir: 'putzen',
+      ihr: 'putzt',
+      sie_pl: 'putzen',
+      präteritum: 'putzte',
+      perfekt: 'hat geputzt',
+      aux: 'haben'
+    },
+    example: 'Ich putze jeden Samstag das Bad.',
+    exampleAr: 'أنا أنظف الحمام كل سبت.'
+  },
+  {
+    id: 'v-extra-1578',
+    type: 'verb',
+    infinitive: 'suchen',
+    arabic: 'يبحث عن',
+    conjugation: {
+      ich: 'suche',
+      du: 'suchst',
+      er: 'sucht',
+      wir: 'suchen',
+      ihr: 'sucht',
+      sie_pl: 'suchen',
+      präteritum: 'suchte',
+      perfekt: 'hat gesucht',
+      aux: 'haben'
+    },
+    example: 'Wir suchen den Bahnhof.',
+    exampleAr: 'نحن نبحث عن محطة القطار.'
+  },
+  {
+    id: 'v-extra-1579',
+    type: 'verb',
+    infinitive: 'treffen',
+    arabic: 'يقابل / يلتقي',
+    conjugation: {
+      ich: 'treffe',
+      du: 'triffst',
+      er: 'trifft',
+      wir: 'treffen',
+      ihr: 'trefft',
+      sie_pl: 'treffen',
+      präteritum: 'traf',
+      perfekt: 'hat getroffen',
+      aux: 'haben'
+    },
+    example: 'Ich treffe meine Freunde im Café.',
+    exampleAr: 'ألتقي بأصدقائي في المقهى.'
+  },
+  {
+    id: 'v-extra-1580',
+    type: 'verb',
+    infinitive: 'bleiben',
+    arabic: 'يبقى',
+    conjugation: {
+      ich: 'bleibe',
+      du: 'bleibst',
+      er: 'bleibt',
+      wir: 'bleiben',
+      ihr: 'bleibt',
+      sie_pl: 'bleiben',
+      präteritum: 'blieb',
+      perfekt: 'ist geblieben',
+      aux: 'sein'
+    },
+    example: 'Wir bleiben heute zu Hause.',
+    exampleAr: 'نبقى اليوم في البيت.'
+  },
+  {
+    id: 'v-extra-1581',
+    type: 'verb',
+    infinitive: 'bringen',
+    arabic: 'يجلب / يحضر',
+    conjugation: {
+      ich: 'bringe',
+      du: 'bringst',
+      er: 'bringt',
+      wir: 'bringen',
+      ihr: 'bringt',
+      sie_pl: 'bringen',
+      präteritum: 'brachte',
+      perfekt: 'hat gebracht',
+      aux: 'haben'
+    },
+    example: 'Kannst du mir das Buch bringen?',
+    exampleAr: 'هل يمكنك أن تحضر لي الكتاب؟'
+  },
+  {
+    id: 'v-extra-1582',
+    type: 'verb',
+    infinitive: 'bestellen',
+    arabic: 'يطلب (طعام أو شيء)',
+    conjugation: {
+      ich: 'bestelle',
+      du: 'bestellst',
+      er: 'bestellt',
+      wir: 'bestellen',
+      ihr: 'bestellt',
+      sie_pl: 'bestellen',
+      präteritum: 'bestellte',
+      perfekt: 'hat bestellt',
+      aux: 'haben'
+    },
+    example: 'Wir bestellen Pizza zum Abendessen.',
+    exampleAr: 'نطلب بيتزا للعشاء.'
+  },
+  {
+    id: 'v-extra-1583',
+    type: 'verb',
+    infinitive: 'bekommen',
+    arabic: 'يحصل على / يتلقى',
+    conjugation: {
+      ich: 'bekomme',
+      du: 'bekommst',
+      er: 'bekommt',
+      wir: 'bekommen',
+      ihr: 'bekommt',
+      sie_pl: 'bekommen',
+      präteritum: 'bekam',
+      perfekt: 'hat bekommen',
+      aux: 'haben'
+    },
+    example: 'Sie bekommt morgen einen Brief.',
+    exampleAr: 'هي تتلقى رسالة غداً.'
+  },
+  {
+    id: 'v-extra-1584',
+    type: 'verb',
+    infinitive: 'erklären',
+    arabic: 'يشرح',
+    conjugation: {
+      ich: 'erkläre',
+      du: 'erklärst',
+      er: 'erklärt',
+      wir: 'erklären',
+      ihr: 'erklärt',
+      sie_pl: 'erklären',
+      präteritum: 'erklärte',
+      perfekt: 'hat erklärt',
+      aux: 'haben'
+    },
+    example: 'Der Lehrer erklärt die Grammatik.',
+    exampleAr: 'المعلم يشرح القواعد.'
+  },
+  {
+    id: 'v-extra-1585',
+    type: 'verb',
+    infinitive: 'zeigen',
+    arabic: 'يُظهر / يري',
+    conjugation: {
+      ich: 'zeige',
+      du: 'zeigst',
+      er: 'zeigt',
+      wir: 'zeigen',
+      ihr: 'zeigt',
+      sie_pl: 'zeigen',
+      präteritum: 'zeigte',
+      perfekt: 'hat gezeigt',
+      aux: 'haben'
+    },
+    example: 'Kannst du mir den Weg zeigen?',
+    exampleAr: 'هل يمكنك أن تريني الطريق؟'
+  },
+  {
+    id: 'v-extra-1586',
+    type: 'verb',
+    infinitive: 'danken',
+    arabic: 'يشكر',
+    conjugation: {
+      ich: 'danke',
+      du: 'dankst',
+      er: 'dankt',
+      wir: 'danken',
+      ihr: 'dankt',
+      sie_pl: 'danken',
+      präteritum: 'dankte',
+      perfekt: 'hat gedankt',
+      aux: 'haben'
+    },
+    example: 'Ich danke dir für die Hilfe.',
+    exampleAr: 'أشكرك على المساعدة.'
+  },
+  {
+    id: 'v-extra-1587',
+    type: 'noun',
+    word: 'Buch',
+    article: 'das',
+    plural: 'Bücher',
+    arabic: 'الكتاب',
+    example: 'Ich lese ein interessantes Buch.',
+    exampleAr: 'أقرأ كتاباً مثيراً للاهتمام.'
+  },
+  {
+    id: 'v-extra-1588',
+    type: 'noun',
+    word: 'Fenster',
+    article: 'das',
+    plural: 'Fenster',
+    arabic: 'النافذة',
+    example: 'Bitte mach das Fenster auf.',
+    exampleAr: 'من فضلك افتح النافذة.'
+  },
+  {
+    id: 'v-extra-1589',
+    type: 'noun',
+    word: 'Hand',
+    article: 'die',
+    plural: 'Hände',
+    arabic: 'اليد',
+    example: 'Wasche dir die Hände vor dem Essen.',
+    exampleAr: 'اغسل يديك قبل الأكل.'
+  },
+  {
+    id: 'v-extra-1590',
+    type: 'noun',
+    word: 'Fuß',
+    article: 'der',
+    plural: 'Füße',
+    arabic: 'القدم',
+    example: 'Mein linker Fuß tut weh.',
+    exampleAr: 'قدمي اليسرى تؤلمني.'
+  },
+  {
+    id: 'v-extra-1591',
+    type: 'noun',
+    word: 'Kopf',
+    article: 'der',
+    plural: 'Köpfe',
+    arabic: 'الرأس',
+    example: 'Er hat einen großen Kopf.',
+    exampleAr: 'هو لديه رأس كبير.'
+  },
+  {
+    id: 'v-extra-1592',
+    type: 'noun',
+    word: 'Auge',
+    article: 'das',
+    plural: 'Augen',
+    arabic: 'العين',
+    example: 'Sie hat blaue Augen.',
+    exampleAr: 'هي لديها عيون زرقاء.'
+  },
+  {
+    id: 'v-extra-1593',
+    type: 'noun',
+    word: 'Ohr',
+    article: 'das',
+    plural: 'Ohren',
+    arabic: 'الأذن',
+    example: 'Ich höre mit den Ohren.',
+    exampleAr: 'أسمع بالأذنين.'
+  },
+  {
+    id: 'v-extra-1594',
+    type: 'noun',
+    word: 'Nase',
+    article: 'die',
+    plural: 'Nasen',
+    arabic: 'الأنف',
+    example: 'Die Nase ist rot vom Schnupfen.',
+    exampleAr: 'الأنف أحمر بسبب الزكام.'
+  },
+  {
+    id: 'v-extra-1595',
+    type: 'noun',
+    word: 'Brot',
+    article: 'das',
+    plural: 'Brote',
+    arabic: 'الخبز',
+    example: 'Zum Frühstück esse ich Brot mit Käse.',
+    exampleAr: 'في الإفطار آكل خبزاً مع الجبن.'
+  },
+  {
+    id: 'v-extra-1596',
+    type: 'noun',
+    word: 'Zeitung',
+    article: 'die',
+    plural: 'Zeitungen',
+    arabic: 'الصحيفة',
+    example: 'Mein Vater liest jeden Morgen die Zeitung.',
+    exampleAr: 'أبي يقرأ الصحيفة كل صباح.'
+  }
 ];
