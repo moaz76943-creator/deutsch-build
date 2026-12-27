@@ -1,4 +1,4 @@
-# Compliance Status — December 26, 2026
+# Compliance Status — December 27, 2026
 
 **App:** Deutsch بالعربي (com.deutschbilarabi.app)
 **Status:** Production-ready for Google Play
@@ -32,8 +32,9 @@
 
 ## Android Developer Verification
 - Effective September 30, 2026: Apps must be registered to a verified developer. Enforcement active in Brazil, Indonesia, Singapore, and Thailand on certified devices; global rollout planned for 2027 (starting January 2027 with major stores including Google Play).
-- **Post-deadline action (as of Dec 26, 2026):** The September 30 registration deadline has passed. Confirm package registration status for com.deutschbilarabi.app immediately in Play Console Home page. Unregistered packages risk global removal from Google Play and install blocks on certified devices in the initial enforcement regions.
+- **Post-deadline action (as of Dec 27, 2026):** The September 30 registration deadline has passed. Confirm package registration status for com.deutschbilarabi.app immediately in Play Console Home page. Unregistered packages risk global removal from Google Play and install blocks on certified devices in the initial enforcement regions.
 - For Google Play apps using Play App Signing, 99% are auto-registered based on the signing key held by Google. Identity verification is already satisfied via the existing Play developer account.
+- Latest update (Dec 26, 2026 blog): Verification process is being rolled out to all developers in Play Console and Android Developer Console. Check status promptly.
 - If the package is not shown as registered, complete the manual registration flow in Play Console (upload signed APK or follow the claim process). Also register any distribution outside Play if needed for the Android Developer Console.
 - Global expansion begins January 2027 in partnership with major stores; continue monitoring Play Console for any new registration requirements.
 - Reference: https://developer.android.com/developer-verification
@@ -55,4 +56,4 @@
 - Monitor Play Console for any new technical quality warnings related to memory or DEX size starting February 15, 2027, and for developer verification global rollout beginning January 2027.
 - When building a release, set EXPECTED_SIGNATURE_SHA256 (now enforced by Gradle) so the anti-repackaging check is active.
 
-Verified against official Google Play / Android Developers documentation as of December 26, 2026. One compliance improvement applied: synchronized the in-repo PRIVACY_POLICY.md with the public privacy policy HTML (https://deutsch-bilarabi-privacy.netlify.app/privacy.html) to December 26, 2026, including refined Data safety language (explicit "Do not select any data types") and technical quality thresholds note. This ensures internal documentation matches the store-linked policy exactly, improving transparency under User Data policy.
+Verified against official Google Play / Android Developers documentation as of December 27, 2026. One compliance improvement applied: re-verified all key policies (target API 36, 16 KB page size Feb 1 2027, Data safety on-device exception, Core App Quality adaptive Tier 3 prep, developer verification status) and updated this status document with the latest Dec 26 verification rollout note. No code changes required; app remains production-ready.
