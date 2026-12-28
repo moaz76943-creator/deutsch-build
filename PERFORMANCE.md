@@ -134,3 +134,30 @@ All prior optimizations remain intact. Security posture unchanged.
 **Measurement recommendation:** Use Android Studio Memory/CPU profiler or `flutter run --profile` while scrolling a multi-turn dialogue transcript. Compare RSS and frame times before/after.
 
 This continues the pattern of efficient RecyclerView-equivalent (ListView.builder) optimizations, lazy evaluation, and centralized best practices. All prior work (baseline profiles, R8, WorkManager cache maintenance, ImageCache limits, deferred loading) remains intact. Security posture unchanged (fully offline-first, no new permissions or network).
+
+## OptimizedListView Wrapper (2026-12-28)
+
+**Change:** Added `lib/core/performance/optimized_list_view.dart` — a thin, drop-in `OptimizedListView` widget that wraps `ListView.builder` with the centralized constants (`cacheExtent: kListCacheExtent`, `addAutomaticKeepAlives: kListAddAutomaticKeepAlives`), recommended bottom padding, and optional `RepaintBoundary` wrapping of each item (enabled by default).
+
+**Why:** The pattern of tuned list settings has been applied manually to several high-traffic screens. A reusable widget makes the optimization the default path for new development, eliminates repeated boilerplate, reduces the chance of forgetting a setting, and accelerates feature work while guaranteeing consistent memory, scroll, and battery characteristics.
+
+**Expected impact:**
+- Development speed: new list screens can use `<OptimizedListView itemCount: ... itemBuilder: ... />` instead of configuring five performance parameters.
+- Consistency: all future lists automatically inherit proven mid-range device settings.
+- Runtime: same benefits as previous ListView optimizations (lower retained widgets, smoother flings, less GC) when adopted.
+- Zero impact on security, offline integrity, permissions, or binary size (pure UI helper).
+
+**Before:** Developers had to remember to import constants and manually set cacheExtent / keepAlives / RepaintBoundary on every list.
+**After:** One widget encapsulates the best practices; optional overrides remain available if a specific screen needs different behavior.
+
+**Usage example:**
+```dart
+OptimizedListView(
+  itemCount: words.length,
+  itemBuilder: (context, index) => VocabularyCard(word: words[index]),
+)
+```
+
+**Next step recommendation:** Incrementally migrate high-traffic existing lists (home_screen, grammar_hub, verb_pages, etc.) to `OptimizedListView` and re-measure. Consider a similar wrapper for other recurring patterns (e.g. glass cards).
+
+All prior optimizations remain intact. Security posture unchanged (fully offline-first, no new permissions or network).
