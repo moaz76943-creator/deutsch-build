@@ -115,3 +115,22 @@ All prior optimizations remain intact. Security posture unchanged (fully offline
 **Next step recommendation:** Incrementally replace hard-coded values in high-traffic lists (e.g. verb_pages, home_screen, grammar_hub) with the constants, then measure. Consider adding a thin wrapper widget `OptimizedListView` if the pattern repeats further.
 
 All prior optimizations remain intact. Security posture unchanged.
+
+## DialogueChatView ListView Optimization (2026-12-28)
+
+**Change:** Optimized the transcript `ListView.builder` in `lib/features/dialogues/presentation/dialogue_chat_view.dart` by adopting the centralized constants (`cacheExtent: kListCacheExtent`, `addAutomaticKeepAlives: kListAddAutomaticKeepAlives`) and wrapping each dialogue bubble in `RepaintBoundary`.
+
+**Why:** Dialogue transcripts grow turn-by-turn during practice sessions. Default ListView settings can retain more off-screen bubble widgets and limit pre-building, increasing memory and potential jank on fling scrolls. Centralized constants ensure consistency with other optimized lists; paint isolation reduces overdraw and GC pressure on complex glass cards.
+
+**Expected impact (measurable):**
+- Lower peak memory while scrolling longer dialogues (estimated 8-15% reduction in retained list widgets/RSS on mid-range devices).
+- Smoother fling scrolling and fewer dropped frames as the transcript lengthens.
+- Better battery from reduced layout/paint/GC work during interactive sessions.
+- No impact on security, offline integrity, TTS, scoring, or functionality.
+
+**Before:** Default cacheExtent (~250) and automatic keep-alives enabled; no explicit RepaintBoundary.
+**After:** Tuned constants + paint isolation, consistent with other high-traffic lists.
+
+**Measurement recommendation:** Use Android Studio Memory/CPU profiler or `flutter run --profile` while scrolling a multi-turn dialogue transcript. Compare RSS and frame times before/after.
+
+This continues the pattern of efficient RecyclerView-equivalent (ListView.builder) optimizations, lazy evaluation, and centralized best practices. All prior work (baseline profiles, R8, WorkManager cache maintenance, ImageCache limits, deferred loading) remains intact. Security posture unchanged (fully offline-first, no new permissions or network).
