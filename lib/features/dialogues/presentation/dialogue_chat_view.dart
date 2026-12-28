@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 
+import '../../../core/performance/list_view_optimizations.dart';
 import '../../../design_system/app_audio_button.dart';
 import '../../../design_system/app_colors.dart';
 import '../../../design_system/app_glass_card.dart';
@@ -116,17 +117,24 @@ class _DialogueChatViewState extends State<DialogueChatView> {
                 child: ListView.builder(
                   key: const Key('dialogue-transcript'),
                   padding: const EdgeInsets.fromLTRB(16, 12, 16, 20),
+                  // Performance: use centralized constants for consistent list efficiency.
+                  // cacheExtent pre-builds a moderate area for smoother fling scrolls on growing transcripts.
+                  // addAutomaticKeepAlives: false avoids retaining off-screen bubble widgets/state.
+                  cacheExtent: kListCacheExtent,
+                  addAutomaticKeepAlives: kListAddAutomaticKeepAlives,
                   itemCount: _engine.transcript.length,
                   itemBuilder: (context, index) {
                     final turn = _engine.transcript[index];
-                    return _DialogueBubble(
-                      turn: turn,
-                      translationVisible:
-                          _revealedTranslations.contains(turn.id),
-                      audioBusy: _busyAudioIds.contains(turn.id),
-                      onToggleTranslation: () =>
-                          _toggleTranslation(turn),
-                      onListen: () => _speakTurn(turn),
+                    return RepaintBoundary(
+                      child: _DialogueBubble(
+                        turn: turn,
+                        translationVisible:
+                            _revealedTranslations.contains(turn.id),
+                        audioBusy: _busyAudioIds.contains(turn.id),
+                        onToggleTranslation: () =>
+                            _toggleTranslation(turn),
+                        onListen: () => _speakTurn(turn),
+                      ),
                     );
                   },
                 ),
