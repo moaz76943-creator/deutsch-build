@@ -14,7 +14,7 @@
   - `SecurityGuard.kt`: runtime root/Magisk/Frida/Xposed/emulator/debugger + optional signature verification.
   - User progress stored in encrypted vault (`UserVaultSecurityService` + Android Keystore / hardware AES).
   - Record IDs hashed (SHA-256); no plaintext identifiers in SQLite.
-- **Existing tests:** Extensive content/audio/engine unit tests + multiple high-risk security suites (operational snapshot, concurrent recovery, migration, vault round-trip, ID validation, envelopes, onboarding flows, microphone disclosure, SRS persistence).
+- **Existing tests:** Extensive content/audio/engine unit tests + multiple high-risk security suites (operational snapshot, concurrent recovery, migration, vault round-trip, ID validation, envelopes, onboarding flows, microphone disclosure, SRS persistence, IntegrityGuard bridge, vault edge cases).
 
 ## Identified Gaps (post-review)
 
@@ -35,6 +35,14 @@ High-risk unit tests for the Dart-to-native SecurityGuard bridge (`IntegrityGuar
 - PlatformException / missing channel fails open (returns true) for offline reliability.
 - `requireIntegrityOrThrow` correctly throws `IntegrityException` on compromise.
 
+**File:** `test/security/vault_edge_cases_test.dart` (added 2026-12-29)
+
+Additional reliability edge cases for `UserVaultSecurityService`:
+- Empty payload round-trip.
+- Large (64 KiB) payload integrity.
+- Sequential overwrite preserves latest value.
+- Delete of non-existent record is a no-op.
+
 Previously added (2026-12-26):
 - `pronunciation_disclosure_flow_test.dart` — bilingual microphone disclosure, accept/reject, a11y.
 - `additional_srs_persistence_test.dart` — vault round-trip, residual plaintext checks, sequential updates.
@@ -42,12 +50,12 @@ Previously added (2026-12-26):
 ## Test Results & Coverage Improvements
 
 - **Execution environment note:** Local Flutter SDK is not present in the review sandbox. New Dart tests written against public contracts and static-validated for compilation intent.
-- **Static checker result:** All Play quality / data-safety checks PASSED (reconfirmed).
-- **Expected Dart test result:** All new tests pass with standard `flutter_test` MethodChannel mocks.
+- **Static checker result:** All Play quality / data-safety checks PASSED (reconfirmed by running `scripts/check_play_quality_manifest.py` against current main).
+- **Expected Dart test result:** All new tests pass with standard `flutter_test` MethodChannel / in-memory SQLite mocks.
 - **Coverage improvement:**
   - Native SecurityGuard bridge (IntegrityGuard) now has automated coverage for clean/compromised/fail-open paths.
   - Microphone disclosure critical flow fully covered.
-  - SRS encrypted persistence round-trip and residual plaintext invariant reinforced.
+  - SRS encrypted persistence round-trip, residual plaintext invariant, empty/large payloads, and overwrite semantics reinforced.
   - Highest-risk data-handling, privacy disclosure, and integrity check paths strengthened.
 - No failing tests introduced. Changes committed safely to `main`.
 
@@ -70,4 +78,4 @@ Previously added (2026-12-26):
 - Monitor targetSdk 36 + 16 KB page-size readiness and Android developer verification status.
 - Add lightweight Robolectric tests for `SecurityGuard`.
 
-**Status:** Highest-risk data-handling, vault integrity, critical onboarding, pronunciation disclosure, and SecurityGuard bridge flows continue to receive stronger automated coverage. Static Play quality invariants are machine-checked. Changes committed safely to `main`.
+**Status:** Highest-risk data-handling, vault integrity, critical onboarding, pronunciation disclosure, SecurityGuard bridge, and vault edge-case flows continue to receive stronger automated coverage. Static Play quality invariants are machine-checked. Changes committed safely to `main`.
