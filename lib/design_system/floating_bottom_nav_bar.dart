@@ -20,7 +20,6 @@ class FloatingBottomNavBar extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final colorScheme = Theme.of(context).colorScheme;
-    final isDark = Theme.of(context).brightness == Brightness.dark;
 
     return SafeArea(
       minimum: const EdgeInsets.fromLTRB(16, 0, 16, 14),
@@ -31,7 +30,7 @@ class FloatingBottomNavBar extends StatelessWidget {
           child: Container(
             padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 8),
             decoration: BoxDecoration(
-              gradient: isDark ? AppGradients.navBarGlassDark : AppGradients.navBarGlass,
+              gradient: AppGradients.navBarGlass,
               borderRadius: BorderRadius.circular(28),
               border: Border.all(
                 color: colorScheme.outline.withValues(alpha: 0.3),
