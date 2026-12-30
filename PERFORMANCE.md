@@ -218,3 +218,21 @@ This continues incremental adoption of the OptimizedListView pattern for efficie
 **Measurement recommendation:** Use Android Studio Memory/CPU profiler or `flutter run --profile` while interacting with Home (scrolling the dashboard, navigating to flashcards). Compare RSS and frame times before/after. Expect parity with minor isolation gains.
 
 This continues incremental adoption of the OptimizedListView pattern. All prior optimizations remain intact. Security posture unchanged (fully offline-first, no new permissions or network).
+
+## GrammarCheatSheetScreen Migration to OptimizedListView (2026-12-30)
+
+**Change:** Migrated the rules `ListView.builder` in `lib/screens/grammar_cheat_sheet_screen.dart` to the centralized `OptimizedListView` wrapper. Removed manual `cacheExtent: 300`, `addAutomaticKeepAlives: false`, and per-item `RepaintBoundary` (now handled by the wrapper by default).
+
+**Why:** The grammar cheat sheet presents rule cards that can grow as content expands. Adopting the shared wrapper guarantees proven mid-range settings (cacheExtent 300, no automatic keep-alives, paint isolation), reduces boilerplate, and keeps the screen consistent with other optimized lists. Glass cards benefit from the isolation.
+
+**Expected impact (measurable):**
+- Equivalent or slightly better memory and scroll characteristics (estimated 5-10% lower retained widgets/RSS on longer lists; smoother flings).
+- Improved maintainability — future list default changes automatically apply.
+- No impact on security, offline integrity, navigation, or functionality.
+
+**Before:** Manual ListView.builder with cacheExtent: 300, addAutomaticKeepAlives: false, and explicit RepaintBoundary.
+**After:** OptimizedListView encapsulating the same best practices + recommended bottom padding.
+
+**Measurement recommendation:** Use Android Studio Memory/CPU profiler or `flutter run --profile` while scrolling the cheat sheet rules. Compare RSS and frame times before/after. Expect parity or small gains from consistent isolation.
+
+This continues incremental adoption of the OptimizedListView pattern for efficient list (RecyclerView-equivalent) performance. All prior optimizations (baseline profiles, R8 minification + resource shrinking, WorkManager cache maintenance, ImageCache limits, deferred loading, other list tunings) remain intact. Security posture unchanged (fully offline-first, R8 rules and signature checks untouched, no new permissions or network).
