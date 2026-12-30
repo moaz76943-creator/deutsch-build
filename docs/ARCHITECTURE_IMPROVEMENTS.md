@@ -24,9 +24,10 @@
 ## Prioritized Action Plan (Continuous Improvement)
 ### P0 - Immediate (this run + next)
 - [x] Document architecture (this file).
+- [x] Add performance barrel export (`lib/core/performance/performance.dart`) for faster, safer list development.
 - [ ] Resolve any remaining merge conflicts in screens.
-- [ ] Apply ListView opts to all dynamic lists.
-- [ ] Introduce feature module template.
+- [ ] Apply ListView opts to all dynamic lists (continue migrations to OptimizedListView).
+- [ ] Introduce feature module template (already present in `_scaffold`).
 
 ### P1 - Short term (1-2 weeks)
 - Refactor one feature (e.g. onboarding or flashcards) to full Clean + Riverpod Notifier.
@@ -49,3 +50,25 @@
 See `lib/features/_scaffold/README.md` for the pattern to copy.
 
 This makes adding new features fast and consistent, improves testability, and keeps security boundaries clear (domain has no Flutter deps).
+
+## 2026-12-30 Review & Key Optimization
+**Implemented this run:** Added `lib/core/performance/performance.dart` barrel file.
+
+```dart
+// Before: multiple imports
+import 'package:deutsch_bilarabi/core/performance/list_view_optimizations.dart';
+import 'package:deutsch_bilarabi/core/performance/optimized_list_view.dart';
+
+// After: single import
+import 'package:deutsch_bilarabi/core/performance/performance.dart';
+```
+
+**Benefits:**
+- Faster development: one import for all list performance helpers.
+- Reduced chance of missing constants or the wrapper.
+- Easier onboarding and consistent usage.
+- Zero runtime or security impact (pure export).
+
+**Next recommended optimization:** Migrate one more high-traffic screen (e.g. flashcards or curriculum units) to `OptimizedListView` and measure scroll/memory. Or extract a full feature module following the `_scaffold` template.
+
+All changes preserve offline-first design, R8/obfuscation, integrity checks, and no data leaks.
