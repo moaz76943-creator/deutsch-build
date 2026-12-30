@@ -3641,4 +3641,295 @@ export const vocabExtra = [
     example: 'Das Restaurant hat gute Pizza.',
     exampleAr: 'المطعم لديه بيتزا جيدة.'
   }
+,
+{
+    id: 'v-extra-1617',
+    type: 'verb',
+    infinitive: 'lernen',
+    arabic: 'يتعلم',
+    conjugation: {
+      ich: 'lerne',
+      du: 'lernst',
+      er: 'lernt',
+      wir: 'lernen',
+      ihr: 'lernt',
+      sie_pl: 'lernen',
+      präteritum: 'lernte',
+      perfekt: 'hat gelernt',
+      aux: 'haben'
+    },
+    example: 'Ich lerne jeden Tag Deutsch.',
+    exampleAr: 'أتعلم الألمانية كل يوم.'
+  },
+  {
+    id: 'v-extra-1618',
+    type: 'verb',
+    infinitive: 'spielen',
+    arabic: 'يلعب',
+    conjugation: {
+      ich: 'spiele',
+      du: 'spielst',
+      er: 'spielt',
+      wir: 'spielen',
+      ihr: 'spielt',
+      sie_pl: 'spielen',
+      präteritum: 'spielte',
+      perfekt: 'hat gespielt',
+      aux: 'haben'
+    },
+    example: 'Die Kinder spielen im Garten.',
+    exampleAr: 'الأطفال يلعبون في الحديقة.'
+  },
+  {
+    id: 'v-extra-1619',
+    type: 'verb',
+    infinitive: 'kaufen',
+    arabic: 'يشتري',
+    conjugation: {
+      ich: 'kaufe',
+      du: 'kaufst',
+      er: 'kauft',
+      wir: 'kaufen',
+      ihr: 'kauft',
+      sie_pl: 'kaufen',
+      präteritum: 'kaufte',
+      perfekt: 'hat gekauft',
+      aux: 'haben'
+    },
+    example: 'Ich kaufe Brot im Supermarkt.',
+    exampleAr: 'أشتري الخبز من السوبرماركت.'
+  },
+  {
+    id: 'v-extra-1620',
+    type: 'verb',
+    infinitive: 'öffnen',
+    arabic: 'يفتح',
+    conjugation: {
+      ich: 'öffne',
+      du: 'öffnest',
+      er: 'öffnet',
+      wir: 'öffnen',
+      ihr: 'öffnet',
+      sie_pl: 'öffnen',
+      präteritum: 'öffnete',
+      perfekt: 'hat geöffnet',
+      aux: 'haben'
+    },
+    example: 'Kannst du bitte das Fenster öffnen?',
+    exampleAr: 'هل يمكنك فتح النافذة من فضلك؟'
+  },
+  {
+    id: 'v-extra-1621',
+    type: 'verb',
+    infinitive: 'schließen',
+    arabic: 'يغلق',
+    conjugation: {
+      ich: 'schließe',
+      du: 'schließt',
+      er: 'schließt',
+      wir: 'schließen',
+      ihr: 'schließt',
+      sie_pl: 'schließen',
+      präteritum: 'schloss',
+      perfekt: 'hat geschlossen',
+      aux: 'haben'
+    },
+    example: 'Wir schließen den Laden um 18 Uhr.',
+    exampleAr: 'نغلق المتجر الساعة السادسة مساءً.'
+  },
+  {
+    id: 'v-extra-1622',
+    type: 'verb',
+    infinitive: 'lesen',
+    arabic: 'يقرأ',
+    conjugation: {
+      ich: 'lese',
+      du: 'liest',
+      er: 'liest',
+      wir: 'lesen',
+      ihr: 'lest',
+      sie_pl: 'lesen',
+      präteritum: 'las',
+      perfekt: 'hat gelesen',
+      aux: 'haben'
+    },
+    example: 'Sie liest jeden Abend ein Buch.',
+    exampleAr: 'هي تقرأ كتاباً كل مساء.'
+  },
+  {
+    id: 'v-extra-1623',
+    type: 'verb',
+    infinitive: 'schreiben',
+    arabic: 'يكتب',
+    conjugation: {
+      ich: 'schreibe',
+      du: 'schreibst',
+      er: 'schreibt',
+      wir: 'schreiben',
+      ihr: 'schreibt',
+      sie_pl: 'schreiben',
+      präteritum: 'schrieb',
+      perfekt: 'hat geschrieben',
+      aux: 'haben'
+    },
+    example: 'Ich schreibe eine E-Mail an meinen Freund.',
+    exampleAr: 'أكتب بريداً إلكترونياً إلى صديقي.'
+  },
+  {
+    id: 'v-extra-1624',
+    type: 'verb',
+    infinitive: 'hören',
+    arabic: 'يسمع / يستمع',
+    conjugation: {
+      ich: 'höre',
+      du: 'hörst',
+      er: 'hört',
+      wir: 'hören',
+      ihr: 'hört',
+      sie_pl: 'hören',
+      präteritum: 'hörte',
+      perfekt: 'hat gehört',
+      aux: 'haben'
+    },
+    example: 'Hörst du die Musik?',
+    exampleAr: 'هل تسمع الموسيقى؟'
+  },
+  {
+    id: 'v-extra-1625',
+    type: 'verb',
+    infinitive: 'sehen',
+    arabic: 'يرى',
+    conjugation: {
+      ich: 'sehe',
+      du: 'siehst',
+      er: 'sieht',
+      wir: 'sehen',
+      ihr: 'seht',
+      sie_pl: 'sehen',
+      präteritum: 'sah',
+      perfekt: 'hat gesehen',
+      aux: 'haben'
+    },
+    example: 'Ich sehe den Film im Kino.',
+    exampleAr: 'أشاهد الفيلم في السينما.'
+  },
+  {
+    id: 'v-extra-1626',
+    type: 'verb',
+    infinitive: 'gehen',
+    arabic: 'يذهب',
+    conjugation: {
+      ich: 'gehe',
+      du: 'gehst',
+      er: 'geht',
+      wir: 'gehen',
+      ihr: 'geht',
+      sie_pl: 'gehen',
+      präteritum: 'ging',
+      perfekt: 'ist gegangen',
+      aux: 'sein'
+    },
+    example: 'Wir gehen morgen ins Museum.',
+    exampleAr: 'نذهب غداً إلى المتحف.'
+  },
+  {
+    id: 'v-extra-1627',
+    type: 'noun',
+    word: 'Buch',
+    article: 'das',
+    plural: 'Bücher',
+    arabic: 'الكتاب',
+    example: 'Dieses Buch ist sehr interessant.',
+    exampleAr: 'هذا الكتاب مثير للاهتمام جداً.'
+  },
+  {
+    id: 'v-extra-1628',
+    type: 'noun',
+    word: 'Heft',
+    article: 'das',
+    plural: 'Hefte',
+    arabic: 'الدفتر',
+    example: 'Schreib die Hausaufgabe ins Heft.',
+    exampleAr: 'اكتب الواجب في الدفتر.'
+  },
+  {
+    id: 'v-extra-1629',
+    type: 'noun',
+    word: 'Stift',
+    article: 'der',
+    plural: 'Stifte',
+    arabic: 'القلم',
+    example: 'Kann ich deinen Stift leihen?',
+    exampleAr: 'هل يمكنني استعارة قلمك؟'
+  },
+  {
+    id: 'v-extra-1630',
+    type: 'noun',
+    word: 'Schule',
+    article: 'die',
+    plural: 'Schulen',
+    arabic: 'المدرسة',
+    example: 'Die Schule beginnt um acht Uhr.',
+    exampleAr: 'المدرسة تبدأ الساعة الثامنة.'
+  },
+  {
+    id: 'v-extra-1631',
+    type: 'noun',
+    word: 'Lehrer',
+    article: 'der',
+    plural: 'Lehrer',
+    arabic: 'المعلم',
+    example: 'Der Lehrer erklärt die Grammatik.',
+    exampleAr: 'المعلم يشرح القواعد.'
+  },
+  {
+    id: 'v-extra-1632',
+    type: 'noun',
+    word: 'Freund',
+    article: 'der',
+    plural: 'Freunde',
+    arabic: 'الصديق',
+    example: 'Mein Freund kommt aus Ägypten.',
+    exampleAr: 'صديقي من مصر.'
+  },
+  {
+    id: 'v-extra-1633',
+    type: 'noun',
+    word: 'Familie',
+    article: 'die',
+    plural: 'Familien',
+    arabic: 'العائلة',
+    example: 'Unsere Familie isst zusammen.',
+    exampleAr: 'عائلتنا تأكل معاً.'
+  },
+  {
+    id: 'v-extra-1634',
+    type: 'noun',
+    word: 'Haus',
+    article: 'das',
+    plural: 'Häuser',
+    arabic: 'البيت / المنزل',
+    example: 'Wir haben ein großes Haus.',
+    exampleAr: 'لدينا منزل كبير.'
+  },
+  {
+    id: 'v-extra-1635',
+    type: 'noun',
+    word: 'Zimmer',
+    article: 'das',
+    plural: 'Zimmer',
+    arabic: 'الغرفة',
+    example: 'Mein Zimmer ist im ersten Stock.',
+    exampleAr: 'غرفتي في الطابق الأول.'
+  },
+  {
+    id: 'v-extra-1636',
+    type: 'noun',
+    word: 'Fenster',
+    article: 'das',
+    plural: 'Fenster',
+    arabic: 'النافذة',
+    example: 'Das Fenster ist kaputt.',
+    exampleAr: 'النافذة مكسورة.'
+  }
 ];

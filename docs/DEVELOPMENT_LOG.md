@@ -1,5 +1,33 @@
 # DEVELOPMENT LOG — Deutsch بالعربي
 
+## Session: 2026-12-30 08:05 UTC+3 (Hourly Grok Build)
+
+**Status:** COMPLETE — tests PASS; +20 A1/A2 items
+**Auth/DB:** OFF (unchanged)
+**Tests:** PASS (`npm test` → Found 271 items, 271 unique IDs)
+
+### Actions
+1. Read AGENTS.md. Auth/DB remain OFF.
+2. Cloned `moaz76943-creator/deutsch-build`; ran `npm test` — baseline PASS (251 items).
+3. Added 20 new A1/A2 items in `src/lib/deutsch/content/vocab-extra.ts` (ids `v-extra-1617`–`v-extra-1636`):
+   - Verbs (full conjugation ich/du/er/wir/ihr/sie_pl + Präteritum + Perfekt + aux): lernen, spielen, kaufen, öffnen, schließen, lesen, schreiben, hören, sehen, gehen
+   - Nouns (article + plural + natural DE/AR examples): Buch (das), Heft (das), Stift (der), Schule (die), Lehrer (der), Freund (der), Familie (die), Haus (das), Zimmer (das), Fenster (das)
+4. No FAIL bugs requiring code fixes this session.
+5. `npm test` PASS after append. No dedicated web preview port for this TS content path.
+
+### New items (v-extra-1617..1636)
+- Verbs: lernen, spielen, kaufen, öffnen, schließen, lesen, schreiben, hören, sehen, gehen
+- Nouns: Buch, Heft, Stift, Schule, Lehrer, Freund, Familie, Haus, Zimmer, Fenster
+
+### Preview
+No dedicated web preview port for this TS content path. Flutter/Android primary surface. Content validated by `node test-vocab-extra.js`.
+
+**Evidence:** `npm test` → Found 271 items, 271 unique IDs / PASS.
+
+---
+
+# DEVELOPMENT LOG — Deutsch بالعربي
+
 ## Session: 2026-12-27 06:04 UTC+3 (Hourly Grok Build)
 
 **Status:** COMPLETE — tests PASS; +20 A1/A2 items
