@@ -200,3 +200,21 @@ This continues incremental adoption of the OptimizedListView pattern for efficie
 **Measurement recommendation:** Use Android Studio Memory/CPU profiler or `flutter run --profile` while scrolling the full verb conjugation list (and a populated favorites list). Compare RSS and frame times before/after. Expect parity or small gains from consistent isolation.
 
 This continues incremental adoption of the OptimizedListView pattern for efficient list (RecyclerView-equivalent) performance on high-traffic learning screens. All prior optimizations (baseline profiles, R8 minification + resource shrinking, WorkManager cache maintenance, ImageCache limits, deferred loading, other list tunings) remain intact. Security posture unchanged (fully offline-first, R8 rules and signature checks untouched, no new permissions or network).
+
+## HomeScreen Migration to OptimizedListView (2026-12-30)
+
+**Change:** Migrated the main content `ListView.builder` in `lib/screens/home_screen.dart` to the centralized `OptimizedListView` wrapper. Preserved the slightly higher `cacheExtent: 400` (override) suited to the complex glass cards and responsive layout on the home dashboard. Removed the manual `RepaintBoundary` (now default in the wrapper).
+
+**Why:** Home is the primary entry screen with mixed complex cards (hero, feature cards, Semantics). Using the shared wrapper ensures consistency with other optimized lists, applies paint isolation by default, and reduces boilerplate while allowing the screen-specific cacheExtent override. Even with a small fixed item count, the isolation and settings improve scroll readiness and GC behavior if the dashboard grows.
+
+**Expected impact (measurable):**
+- Equivalent or slightly better memory and scroll characteristics (paint isolation on glass cards reduces overdraw; estimated small RSS win if items increase).
+- Improved maintainability — future default changes in OptimizedListView automatically benefit Home.
+- No impact on security, offline integrity, navigation, stats loading, or functionality.
+
+**Before:** Manual ListView.builder with cacheExtent: 400, addAutomaticKeepAlives: false, and explicit RepaintBoundary.
+**After:** OptimizedListView with cacheExtent override + default best practices.
+
+**Measurement recommendation:** Use Android Studio Memory/CPU profiler or `flutter run --profile` while interacting with Home (scrolling the dashboard, navigating to flashcards). Compare RSS and frame times before/after. Expect parity with minor isolation gains.
+
+This continues incremental adoption of the OptimizedListView pattern. All prior optimizations remain intact. Security posture unchanged (fully offline-first, no new permissions or network).
