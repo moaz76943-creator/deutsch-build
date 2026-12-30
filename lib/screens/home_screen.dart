@@ -3,6 +3,7 @@ import 'package:flutter/material.dart';
 import 'package:deutsch_bilarabi/features/explore/presentation/section_explorer_screen.dart';
 import 'package:deutsch_bilarabi/design_system/design_system.dart';
 import 'package:deutsch_bilarabi/services/database_service.dart';
+import 'package:deutsch_bilarabi/core/performance/optimized_list_view.dart';
 import 'flashcards_screen.dart';
 
 class HomeScreen extends StatefulWidget {
@@ -220,14 +221,11 @@ class _HomeScreenState extends State<HomeScreen> {
         gradient: isDark ? AppGradients.darkScaffold : AppGradients.lightScaffold,
       ),
       child: SafeArea(
-        child: ListView.builder(
+        child: OptimizedListView(
           padding: const EdgeInsets.fromLTRB(20, 16, 20, 96),
-          cacheExtent: 400,
-          addAutomaticKeepAlives: false,
+          cacheExtent: 400, // Slightly higher for complex glass cards on home
           itemCount: items.length,
-          itemBuilder: (context, index) => RepaintBoundary(
-            child: items[index],
-          ),
+          itemBuilder: (context, index) => items[index],
         ),
       ),
     );
