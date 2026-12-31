@@ -10,6 +10,7 @@ import '../../services/word_profile_service.dart';
 import '../../language/language_presentation.dart';
 import '../../models/word_profile.dart';
 import '../safe_ui.dart';
+import '../../core/performance/optimized_list_view.dart';
 
 class OfflineLexiconHub extends StatefulWidget {
   final LearnerRepository repo;
@@ -138,20 +139,16 @@ class _OfflineLexiconHubState extends State<OfflineLexiconHub> {
                       ),
                     ),
                   )
-                : ListView.builder(
+                : OptimizedListView(
                     padding: const EdgeInsets.symmetric(horizontal: 12),
-                    cacheExtent: 300,
-                    addAutomaticKeepAlives: false,
                     itemCount: results.length,
                     itemBuilder: (c, i) {
                       final x = results[i];
-                      return RepaintBoundary(
-                        child: _LexiconWordCard(
-                          item: x,
-                          profile: _profileFor(x),
-                          speak: _speak,
-                          presentation: widget.presentation,
-                        ),
+                      return _LexiconWordCard(
+                        item: x,
+                        profile: _profileFor(x),
+                        speak: _speak,
+                        presentation: widget.presentation,
                       );
                     },
                   ),
