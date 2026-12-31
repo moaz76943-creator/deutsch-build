@@ -3931,5 +3931,295 @@ export const vocabExtra = [
     arabic: 'النافذة',
     example: 'Das Fenster ist kaputt.',
     exampleAr: 'النافذة مكسورة.'
-  }
+  },
+{
+    id: 'v-extra-1637',
+    type: 'verb',
+    infinitive: 'anrufen',
+    arabic: 'يتصل (هاتفياً)',
+    conjugation: {
+      ich: 'rufe an',
+      du: 'rufst an',
+      er: 'ruft an',
+      wir: 'rufen an',
+      ihr: 'ruft an',
+      sie_pl: 'rufen an',
+      präteritum: 'rief an',
+      perfekt: 'hat angerufen',
+      aux: 'haben'
+    },
+    example: 'Ich rufe dich später an.',
+    exampleAr: 'سأتصل بك لاحقاً.'
+  },
+  {
+    id: 'v-extra-1638',
+    type: 'verb',
+    infinitive: 'besuchen',
+    arabic: 'يزور',
+    conjugation: {
+      ich: 'besuche',
+      du: 'besuchst',
+      er: 'besucht',
+      wir: 'besuchen',
+      ihr: 'besucht',
+      sie_pl: 'besuchen',
+      präteritum: 'besuchte',
+      perfekt: 'hat besucht',
+      aux: 'haben'
+    },
+    example: 'Wir besuchen unsere Großeltern am Wochenende.',
+    exampleAr: 'نحن نزور أجدادنا في نهاية الأسبوع.'
+  },
+  {
+    id: 'v-extra-1639',
+    type: 'verb',
+    infinitive: 'feiern',
+    arabic: 'يحتفل',
+    conjugation: {
+      ich: 'feiere',
+      du: 'feierst',
+      er: 'feiert',
+      wir: 'feiern',
+      ihr: 'feiert',
+      sie_pl: 'feiern',
+      präteritum: 'feierte',
+      perfekt: 'hat gefeiert',
+      aux: 'haben'
+    },
+    example: 'Die Familie feiert den Geburtstag.',
+    exampleAr: 'العائلة تحتفل بعيد الميلاد.'
+  },
+  {
+    id: 'v-extra-1640',
+    type: 'verb',
+    infinitive: 'einladen',
+    arabic: 'يدعو / يستضيف',
+    conjugation: {
+      ich: 'lade ein',
+      du: 'lädst ein',
+      er: 'lädt ein',
+      wir: 'laden ein',
+      ihr: 'ladet ein',
+      sie_pl: 'laden ein',
+      präteritum: 'lud ein',
+      perfekt: 'hat eingeladen',
+      aux: 'haben'
+    },
+    example: 'Ich lade dich zum Essen ein.',
+    exampleAr: 'أدعوك لتناول الطعام.'
+  },
+  {
+    id: 'v-extra-1641',
+    type: 'verb',
+    infinitive: 'antworten',
+    arabic: 'يجيب',
+    conjugation: {
+      ich: 'antworte',
+      du: 'antwortest',
+      er: 'antwortet',
+      wir: 'antworten',
+      ihr: 'antwortet',
+      sie_pl: 'antworten',
+      präteritum: 'antwortete',
+      perfekt: 'hat geantwortet',
+      aux: 'haben'
+    },
+    example: 'Er antwortet auf die Frage.',
+    exampleAr: 'هو يجيب على السؤال.'
+  },
+  {
+    id: 'v-extra-1642',
+    type: 'verb',
+    infinitive: 'fragen',
+    arabic: 'يسأل',
+    conjugation: {
+      ich: 'frage',
+      du: 'fragst',
+      er: 'fragt',
+      wir: 'fragen',
+      ihr: 'fragt',
+      sie_pl: 'fragen',
+      präteritum: 'fragte',
+      perfekt: 'hat gefragt',
+      aux: 'haben'
+    },
+    example: 'Kannst du den Lehrer fragen?',
+    exampleAr: 'هل يمكنك أن تسأل المعلم؟'
+  },
+  {
+    id: 'v-extra-1643',
+    type: 'verb',
+    infinitive: 'brauchen',
+    arabic: 'يحتاج',
+    conjugation: {
+      ich: 'brauche',
+      du: 'brauchst',
+      er: 'braucht',
+      wir: 'brauchen',
+      ihr: 'braucht',
+      sie_pl: 'brauchen',
+      präteritum: 'brauchte',
+      perfekt: 'hat gebraucht',
+      aux: 'haben'
+    },
+    example: 'Ich brauche Hilfe.',
+    exampleAr: 'أنا بحاجة إلى مساعدة.'
+  },
+  {
+    id: 'v-extra-1644',
+    type: 'verb',
+    infinitive: 'mögen',
+    arabic: 'يحب / يفضل',
+    conjugation: {
+      ich: 'mag',
+      du: 'magst',
+      er: 'mag',
+      wir: 'mögen',
+      ihr: 'mögt',
+      sie_pl: 'mögen',
+      präteritum: 'mochte',
+      perfekt: 'hat gemocht',
+      aux: 'haben'
+    },
+    example: 'Ich mag Kaffee sehr.',
+    exampleAr: 'أنا أحب القهوة كثيراً.'
+  },
+  {
+    id: 'v-extra-1645',
+    type: 'verb',
+    infinitive: 'können',
+    arabic: 'يستطيع / يمكن',
+    conjugation: {
+      ich: 'kann',
+      du: 'kannst',
+      er: 'kann',
+      wir: 'können',
+      ihr: 'könnt',
+      sie_pl: 'können',
+      präteritum: 'konnte',
+      perfekt: 'hat gekonnt',
+      aux: 'haben'
+    },
+    example: 'Kannst du Deutsch sprechen?',
+    exampleAr: 'هل تستطيع التحدث بالألمانية؟'
+  },
+  {
+    id: 'v-extra-1646',
+    type: 'verb',
+    infinitive: 'müssen',
+    arabic: 'يجب / عليه أن',
+    conjugation: {
+      ich: 'muss',
+      du: 'musst',
+      er: 'muss',
+      wir: 'müssen',
+      ihr: 'müsst',
+      sie_pl: 'müssen',
+      präteritum: 'musste',
+      perfekt: 'hat gemusst',
+      aux: 'haben'
+    },
+    example: 'Ich muss heute arbeiten.',
+    exampleAr: 'يجب أن أعمل اليوم.'
+  },
+  {
+    id: 'v-extra-1647',
+    type: 'noun',
+    word: 'Apfel',
+    article: 'der',
+    plural: 'Äpfel',
+    arabic: 'التفاحة',
+    example: 'Der Apfel ist rot und süß.',
+    exampleAr: 'التفاحة حمراء وحلوة.'
+  },
+  {
+    id: 'v-extra-1648',
+    type: 'noun',
+    word: 'Banane',
+    article: 'die',
+    plural: 'Bananen',
+    arabic: 'الموز',
+    example: 'Ich esse eine Banane zum Frühstück.',
+    exampleAr: 'آكل موزة على الفطور.'
+  },
+  {
+    id: 'v-extra-1649',
+    type: 'noun',
+    word: 'Orange',
+    article: 'die',
+    plural: 'Orangen',
+    arabic: 'البرتقالة',
+    example: 'Die Orange ist sehr saftig.',
+    exampleAr: 'البرتقالة عصيرية جداً.'
+  },
+  {
+    id: 'v-extra-1650',
+    type: 'noun',
+    word: 'Milch',
+    article: 'die',
+    plural: '—',
+    arabic: 'الحليب',
+    example: 'Möchtest du Milch im Kaffee?',
+    exampleAr: 'هل تريد حليباً في القهوة؟'
+  },
+  {
+    id: 'v-extra-1651',
+    type: 'noun',
+    word: 'Käse',
+    article: 'der',
+    plural: '—',
+    arabic: 'الجبن',
+    example: 'Der Käse schmeckt gut.',
+    exampleAr: 'الجبن طعمه جيد.'
+  },
+  {
+    id: 'v-extra-1652',
+    type: 'noun',
+    word: 'Fleisch',
+    article: 'das',
+    plural: '—',
+    arabic: 'اللحم',
+    example: 'Wir essen kein Fleisch.',
+    exampleAr: 'نحن لا نأكل لحماً.'
+  },
+  {
+    id: 'v-extra-1653',
+    type: 'noun',
+    word: 'Reis',
+    article: 'der',
+    plural: '—',
+    arabic: 'الأرز',
+    example: 'Reis ist ein Grundnahrungsmittel.',
+    exampleAr: 'الأرز غذاء أساسي.'
+  },
+  {
+    id: 'v-extra-1654',
+    type: 'noun',
+    word: 'Suppe',
+    article: 'die',
+    plural: 'Suppen',
+    arabic: 'الحساء',
+    example: 'Die Suppe ist noch heiß.',
+    exampleAr: 'الحساء لا يزال ساخناً.'
+  },
+  {
+    id: 'v-extra-1655',
+    type: 'noun',
+    word: 'Salat',
+    article: 'der',
+    plural: 'Salate',
+    arabic: 'السلطة',
+    example: 'Zum Mittagessen gibt es Salat.',
+    exampleAr: 'للغداء هناك سلطة.'
+  },
+  {
+    id: 'v-extra-1656',
+    type: 'noun',
+    word: 'Kuchen',
+    article: 'der',
+    plural: 'Kuchen',
+    arabic: 'الكعكة',
+    example: 'Zum Geburtstag backen wir Kuchen.',
+    exampleAr: 'في عيد الميلاد نخبز كعكة.'
+  },
 ];

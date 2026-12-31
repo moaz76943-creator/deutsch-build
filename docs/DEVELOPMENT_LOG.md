@@ -1,3 +1,29 @@
+## Session: 2026-12-31 10:07 UTC+3 (Hourly Grok Build)
+
+**Status:** COMPLETE — tests PASS; +20 A1/A2 items
+**Auth/DB:** OFF (unchanged)
+**Tests:** PASS (`npm test` → Found 291 items, 291 unique IDs)
+
+### Actions
+1. Read AGENTS.md. Auth/DB remain OFF.
+2. Cloned `moaz76943-creator/deutsch-build`; ran `npm test` — baseline PASS (271 items).
+3. Added 20 new A1/A2 items in `src/lib/deutsch/content/vocab-extra.ts` (ids `v-extra-1637`–`v-extra-1656`):
+   - Verbs (full conjugation ich/du/er/wir/ihr/sie_pl + Präteritum + Perfekt + aux): anrufen, besuchen, feiern, einladen, antworten, fragen, brauchen, mögen, können, müssen
+   - Nouns (article + plural + natural DE/AR examples): Apfel (der), Banane (die), Orange (die), Milch (die), Käse (der), Fleisch (das), Reis (der), Suppe (die), Salat (der), Kuchen (der)
+4. No FAIL bugs requiring code fixes this session.
+5. `npm test` PASS after append. No dedicated web preview port for this TS content path.
+
+### New items (v-extra-1637..1656)
+- Verbs: anrufen, besuchen, feiern, einladen, antworten, fragen, brauchen, mögen, können, müssen
+- Nouns: Apfel, Banane, Orange, Milch, Käse, Fleisch, Reis, Suppe, Salat, Kuchen
+
+### Preview
+No dedicated web preview port for this TS content path. Flutter/Android primary surface. Content validated by `node test-vocab-extra.js`.
+
+**Evidence:** `npm test` → Found 291 items, 291 unique IDs / PASS.
+
+---
+
 # DEVELOPMENT LOG — Deutsch بالعربي
 
 ## Session: 2026-12-30 08:05 UTC+3 (Hourly Grok Build)
