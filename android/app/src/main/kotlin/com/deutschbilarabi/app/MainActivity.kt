@@ -13,11 +13,15 @@ import androidx.work.WorkManager
 import io.flutter.embedding.android.FlutterActivity
 import io.flutter.embedding.engine.FlutterEngine
 import io.flutter.plugin.common.MethodChannel
+import kotlinx.coroutines.CoroutineScope
+import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.launch
 import java.util.concurrent.TimeUnit
 
 class MainActivity : FlutterActivity() {
     private lateinit var pronunciationSignalProbe: AndroidPronunciationSignalProbe
     private lateinit var offlineVoiceProbe: AndroidOfflineVoiceCapabilityProbe
+    private lateinit var playIntegrityHandler: PlayIntegrityHandler
 
     private var processTextChannel: MethodChannel? = null
     private var processTextListenerReady = false
@@ -29,6 +33,8 @@ class MainActivity : FlutterActivity() {
         super.configureFlutterEngine(flutterEngine)
         val messenger = flutterEngine.dartExecutor.binaryMessenger
 
+        playIntegrityHandler = PlayIntegrityHandler(this)
+
         // Critical security and storage channels stay on the startup path
         MethodChannel(messenger, AndroidSecureSessionStorage.CHANNEL_NAME)
             .setMethodCallHandler(AndroidSecureSessionStorage(this))
@@ -38,6 +44,7 @@ class MainActivity : FlutterActivity() {
             .setMethodCallHandler(AndroidUserVaultCipher(this))
 
         // Integrity channel for Dart-side checks (complements early onCreate exit)
+        // Supports local SecurityGuard + optional Play Integrity token request
         MethodChannel(messenger, "com.deutschbilarabi/integrity")
             .setMethodCallHandler { call, result ->
                 when (call.method) {
@@ -49,6 +56,14 @@ class MainActivity : FlutterActivity() {
                             "signatureValid" to true,
                             "debuggerAbsent" to !compromised // covered in isCompromised
                         ))
+                    }
+                    "requestPlayIntegrityToken" -> {
+                        // Async request; returns map with token or fallback
+                        CoroutineScope(Dispatchers.IO).launch {
+                            val nonce = call.argument<String>("nonce")
+                            val response = playIntegrityHandler.requestIntegrityToken(nonce)
+                            result.success(response)
+                        }
                     }
                     else -> result.notImplemented()
                 }
