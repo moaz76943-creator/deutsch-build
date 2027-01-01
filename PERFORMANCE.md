@@ -218,3 +218,22 @@ This continues incremental adoption of the OptimizedListView pattern for efficie
 **Measurement recommendation:** Use Android Studio Memory/CPU profiler or `flutter run --profile` while interacting with Home (scrolling the dashboard, navigating to flashcards). Compare RSS and frame times before/after. Expect parity with minor isolation gains.
 
 This continues incremental adoption of the OptimizedListView pattern. All prior optimizations remain intact. Security posture unchanged (fully offline-first, no new permissions or network).
+
+## DailyChallengesScreen Migration to OptimizedListView (2027-01-01)
+
+**Change:** Migrated the challenges `ListView.builder` in `lib/screens/daily_challenges_screen.dart` to the centralized `OptimizedListView` wrapper. Removed manual `cacheExtent`, `addAutomaticKeepAlives`, and per-item `RepaintBoundary` (now handled by the wrapper by default).
+
+**Why:** Daily Challenges is a frequently visited engagement screen. Although the list is currently short, using the shared wrapper ensures consistency with other optimized lists, applies proven mid-range settings (cacheExtent 300, no automatic keep-alives, paint isolation) automatically, reduces boilerplate, and future-proofs the screen if more challenges or dynamic items are added. Glass cards with gradients and nested text benefit from paint isolation.
+
+**Expected impact (measurable):**
+- Equivalent or slightly better memory and scroll characteristics for the challenges list (paint isolation reduces overdraw on glass cards; estimated small RSS/GC win).
+- Improved maintainability and consistency — future changes to list defaults automatically benefit this screen.
+- Slightly smaller source size and less chance of suboptimal settings.
+- No impact on security, offline integrity, streak/points display, or functionality.
+
+**Before:** Manually configured ListView.builder with cacheExtent: 300, addAutomaticKeepAlives: false, and explicit RepaintBoundary.
+**After:** OptimizedListView encapsulating the same best practices + recommended padding.
+
+**Measurement recommendation:** Use Android Studio Memory/CPU profiler or `flutter run --profile` while scrolling the daily challenges list. Compare RSS and frame times before/after. Expect parity with minor isolation gains.
+
+This continues incremental adoption of the OptimizedListView pattern for efficient list (RecyclerView-equivalent) performance. All prior optimizations (baseline profiles, R8 minification + resource shrinking, WorkManager cache maintenance, ImageCache limits, deferred loading, other list tunings) remain intact. Security posture unchanged (fully offline-first, R8 rules and signature checks untouched, no new permissions or network).
