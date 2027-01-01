@@ -1,3 +1,5 @@
+import 'dart:math' as math;
+
 /// FSRS (Free Spaced Repetition Scheduler) Engine
 ///
 /// Implements the FSRS algorithm for optimal spaced repetition of German vocabulary
@@ -37,12 +39,12 @@ class FsrsEngine {
 
     if (rating == 1) {
       // Again
-      newStability = w[11] * stability.pow(w[12]); // simplified
+      newStability = w[11] * math.pow(stability, w[12]);
       newDifficulty = (difficulty + w[6]).clamp(1.0, 10.0);
     } else {
       final hardPenalty = rating == 2 ? w[15] : 1.0;
       final easyBonus = rating == 4 ? w[16] : 1.0;
-      newStability = stability * (1 + math.exp(w[8]) * (11 - difficulty) * stability.pow(-w[9]) * hardPenalty * easyBonus);
+      newStability = stability * (1 + math.exp(w[8]) * (11 - difficulty) * math.pow(stability, -w[9]) * hardPenalty * easyBonus);
       newDifficulty = (difficulty - w[6] * (rating - 3)).clamp(1.0, 10.0);
     }
 
@@ -71,6 +73,3 @@ class FsrsEngine {
         'lapses': 0,
       };
 }
-
-// Note: Add 'import 'dart:math' as math;' at top in real file.
-// Full FSRS has more precise formulas; this provides the structure for fast integration.
