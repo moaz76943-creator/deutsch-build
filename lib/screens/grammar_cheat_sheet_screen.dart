@@ -38,6 +38,7 @@ class GrammarCheatSheetScreen extends StatelessWidget {
           child: Padding(
             padding: const EdgeInsets.all(16.0),
             child: OptimizedListView(
+              padding: EdgeInsets.zero, // Outer Padding already applied
               itemCount: rules.length,
               itemBuilder: (context, index) {
                 final rule = rules[index];
