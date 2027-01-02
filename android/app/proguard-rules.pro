@@ -39,6 +39,7 @@
 -dontusemixedcaseclassnames
 -overloadaggressively
 -flattenpackagehierarchy
+-ignorewarnings
 
 # Custom obfuscation dictionaries — significantly harder for reverse engineers (JADX etc.)
 -obfuscationdictionary obfuscation-dict.txt
@@ -54,7 +55,24 @@
     public static *** e(...);
 }
 
+# Additional log stripping for common libraries
+-assumenosideeffects class timber.log.Timber {
+    public static *** d(...);
+    public static *** v(...);
+    public static *** i(...);
+    public static *** w(...);
+    public static *** e(...);
+}
+
 # Prevent reflection-based reverse engineering of common entry points
 -keepclassmembers class * {
     @android.webkit.JavascriptInterface <methods>;
 }
+
+# Stronger protection: remove unused code more aggressively and hide more
+-dontpreverify
+-mergeinterfacesaggressively
+
+# Keep only essential for Play Integrity if used
+-keep class com.google.android.play.core.integrity.** { *; }
+-dontwarn com.google.android.play.core.integrity.**
