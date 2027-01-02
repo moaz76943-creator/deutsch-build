@@ -14,13 +14,15 @@ import java.security.MessageDigest
 
 /**
  * Lightweight runtime integrity checks suitable for Google Play offline apps.
- * Detects common root indicators, Magisk, attached debuggers, emulators, advanced Frida, Xposed, and common modding tools.
- * Includes optional APK signature verification to detect repackaging/modding.
+ * Detects common root indicators, Magisk, Zygisk, KernelSU, APatch, attached debuggers,
+ * emulators, advanced Frida, Xposed, and common modding tools.
+ * Includes APK signature verification to detect repackaging/modding.
  * In release builds, suspicious environments cause the app to exit early.
  * Keep checks simple, fast, and non-network to preserve offline-first design.
  * Key methods annotated for enhanced Google Play Automatic Integrity Protection / anti-tamper.
  * Enhanced Frida detection: default port 27042, process names, maps, pipes, unix sockets.
  * Added detection for Lucky Patcher, GameGuardian, and other common RE/modding packages.
+ * This version adds more modern root indicators and stronger anti-debug signals.
  */
 object SecurityGuard {
     // Expected SHA-256 of the release signing certificate (hex, lowercase).
@@ -38,7 +40,9 @@ object SecurityGuard {
                 hasSuspiciousProperties() ||
                 !isSignatureValid(context) ||
                 isMagiskHideDetected() ||
-                isModdingToolsDetected(context)
+                isModdingToolsDetected(context) ||
+                isAdvancedRootDetected() ||
+                isDebuggerPortOpen()
     }
 
     private fun isDebuggerAttached(): Boolean =
@@ -62,14 +66,17 @@ object SecurityGuard {
             "ro.debuggable" to "1",
             "ro.secure" to "0",
             "service.bootanim.exit" to "0",
-            "ro.build.selinux" to "0"
+            "ro.build.selinux" to "0",
+            "ro.boot.verifiedbootstate" to "orange",
+            "ro.boot.flash.locked" to "0",
+            "ro.boot.vbmeta.device_state" to "unlocked"
         )
         return try {
             val clazz = Class.forName("android.os.SystemProperties")
             val getMethod = clazz.getMethod("get", String::class.java, String::class.java)
             suspiciousProps.any { (key, badValue) ->
                 val value = getMethod.invoke(null, key, "") as? String ?: ""
-                value == badValue
+                value.equals(badValue, ignoreCase = true)
             }
         } catch (_: Exception) {
             false
@@ -102,7 +109,12 @@ object SecurityGuard {
             "/system/bin/magisk",
             "/system/xbin/magisk",
             "/data/adb/magisk.db",
-            "/data/adb/modules_update"
+            "/data/adb/modules_update",
+            "/data/adb/ap",
+            "/data/adb/apatch",
+            "/system/bin/apatch",
+            "/data/adb/ksud",
+            "/data/adb/ksu/bin/ksud"
         )
         for (path in paths) {
             if (File(path).exists()) return true
@@ -122,7 +134,10 @@ object SecurityGuard {
             "com.alephzain.framaroot",
             "me.weishu.kernelsu",
             "io.github.vvb2060.magisk",
-            "com.topjohnwu.magisk.alpha"
+            "com.topjohnwu.magisk.alpha",
+            "io.github.tiann.magisk",
+            "com.android.su",
+            "org.lsposed.manager"
         )
         val pm = context.packageManager
         for (pkg in rootPackages) {
@@ -134,27 +149,68 @@ object SecurityGuard {
         return false
     }
 
+    private fun isAdvancedRootDetected(): Boolean {
+        // Additional Magisk / Zygisk / APatch / KernelSU indicators
+        val advancedPaths = arrayOf(
+            "/data/adb/zygisk",
+            "/data/adb/modules/.core",
+            "/data/adb/post-fs-data.d",
+            "/data/adb/service.d",
+            "/data/adb/magisk/busybox",
+            "/system/etc/init/magisk.rc",
+            "/data/adb/apatch/apatch"
+        )
+        return advancedPaths.any { File(it).exists() }
+    }
+
     private fun isMagiskHideDetected(): Boolean {
         val hidePaths = arrayOf(
             "/data/adb/magisk/denylist",
             "/cache/magisk.log",
-            "/data/adb/magisk/modules"
+            "/data/adb/magisk/modules",
+            "/data/adb/magisk/denylist.db"
         )
         return hidePaths.any { File(it).exists() }
     }
 
     private fun isRunningOnEmulator(): Boolean {
-        return (Build.FINGERPRINT.startsWith("generic")
-                || Build.FINGERPRINT.startsWith("unknown")
-                || Build.MODEL.contains("google_sdk")
-                || Build.MODEL.contains("Emulator")
-                || Build.MODEL.contains("Android SDK built for x86")
-                || Build.MANUFACTURER.contains("Genymotion")
-                || (Build.BRAND.startsWith("generic") && Build.DEVICE.startsWith("generic"))
-                || "google_sdk" == Build.PRODUCT
-                || Build.HARDWARE.contains("goldfish")
-                || Build.HARDWARE.contains("ranchu")
-                || Build.BOARD.contains("goldfish"))
+        val fingerprint = Build.FINGERPRINT.lowercase()
+        val model = Build.MODEL.lowercase()
+        val manufacturer = Build.MANUFACTURER.lowercase()
+        val brand = Build.BRAND.lowercase()
+        val device = Build.DEVICE.lowercase()
+        val product = Build.PRODUCT.lowercase()
+        val hardware = Build.HARDWARE.lowercase()
+        val board = Build.BOARD.lowercase()
+
+        return fingerprint.startsWith("generic") ||
+                fingerprint.startsWith("unknown") ||
+                model.contains("google_sdk") ||
+                model.contains("emulator") ||
+                model.contains("android sdk built for x86") ||
+                manufacturer.contains("genymotion") ||
+                (brand.startsWith("generic") && device.startsWith("generic")) ||
+                product == "google_sdk" ||
+                hardware.contains("goldfish") ||
+                hardware.contains("ranchu") ||
+                hardware.contains("qemu") ||
+                board.contains("goldfish") ||
+                board.contains("unknown") ||
+                Build.FINGERPRINT.contains("test-keys")
+    }
+
+    private fun isDebuggerPortOpen(): Boolean {
+        // Common debug / Frida / gdb ports
+        val ports = intArrayOf(23946, 27042, 27043, 5037, 5555)
+        for (port in ports) {
+            try {
+                Socket().use { socket ->
+                    socket.connect(InetSocketAddress("127.0.0.1", port), 100)
+                    return true
+                }
+            } catch (_: Exception) {}
+        }
+        return false
     }
 
     private fun isFridaDetected(): Boolean {
@@ -166,7 +222,9 @@ object SecurityGuard {
             "/data/local/tmp/frida",
             "/data/local/tmp/frida-gadget",
             "/system/lib/libfrida-gadget.so",
-            "/system/lib64/libfrida-gadget.so"
+            "/system/lib64/libfrida-gadget.so",
+            "/data/local/tmp/frida-server64",
+            "/data/local/tmp/frida-agent-64"
         )
         for (path in fridaPaths) {
             if (File(path).exists()) return true
@@ -175,7 +233,7 @@ object SecurityGuard {
         // 2. Memory maps
         try {
             val maps = File("/proc/self/maps").readText()
-            if (maps.contains("frida") || maps.contains("gum-js-loop") || maps.contains("frida-agent") || maps.contains("gadget")) return true
+            if (maps.contains("frida") || maps.contains("gum-js-loop") || maps.contains("frida-agent") || maps.contains("gadget") || maps.contains("frida-server")) return true
         } catch (_: Exception) {}
 
         // 3. Pipes and unix sockets
@@ -203,7 +261,7 @@ object SecurityGuard {
                     val cmdline = File(procDir, "cmdline")
                     if (cmdline.exists()) {
                         val cmd = cmdline.readText().lowercase()
-                        if (cmd.contains("frida") || cmd.contains("frida-server") || cmd.contains("frida-agent")) {
+                        if (cmd.contains("frida") || cmd.contains("frida-server") || cmd.contains("frida-agent") || cmd.contains("gum-js")) {
                             return true
                         }
                     }
@@ -223,7 +281,8 @@ object SecurityGuard {
             "de.robv.android.xposed.installer",
             "org.meowcat.edxposed.manager",
             "org.lsposed.manager",
-            "io.github.lsposed.manager"
+            "io.github.lsposed.manager",
+            "org.lsposed.lspatch"
         )
         val pm = context.packageManager
         for (pkg in xposedPackages) {
@@ -260,7 +319,7 @@ object SecurityGuard {
             signatures?.any { sig ->
                 val md = MessageDigest.getInstance("SHA-256")
                 val digest = md.digest(sig.toByteArray())
-                digest.joinToString("") { "%02x".format(it) } == EXPECTED_SIGNATURE_SHA256
+                digest.joinToString("") { "%02x".format(it) } == EXPECTED_SIGNATURE_SHA256.lowercase()
             } ?: false
         } catch (_: Exception) {
             false
@@ -312,7 +371,8 @@ object SecurityGuard {
             "com.charles.lpoqasert",
             "catch_.me_.if_.you_.can_",
             "com.dv.marketmod.installer",
-            "com.android.vending.billing.InAppBillingService.LUCK"
+            "com.android.vending.billing.InAppBillingService.LUCK",
+            "com.github.nickseven.gamemod"
         )
         val pm = context.packageManager
         for (pkg in moddingPackages) {
