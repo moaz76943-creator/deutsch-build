@@ -415,3 +415,27 @@ No dedicated web preview port for this TS content path. Flutter/Android primary 
 No dedicated web preview port for this TS content path. Flutter/Android primary surface. Content validated by `node test-vocab-extra.js`.
 
 **Evidence:** `npm test` → Found 311 items, 311 unique IDs / PASS.
+
+## 2027-01-02T08:07:00Z — Grok Build hourly session
+
+**Auth/DB:** OFF (unchanged)
+**Tests:** PASS (`npm test` → Found 333 items, 333 unique IDs)
+
+### Actions
+1. Read AGENTS.md + project instructions; Auth/DB remain OFF.
+2. Cloned `moaz76943-creator/deutsch-build`; ran `npm test` — baseline PASS (311 items).
+3. Fixed trailing double `];` syntax in `src/lib/deutsch/content/vocab-extra.ts` (minimal safe fix; test is regex-based but TS array close was duplicated).
+4. Added 22 new A1/A2 items in `src/lib/deutsch/content/vocab-extra.ts` (ids `v-extra-1677`–`v-extra-1698`):
+   - Verbs (full conjugation ich/du/er/wir/ihr/sie_pl + Präteritum + Perfekt + aux): spielen, lernen, lesen, schreiben, hören, sehen, gehen, fahren, schwimmen, tanzen, singen, putzen
+   - Nouns (article + plural + natural DE/AR examples): Buch (das), Schule (die), Freund (der), Freundin (die), Familie (die), Haus (das), Stadt (die), Land (das), Geld (das), Zeit (die)
+5. No FAIL bugs requiring further code fixes this session.
+6. `npm test` PASS after append. No dedicated web preview port for this TS content path. Flutter/Android primary surface. Content validated by `node test-vocab-extra.js`.
+
+### New items (v-extra-1677..1698)
+- Verbs: spielen, lernen, lesen, schreiben, hören, sehen, gehen, fahren, schwimmen, tanzen, singen, putzen
+- Nouns: Buch, Schule, Freund, Freundin, Familie, Haus, Stadt, Land, Geld, Zeit
+
+### Preview
+No dedicated web preview port for this TS content path. Flutter/Android primary surface. Content validated by `node test-vocab-extra.js`.
+
+**Evidence:** `npm test` → Found 333 items, 333 unique IDs / PASS.
