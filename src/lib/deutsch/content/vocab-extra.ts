@@ -4222,4 +4222,295 @@ export const vocabExtra = [
     example: 'Zum Geburtstag backen wir Kuchen.',
     exampleAr: 'في عيد الميلاد نخبز كعكة.'
   },
+{
+    id: 'v-extra-1657',
+    type: 'verb',
+    infinitive: 'trinken',
+    arabic: 'يشرب',
+    conjugation: {
+      ich: 'trinke',
+      du: 'trinkst',
+      er: 'trinkt',
+      wir: 'trinken',
+      ihr: 'trinkt',
+      sie_pl: 'trinken',
+      präteritum: 'trank',
+      perfekt: 'hat getrunken',
+      aux: 'haben'
+    },
+    example: 'Ich trinke jeden Morgen Kaffee.',
+    exampleAr: 'أنا أشرب القهوة كل صباح.'
+  },
+  {
+    id: 'v-extra-1658',
+    type: 'verb',
+    infinitive: 'essen',
+    arabic: 'يأكل',
+    conjugation: {
+      ich: 'esse',
+      du: 'isst',
+      er: 'isst',
+      wir: 'essen',
+      ihr: 'esst',
+      sie_pl: 'essen',
+      präteritum: 'aß',
+      perfekt: 'hat gegessen',
+      aux: 'haben'
+    },
+    example: 'Wir essen zusammen zu Abend.',
+    exampleAr: 'نحن نأكل العشاء معاً.'
+  },
+  {
+    id: 'v-extra-1659',
+    type: 'verb',
+    infinitive: 'schlafen',
+    arabic: 'ينام',
+    conjugation: {
+      ich: 'schlafe',
+      du: 'schläfst',
+      er: 'schläft',
+      wir: 'schlafen',
+      ihr: 'schlaft',
+      sie_pl: 'schlafen',
+      präteritum: 'schlief',
+      perfekt: 'hat geschlafen',
+      aux: 'haben'
+    },
+    example: 'Die Kinder schlafen schon.',
+    exampleAr: 'الأطفال ينامون بالفعل.'
+  },
+  {
+    id: 'v-extra-1660',
+    type: 'verb',
+    infinitive: 'arbeiten',
+    arabic: 'يعمل',
+    conjugation: {
+      ich: 'arbeite',
+      du: 'arbeitest',
+      er: 'arbeitet',
+      wir: 'arbeiten',
+      ihr: 'arbeitet',
+      sie_pl: 'arbeiten',
+      präteritum: 'arbeitete',
+      perfekt: 'hat gearbeitet',
+      aux: 'haben'
+    },
+    example: 'Mein Vater arbeitet im Büro.',
+    exampleAr: 'أبي يعمل في المكتب.'
+  },
+  {
+    id: 'v-extra-1661',
+    type: 'verb',
+    infinitive: 'wohnen',
+    arabic: 'يسكن / يعيش',
+    conjugation: {
+      ich: 'wohne',
+      du: 'wohnst',
+      er: 'wohnt',
+      wir: 'wohnen',
+      ihr: 'wohnt',
+      sie_pl: 'wohnen',
+      präteritum: 'wohnte',
+      perfekt: 'hat gewohnt',
+      aux: 'haben'
+    },
+    example: 'Wir wohnen in Berlin.',
+    exampleAr: 'نحن نسكن في برلين.'
+  },
+  {
+    id: 'v-extra-1662',
+    type: 'verb',
+    infinitive: 'sprechen',
+    arabic: 'يتكلم',
+    conjugation: {
+      ich: 'spreche',
+      du: 'sprichst',
+      er: 'spricht',
+      wir: 'sprechen',
+      ihr: 'sprecht',
+      sie_pl: 'sprechen',
+      präteritum: 'sprach',
+      perfekt: 'hat gesprochen',
+      aux: 'haben'
+    },
+    example: 'Sprichst du Arabisch?',
+    exampleAr: 'هل تتكلم العربية؟'
+  },
+  {
+    id: 'v-extra-1663',
+    type: 'verb',
+    infinitive: 'verstehen',
+    arabic: 'يفهم',
+    conjugation: {
+      ich: 'verstehe',
+      du: 'verstehst',
+      er: 'versteht',
+      wir: 'verstehen',
+      ihr: 'versteht',
+      sie_pl: 'verstehen',
+      präteritum: 'verstand',
+      perfekt: 'hat verstanden',
+      aux: 'haben'
+    },
+    example: 'Ich verstehe die Frage nicht.',
+    exampleAr: 'أنا لا أفهم السؤال.'
+  },
+  {
+    id: 'v-extra-1664',
+    type: 'verb',
+    infinitive: 'helfen',
+    arabic: 'يساعد',
+    conjugation: {
+      ich: 'helfe',
+      du: 'hilfst',
+      er: 'hilft',
+      wir: 'helfen',
+      ihr: 'helft',
+      sie_pl: 'helfen',
+      präteritum: 'half',
+      perfekt: 'hat geholfen',
+      aux: 'haben'
+    },
+    example: 'Kannst du mir bitte helfen?',
+    exampleAr: 'هل يمكنك أن تساعدني من فضلك؟'
+  },
+  {
+    id: 'v-extra-1665',
+    type: 'verb',
+    infinitive: 'kommen',
+    arabic: 'يأتي',
+    conjugation: {
+      ich: 'komme',
+      du: 'kommst',
+      er: 'kommt',
+      wir: 'kommen',
+      ihr: 'kommt',
+      sie_pl: 'kommen',
+      präteritum: 'kam',
+      perfekt: 'ist gekommen',
+      aux: 'sein'
+    },
+    example: 'Wann kommst du nach Hause?',
+    exampleAr: 'متى تأتي إلى المنزل؟'
+  },
+  {
+    id: 'v-extra-1666',
+    type: 'verb',
+    infinitive: 'bleiben',
+    arabic: 'يبقى',
+    conjugation: {
+      ich: 'bleibe',
+      du: 'bleibst',
+      er: 'bleibt',
+      wir: 'bleiben',
+      ihr: 'bleibt',
+      sie_pl: 'bleiben',
+      präteritum: 'blieb',
+      perfekt: 'ist geblieben',
+      aux: 'sein'
+    },
+    example: 'Wir bleiben heute zu Hause.',
+    exampleAr: 'نحن نبقى في المنزل اليوم.'
+  },
+  {
+    id: 'v-extra-1667',
+    type: 'noun',
+    word: 'Wasser',
+    article: 'das',
+    plural: '—',
+    arabic: 'الماء',
+    example: 'Ich trinke ein Glas Wasser.',
+    exampleAr: 'أنا أشرب كأساً من الماء.'
+  },
+  {
+    id: 'v-extra-1668',
+    type: 'noun',
+    word: 'Brot',
+    article: 'das',
+    plural: 'Brote',
+    arabic: 'الخبز',
+    example: 'Das Brot ist frisch.',
+    exampleAr: 'الخبز طازج.'
+  },
+  {
+    id: 'v-extra-1669',
+    type: 'noun',
+    word: 'Butter',
+    article: 'die',
+    plural: '—',
+    arabic: 'الزبدة',
+    example: 'Möchtest du Butter auf dem Brot?',
+    exampleAr: 'هل تريد زبدة على الخبز؟'
+  },
+  {
+    id: 'v-extra-1670',
+    type: 'noun',
+    word: 'Tee',
+    article: 'der',
+    plural: '—',
+    arabic: 'الشاي',
+    example: 'Ich trinke gerne Tee.',
+    exampleAr: 'أنا أحب شرب الشاي.'
+  },
+  {
+    id: 'v-extra-1671',
+    type: 'noun',
+    word: 'Tisch',
+    article: 'der',
+    plural: 'Tische',
+    arabic: 'الطاولة',
+    example: 'Die Bücher liegen auf dem Tisch.',
+    exampleAr: 'الكتب على الطاولة.'
+  },
+  {
+    id: 'v-extra-1672',
+    type: 'noun',
+    word: 'Stuhl',
+    article: 'der',
+    plural: 'Stühle',
+    arabic: 'الكرسي',
+    example: 'Bitte setz dich auf den Stuhl.',
+    exampleAr: 'من فضلك اجلس على الكرسي.'
+  },
+  {
+    id: 'v-extra-1673',
+    type: 'noun',
+    word: 'Tür',
+    article: 'die',
+    plural: 'Türen',
+    arabic: 'الباب',
+    example: 'Die Tür ist offen.',
+    exampleAr: 'الباب مفتوح.'
+  },
+  {
+    id: 'v-extra-1674',
+    type: 'noun',
+    word: 'Auto',
+    article: 'das',
+    plural: 'Autos',
+    arabic: 'السيارة',
+    example: 'Wir fahren mit dem Auto.',
+    exampleAr: 'نحن نذهب بالسيارة.'
+  },
+  {
+    id: 'v-extra-1675',
+    type: 'noun',
+    word: 'Bus',
+    article: 'der',
+    plural: 'Busse',
+    arabic: 'الحافلة',
+    example: 'Der Bus kommt in fünf Minuten.',
+    exampleAr: 'الحافلة تأتي بعد خمس دقائق.'
+  },
+  {
+    id: 'v-extra-1676',
+    type: 'noun',
+    word: 'Bahnhof',
+    article: 'der',
+    plural: 'Bahnhöfe',
+    arabic: 'المحطة',
+    example: 'Wir treffen uns am Bahnhof.',
+    exampleAr: 'نلتقي في المحطة.'
+  },
+];
 ];
